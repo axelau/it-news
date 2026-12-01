@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>預訓練被推到一月，速度限制先寫成十四天｜2026年12月1日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --bg: #F5F2E8;
+  --ink: #1B263B;
+  --ink-soft: #3A4558;
+  --muted: #6B7280;
+  --line: #D9D4C8;
+  --orange: #F06428;
+  --navy: #1B263B;
+  --gray: #A8ADB8;
+  --gray-light: #C8CDD6;
+  --card: #FFFCF5;
+  --max: 760px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans TC", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--ink); }
+a:hover { color: var(--orange); }
+.wrapper {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+.header { margin-bottom: 2.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+.kicker {
+  margin: 0 0 0.85rem;
+  color: var(--orange);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.header h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.85rem, 5vw, 2.55rem);
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.deck {
+  margin: 0 0 1.35rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+.topnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0;
+  align-items: center;
+  font-size: 0.82rem;
+}
+.topnav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  padding: 0.15rem 0.55rem;
+  border-right: 1px solid var(--line);
+}
+.topnav a:last-child { border-right: none; }
+.topnav a:hover { color: var(--orange); }
+
+section {
+  padding: 2.4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+section:last-of-type { border-bottom: none; }
+.section-head {
+  display: flex;
+  gap: 0.85rem;
+  align-items: baseline;
+  margin-bottom: 1.35rem;
+}
+.section-no {
+  color: var(--orange);
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+.section-head h2 {
+  margin: 0;
+  font-size: clamp(1.2rem, 3.2vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.35;
+}
+.intro {
+  margin: 0 0 1.25rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+/* Hero number block */
+.hero {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  margin: 0 0 1.5rem;
+  padding: 1.1rem 0;
+}
+.hero-number {
+  font-family: "Inter", sans-serif;
+  font-size: clamp(3.2rem, 10vw, 4.4rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+.hero-number small {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+.hero-number > span {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-left: 0.15rem;
+}
+.hero-copy {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.hero-copy small {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* Case cards */
+.cases {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+  margin: 1.25rem 0 1rem;
+}
+@media (max-width: 680px) {
+  .cases { grid-template-columns: 1fr; }
+  .hero { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+}
+.case {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.05rem 1.1rem;
+}
+.case .state {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+.case .place {
+  margin: 0.15rem 0 0.55rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+.case-num {
+  margin: 0 0 0.55rem;
+  font-family: "Inter", sans-serif;
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--orange);
+  line-height: 1;
+}
+.case-num small {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-right: 0.15rem;
+  color: var(--muted);
+}
+.case p:last-child {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.case strong { color: var(--ink); font-weight: 700; }
+.case-note {
+  margin: 0.55rem 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.case-note a { color: var(--ink-soft); text-underline-offset: 2px; }
+
+/* Charts */
+.two-charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 1.75rem;
+}
+@media (max-width: 640px) {
+  .two-charts { grid-template-columns: 1fr; }
+}
+.chart-title {
+  margin: 0 0 0.7rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.stack {
+  display: flex;
+  width: 100%;
+  height: 2.15rem;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--line);
+}
+.seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  min-width: 0;
+}
+.seg.orange { background: var(--orange); }
+.seg.dark { background: var(--navy); }
+.seg.gray { background: var(--gray); }
+.seg.muted-blue { background: #5C6B82; }
+.seg.pale { background: var(--gray-light); color: var(--ink-soft); }
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  margin-top: 0.65rem;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+.legend i {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 2px;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+}
+.legend i.orange { background: var(--orange); }
+.legend i.dark { background: var(--navy); }
+.legend i.gray { background: var(--gray); }
+.legend i.muted-blue { background: #5C6B82; }
+.legend i.pale { background: var(--gray-light); }
+
+.big-split {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  margin: 0 0 1.35rem;
+}
+.big-percent {
+  font-family: "Inter", sans-serif;
+  font-size: clamp(3rem, 9vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+.big-percent small {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.big-split > p {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+@media (max-width: 520px) {
+  .big-split { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+}
+
+.factor-labels {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+.factor-labels > div {
+  padding-right: 0.4rem;
+  border-right: 1px solid var(--line);
+}
+.factor-labels > div:last-child { border-right: none; }
+.factor-labels strong {
+  display: block;
+  font-family: "Inter", sans-serif;
+  font-size: 1.05rem;
+  color: var(--ink);
+  margin-bottom: 0.15rem;
+}
+@media (max-width: 520px) {
+  .factor-labels { grid-template-columns: 1fr 1fr; }
+  .factor-labels > div:nth-child(2) { border-right: none; }
+}
+
+/* Rank rows */
+.rank-list { margin: 1rem 0 0.5rem; }
+.rank-row {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 32%) 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.rank-row:last-child { border-bottom: none; }
+.rank-row.focus .rank-label { font-weight: 800; color: var(--ink); }
+.rank-row.focus .rank-track::after {
+  background: var(--orange);
+}
+.rank-label {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+.rank-track {
+  position: relative;
+  height: 6px;
+  background: #E6E1D4;
+  border-radius: 999px;
+}
+.rank-track::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--w, 0%);
+  background: var(--navy);
+  border-radius: 999px;
+}
+.rank-track .dot {
+  position: absolute;
+  top: 50%;
+  left: var(--w, 0%);
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--navy);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 1px rgba(27,38,59,0.15);
+}
+.rank-row.focus .dot { background: var(--orange); box-shadow: 0 0 0 1px rgba(240,100,40,0.25); }
+.rank-value {
+  font-family: "Inter", sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  min-width: 2.6rem;
+  text-align: right;
+}
+.scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.35rem;
+  font-size: 0.7rem;
+  color: var(--muted);
+  padding: 0 3.2rem 0 0;
+}
+@media (max-width: 520px) {
+  .rank-row {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .rank-label { grid-column: 1; }
+  .rank-value { grid-column: 2; grid-row: 1; }
+  .rank-track { grid-column: 1 / -1; }
+  .scale { padding-right: 0; }
+}
+
+.footnote {
+  margin: 0.85rem 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.callout {
+  margin: 1.25rem 0 0;
+  padding: 0.95rem 1.05rem;
+  background: var(--card);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+.callout strong { color: var(--ink); }
+
+.mobile-summary {
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+.mobile-summary p { margin: 0.35rem 0; }
+.mobile-summary b { font-family: "Inter", "Noto Sans TC", sans-serif; font-weight: 800; }
+
+details.expandable {
+  margin: 0.5rem 0 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  padding: 0.35rem 1rem 1rem;
+}
+details.expandable > summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 0.75rem 0;
+  list-style: none;
+}
+details.expandable > summary::-webkit-details-marker { display: none; }
+details.expandable > summary::before {
+  content: "▾ ";
+  color: var(--orange);
+}
+details.expandable:not([open]) > summary::before { content: "▸ "; }
+.group-title {
+  margin: 1.1rem 0 0.65rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.vote-key { margin-bottom: 0.85rem; }
+.vote-row {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 28%) 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+.row-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.row-label small {
+  display: block;
+  font-weight: 400;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 0.1rem;
+}
+@media (max-width: 520px) {
+  .vote-row { grid-template-columns: 1fr; gap: 0.3rem; }
+}
+
+
+.party-row {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 28%) 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+.party-row.focus .row-label { color: var(--ink); font-weight: 800; }
+.party-row.focus .stack { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 6px; }
+.sort-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.85rem;
+  margin: 0.35rem 0 1rem;
+}
+.sort-row label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+.sorts { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.sorts button {
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.sorts button[aria-pressed="true"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+@media (max-width: 520px) {
+  .party-row { grid-template-columns: 1fr; gap: 0.3rem; }
+}
+
+.pending-box {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: rgba(255,255,255,0.35);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.site-foot {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Scroll reveal — minimal */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+/* Section media */
+.section-media { margin: 0 0 1.35rem; }
+.section-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.section-media figcaption,
+.media-credit {
+  margin: 0.45rem 0 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.essay p {
+  margin: 0 0 1rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+.essay p:last-child { margin-bottom: 0; }
+
+/* Layout B — left image, right narrative */
+.layout-b {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: 1.35rem 1.2rem;
+  align-items: start;
+  margin: 0 0 1.25rem;
+}
+.layout-b .section-media {
+  margin: 0;
+  position: sticky;
+  top: 1rem;
+}
+.hero-aside {
+  margin: 0 0 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--line);
+}
+.hero-aside .hero-number { font-size: clamp(2.6rem, 8vw, 3.6rem); }
+.hero-aside .hero-copy { font-size: 0.95rem; font-weight: 600; margin: 0.55rem 0 0; }
+.hero-aside .hero-copy small {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.fact-rail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem 0.75rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fact-rail li {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.75rem 0.85rem;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.fact-rail .n {
+  display: block;
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--ink);
+  letter-spacing: -0.03em;
+  margin-bottom: 0.2rem;
+}
+
+/* Layout B wide — banner image above essay */
+.layout-b-wide .section-media { margin: 0 0 1.35rem; }
+.num-rail {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem 0.65rem;
+  margin: 0 0 1.25rem;
+  padding: 0.95rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.num-rail > div { padding-right: 0.4rem; }
+.num-rail strong {
+  display: block;
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-size: clamp(1.05rem, 3vw, 1.35rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  line-height: 1.15;
+  margin-bottom: 0.25rem;
+}
+.num-rail span {
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.term-list {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.term-list li {
+  margin: 0 0 0.55rem;
+  padding: 0.7rem 0.9rem 0.7rem 1rem;
+  background: var(--card);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+/* Layout C — quote well + horizontal collage */
+.quote-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1rem;
+  margin: 1.35rem 0 1.25rem;
+}
+.pull-quote {
+  margin: 0;
+  padding: 0.85rem 0 0.85rem 1rem;
+  border-left: 3px solid var(--orange);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.pull-quote.span-2 { grid-column: 1 / -1; }
+.pull-quote cite {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--muted);
+}
+.collage {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 0.85rem;
+  margin: 1.25rem 0 1rem;
+  align-items: stretch;
+}
+.collage-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.collage-card img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border: 0;
+  border-radius: 0;
+}
+.collage-card:nth-child(2) img { height: 190px; }
+.collage-card .pad { padding: 0.85rem 0.95rem 1rem; flex: 1; }
+.collage-card h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.collage-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+/* Layout C mosaic — uneven image cards */
+.mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 0.85rem;
+  margin: 1.25rem 0 1rem;
+  align-items: start;
+}
+.mosaic-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.mosaic-card.wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+}
+.mosaic-card img {
+  display: block;
+  width: 100%;
+  height: 148px;
+  object-fit: cover;
+}
+.mosaic-card:nth-child(even):not(.wide) img { height: 198px; }
+.mosaic-card:nth-child(5n):not(.wide) { margin-top: 1.35rem; }
+.mosaic-card.wide img {
+  height: 100%;
+  min-height: 220px;
+  object-fit: cover;
+}
+.mosaic-card .pad { padding: 0.8rem 0.9rem 1rem; }
+.mosaic-card h3 {
+  margin: 0.3rem 0 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.mosaic-card h3 a { text-decoration: none; }
+.mosaic-card h3 a:hover { color: var(--orange); }
+.mosaic-card .summary {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.mosaic-card .outlet {
+  margin: 0 0 0.15rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.heat {
+  display: inline-block;
+  font-family: "Inter", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.08rem 0.45rem;
+  vertical-align: middle;
+}
+
+@media (max-width: 680px) {
+  .layout-b,
+  .layout-b .section-media { position: static; }
+  .layout-b,
+  .mosaic-card.wide,
+  .collage,
+  .quote-row { grid-template-columns: 1fr; }
+  .mosaic { grid-template-columns: 1fr; }
+  .mosaic-card:nth-child(5n):not(.wide) { margin-top: 0; }
+  .mosaic-card.wide img,
+  .mosaic-card:nth-child(even):not(.wide) img { height: 180px; min-height: 0; }
+  .num-rail { grid-template-columns: 1fr 1fr; }
+  .fact-rail { grid-template-columns: 1fr; }
+  .pull-quote.span-2 { grid-column: auto; }
+}
+
+/* Edition additions: persona, category blocks, heat ranking, layout-c evidence strip */
+.section-head { align-items: flex-start; }
+.section-head .titles { min-width: 0; }
+.persona {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--orange);
+  letter-spacing: 0.02em;
+}
+.section-head .heat { margin-top: 0.4rem; margin-left: auto; flex-shrink: 0; }
+.cat-block {
+  margin: 2.1rem 0 0.4rem;
+  padding-top: 0.4rem;
+}
+.cat-block:first-of-type { margin-top: 0.35rem; }
+.cat-head {
+  margin: 0 0 1rem;
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.heat-rank {
+  margin: 0.85rem 0 0.25rem;
+  padding: 0.95rem 1.05rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.heat-rank h4 {
+  margin: 0 0 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+.heat-rank ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.heat-rank li {
+  display: grid;
+  grid-template-columns: 1.5rem auto 1fr;
+  gap: 0.55rem;
+  align-items: center;
+  padding: 0.48rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.heat-rank li:last-child { border-bottom: none; }
+.heat-rank .idx {
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-weight: 800;
+  color: var(--orange);
+  font-size: 0.85rem;
+}
+.heat-rank a { text-decoration: none; color: var(--ink); }
+.heat-rank a:hover { color: var(--orange); }
+.evidence-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 1.25rem 0 1rem;
+}
+.evidence-strip article {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.9rem 1rem 1rem;
+}
+.evidence-strip .label {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+.evidence-strip .n {
+  margin: 0.2rem 0 0.4rem;
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  line-height: 1;
+}
+.evidence-strip p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+@media (max-width: 680px) {
+  .evidence-strip { grid-template-columns: 1fr; }
+  .section-head .heat { margin-left: 0; }
+}
+
+</style>
+</head>
+<body>
+<main class="wrapper">
+<header class="header">
+<p class="kicker">2026年12月1日 · 星期二科技要聞</p>
+<h1>預訓練被推到一月，<br>速度限制先寫成十四天</h1>
+<p class="deck">Anthropic 行政總裁 Dario Amodei 發表〈We Must Pace the Frontier, Part 2〉，把下一款前沿模型的預訓練由十一月推遲到一月，並建議立法設立六十至九十天的遞迴自我改進「速度限制」；公司自己先做的，是十四天實驗。Google 為搜尋服務歷史新增模型訓練選擇權，但只對未來活動生效。蘋果與美聯社、BBC 等簽署商業合作，把新聞納入 Siri AI 回答，條件未在新聞稿公布。微軟 Agent Framework 官方倉庫在 PyPI 惡意套件事件十多天後仍離線，沒有恢復日期。英偉達要求美國以外的 neo-cloud 使用 Fleet Intelligence 核對晶片身分；剛復職的黃仁勳將於美國星期二閉門出席眾議院外交與對華特設委員會訪談。中國宣布對部分腿式機器人及關鍵部件實施出口管制，十二月二十九日生效。</p>
+<nav class="topnav" aria-label="章節導覽">
+<a href="#f1">前沿節奏</a>
+<a href="#f2">訓練選擇權</a>
+<a href="#f3">Siri 新聞</a>
+<a href="#f4">倉庫檢疫</a>
+<a href="#briefs">其餘精選</a>
+</nav>
+</header>
+<div class="content">
+<section id="f1" class="layout-a">
+<div class="section-head"><span class="section-no">01</span><div class="titles"><h2>等待期寫進了宣言，改進循環沒有停下來等</h2><p class="persona">人物：Yuval Noah Harari</p></div><span class="heat">A</span></div>
+<div class="hero reveal"><div class="hero-number"><small>公司實驗</small>14天</div><p class="hero-copy">立法建議是六十至九十天等待期，並非已經立法。Amodei寫明「完全的遞迴自我改進」尚未具備。<small>Dario Amodei 個人網站；並參《TechCrunch》、Ars Technica、GOV.UK、OpenAI</small></p></div>
+<figure class="section-media reveal">
+<img src="assets/f1.jpg" alt="Getty Images，經 Ars Technica（Dario Amodei 在 Anthropic 上市相關場合）" loading="lazy" decoding="async">
+<figcaption>Getty Images，經 Ars Technica（Dario Amodei 在 Anthropic 上市相關場合）</figcaption>
+</figure>
+<div class="essay reveal">
+<p>一種文明把控制權交出時，很少舉行儀式。它先把「我們仍會看著」寫進宣言，再讓改進的循環按自己的速度往前跑。</p>
+<p>據Anthropic行政總裁Dario Amodei十一月三十日的〈We Must Pace the Frontier, Part 2〉，以及《TechCrunch》、Ars Technica同日報道，該公司把下一款前沿模型的預訓練由十一月推遲到一月，至少六週，以改善模型權重保安與對齊質素。Amodei寫明這不是回應特定事故；若一月仍未達標，還會再推遲。超過一百名原本做強化學習、預訓練與推理的人員，被調往對齊與保安。註腳則說，較小規模的內部研發並未暫停，「這會讓我們補回一部分（但遠非全部）延誤」。</p>
+<p>真正的問題，在法律構想與公司實驗之間的距離。他建議立法設立六十至九十天等待期：能力顯著更強的前沿模型，不得被用來提升下一代。他形容「完全的遞迴自我改進」是模型自主建造後繼者、其間沒有人類理解；並說人工智能「尚未具備」這種能力，但「可能在不久的將來具備」。Anthropic自己承諾的，卻是十四天「實驗」：新模型訓練完成後，兩週內不用它去做提升未來模型能力的研究。CivAI的Andrew Yoon對《TechCrunch》說，兩種時程都「太快」，這些提案「不會阻止人工智能進展從今天的速度大幅加速」。Ars Technica引述METR本月評估：Anthropic過去一年的進步約等於歷史上兩年，而且「並非因為訓練算力擴展加速」。</p>
+<p>同一天，英國首相Andy Burnham引用人工智能安全研究所的信，稱實驗室已在用人工智能開發下一代模型；信中寫道，能力可能快過人的監督，但「仍高度不確定」系統能否在沒有人類參與下建造更強系統。他要求在二零二七年二十國集團主席任期內達成「曼徹斯特契約」，核心是人類必須始終保持控制，並已於週六與Amodei及Demis Hassabis通話。OpenAI的Sam Altman與Greg Brockman同日稱「寧可不建造超級智能，也不要以交出人類對自身未來控制權的方式建造它」，同時主張限制應隨安全信心「演進」，並未給出數字上限。</p>
+<p>六週的推遲、十四天的實驗、六十至九十天的立法構想，以及一年後的高峰會，組成一條越來越長的人類時間表。遞迴改進並不按高峰會的日程行走。把「人類必須始終保持控制」寫進宣言，並不能自動把它寫進訓練循環。</p>
+</div>
+<div class="cases reveal">
+<article class="case"><p class="state">公司自願行動，不是法律</p><p class="place">Anthropic</p><p class="case-num">十四天實驗</p><p>據Amodei十一月三十日的〈We Must Pace the Frontier, Part 2〉，該公司把下一款前沿模型的預訓練由十一月推遲到一月，至少六週；若一月仍未達標，還會再推遲。Anthropic自己承諾的，是十四天「實驗」：新模型訓練完成後，兩週內不用它去做提升未來模型能力的研究。註腳寫明，較小規模的內部研發並未暫停。</p></article>
+<article class="case"><p class="state">立法建議，尚未立法</p><p class="place">六十至九十天「速度限制」</p><p class="case-num">尚未立法</p><p>他建議立法設立六十至九十天等待期：能力顯著更強的前沿模型，不得被用來提升下一代。這是立法構想，不是已經通過的法律。CivAI的Andrew Yoon對《TechCrunch》說，兩種時程都「太快」，這些提案「不會阻止人工智能進展從今天的速度大幅加速」。</p></article>
+<article class="case"><p class="state">評估，不是官方承認</p><p class="place">METR；曼徹斯特契約</p><p class="case-num">尚未發生</p><p>Ars Technica引述METR本月評估：Anthropic過去一年的進步約等於歷史上兩年，而且「並非因為訓練算力擴展加速」。這是評估，不是官方承認。英國首相倡議在二零二七年二十國集團主席任期內達成「曼徹斯特契約」，這是倡議，不是已簽署條約。Amodei寫明「完全的遞迴自我改進」尚未具備。</p></article>
+</div>
+<p class="case-note">來源：<a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2" rel="noopener noreferrer" target="_blank">Dario Amodei，〈We Must Pace the Frontier, Part 2〉（2026年11月）</a>；<a href="https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/" rel="noopener noreferrer" target="_blank">《TechCrunch》（11月30日，Rebecca Bellan）</a>；<a href="https://arstechnica.com/ai/2026/11/anthropic-delays-ai-model-training-to-address-safety-self-improvement-concerns/" rel="noopener noreferrer" target="_blank">Ars Technica（11月30日，Kyle Orland）</a>；<a href="https://www.gov.uk/government/news/prime-minister-andy-burnham-we-need-to-draw-a-line-in-the-sand-humans-must-remain-in-control-of-ai" rel="noopener noreferrer" target="_blank">GOV.UK（11月30日，首相辦公室）</a>；<a href="https://openai.com/index/people-must-remain-in-control-of-the-future" rel="noopener noreferrer" target="_blank">OpenAI（11月30日，Sam Altman、Greg Brockman）</a>。圖源：Getty Images，經 Ars Technica（Dario Amodei 在 Anthropic 上市相關場合）</p>
+</section>
+<section id="f2" class="layout-b-section">
+<div class="section-head"><span class="section-no">02</span><div class="titles"><h2>選擇權從今天起生效，檔案室已經在樓裡</h2><p class="persona">人物：Edward Snowden</p></div><span class="heat">A</span></div>
+<div class="layout-b">
+<figure class="section-media reveal">
+<img src="assets/f2.jpg" alt="Google 官方網誌" loading="lazy" decoding="async">
+<figcaption>Google 官方網誌</figcaption>
+</figure>
+<div>
+<div class="essay reveal">
+<p>沒有免費的搜尋紀錄。當一間公司把「保留歷史」與「拿去訓練模型」綁成同一條開關，便利本身就是誘餌；現在它把兩條繩鬆開，卻只對尚未發生的活動生效。</p>
+<p>據Google十一月三十日官方網誌，公司正在推出一項新的「模型訓練控制」：用戶可以繼續開啟Search Services History，同時選擇不讓其在搜尋服務（包括Google搜尋、地圖與購物）中的「未來活動」被用來訓練生成式人工智能模型。設定將在未來數月向全球逐步推出，入口在Search Services History頁面。這不是把過去交還給你。這則短公告沒有處理已經收集的數據將如何被使用，也沒有說明已用於訓練的材料會否被撤回。</p>
+<p>《TechCrunch》同日把此事寫成對今年稍早一項爭議政策的後退：此前，除非用戶徹底關閉搜尋歷史，否則Google可以把相關服務的歷史用於訓練，範圍還包括Flights、Hotels、News與Translate等。電子前線基金會與美國消費者聯合會都曾批評，保護數據的負擔被推到用戶身上。八月二十六日，消費者保護律師事務所Migliaccio &amp; Rathod LLP宣布調查，關注用戶的圖像、檔案、錄音、影片及其他媒體，是否在用戶並未清楚理解或明確同意的情況下，被用於訓練或改進生成式模型；該所表示正審視隱私以及不公平或欺詐性商業行為等可能主張。這是律師事務所啟動的調查，不是已認定的違法。Google沒有立即回應《TechCrunch》關於此次改口原因的詢問。</p>
+<p>選擇權被設計成面向未來的開關，是一種精巧的監視契約：你可以留下用地圖與搜尋的記憶，只要接受過去的檔案已經進入訓練室，而新的拒絕只從今天之後起算。數位主權不是在設定頁上多一顆按鈕；它是你能否知道、並收回已經被拿走的東西。一間公司在輿論與法律風險下鬆開綁縛，不等於把監獄的鑰匙交還給住在裡面的人。未來的活動可以退出，並不能自動清洗已經建好的模型。</p>
+</div>
+<ul class="fact-rail reveal">
+<li><span class="n">只對未來活動生效</span>Google十一月三十日宣布，用戶可繼續開啟Search Services History，同時選擇不讓搜尋、地圖與購物等「未來活動」被用來訓練生成式模型。新開關只針對未來活動。</li>
+<li><span class="n">已收集數據未處理</span>公告未處理已收集數據。不要寫成過去的訓練已被撤回。</li>
+<li><span class="n">政策後退，不是撤回</span>《TechCrunch》寫成對今年稍早政策的後退：此前除非關掉搜尋歷史，否則相關紀錄可用於訓練。這是政策調整，不是把已經完成的訓練還原。</li>
+<li><span class="n">數月內全球推出</span>設定將在數月內全球推出，不是即日全面生效。</li>
+</ul>
+</div>
+</div>
+<p class="case-note">來源：<a href="https://blog.google/products-and-platforms/products/search/search-services-history-controls/" rel="noopener noreferrer" target="_blank">Google 官方網誌（11月30日）</a>；<a href="https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/" rel="noopener noreferrer" target="_blank">《TechCrunch》（11月30日，Sarah Perez）</a>。圖源：Google 官方網誌</p>
+</section>
+<section id="f3" class="layout-a">
+<div class="section-head"><span class="section-no">03</span><div class="titles"><h2>答案先出口，報紙變成句末的連結</h2><p class="persona">人物：Steve Jobs</p></div><span class="heat">A</span></div>
+<div class="hero reveal"><div class="hero-number"><small>Siri AI</small>測試版</div><p class="hero-copy">蘋果新聞稿未公布付費條件。「按使用量付費」是《Nieman Journalism Lab》報道，不是蘋果官方條款。歐盟的iOS、iPadOS與watchOS仍不可用。<small>蘋果新聞稿；並參 The Verge、《Nieman Journalism Lab》</small></p></div>
+<figure class="section-media reveal">
+<img src="assets/f3.jpg" alt="Apple，經 The Verge" loading="lazy" decoding="async">
+<figcaption>Apple，經 The Verge</figcaption>
+</figure>
+<div class="essay reveal">
+<p>品味不是一份授權名單。一支先把答案說出口、再在句末放下連結的語音助理，已經決定了產品是那句摘要，不是那份報紙。</p>
+<p>據蘋果十一月三十日新聞稿，公司宣布與一批新聞機構達成商業合作，把精選出版物的過去與即時報道，納入Siri AI的「廣泛世界知識」回答。首批參與者包括美聯社、大西洋月刊、澳洲廣播公司、Axios、BBC、朝鮮日報、CNN、Condé Nast、《環球郵報》、《衛報》、Hearst、洛杉磯時報、Newsmax、People Inc.、Postmedia、RNZ、《體育畫報》、《每日電訊報》、《多倫多星報》、《華盛頓郵報》，以及USA TODAY及其地方報，如《亞利桑那共和國》等，並稱還會增加。The Verge寫道，蘋果此舉跟隨Meta、Anthropic與OpenAI之後。蘋果強調，回答會附上所引用來源的連結，讓用戶點進出版平台閱讀原文。Siri AI目前仍是測試版，需在支援Apple Intelligence的裝置上使用受支援語言；可用於英語、法語、日語、韓語、葡萄牙語與西班牙語，系統需iOS 27.2、iPadOS 27.2、macOS 27.2、watchOS 27.2或visionOS 27.2或更新版本。它在歐盟的iOS、iPadOS與watchOS上仍不可用；十三歲以下用戶不能使用；依賴伺服器端模型的功能受每日用量限制，蘋果並寫明未來將提供需付費的擴展使用。</p>
+<p>《Nieman Journalism Lab》報道，出版商據稱會按內容被使用的程度獲得報酬。蘋果新聞稿沒有公布條件，該刊稱蘋果未回應置評請求。不要把未公開的分成寫成已經講清的商業條款。</p>
+<p>一款仍在測試、在歐洲最大市場缺席、還要計算每日配額的助理，被寫成「更及時、更準確」。準確若只是把立場懸殊的來源攪進同一口語回答，再以連結當作事後禮貌，那不是設計，是堆料。This is junk。不是合作本身是junk——付錢給新聞機構，好過偷偷刮走正文。Junk的是體驗：用戶先聽到合成的世界，報紙變成可點可不點的註腳。先讓回答停在來源之前，再談智能。</p>
+</div>
+<div class="cases reveal">
+<article class="case"><p class="state">新聞稿已公布合作，未公布條件</p><p class="place">蘋果新聞稿</p><p class="case-num">條件未公布</p><p>蘋果十一月三十日宣布與美聯社、BBC、CNN、《衛報》、《華盛頓郵報》等達成商業合作，把過去與即時報道納入Siri AI回答，並附上來源連結。蘋果新聞稿未公布付費條件。</p></article>
+<article class="case"><p class="state">報道，不是官方條款</p><p class="place">《Nieman Journalism Lab》</p><p class="case-num">按使用量付費</p><p>「按使用量付費」是《Nieman Journalism Lab》報道，不是蘋果官方條款。不要把該報道寫成蘋果已公布的授權條款。</p></article>
+<article class="case"><p class="state">產品狀態，不是全球正式推出</p><p class="place">Siri AI</p><p class="case-num">測試版</p><p>Siri AI仍是測試版，需iOS 27.2或更新系統；歐盟的iOS、iPadOS與watchOS仍不可用，且有每日用量限制。不要寫成全球已正式推出。</p></article>
+</div>
+<p class="case-note">來源：<a href="https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/" rel="noopener noreferrer" target="_blank">蘋果新聞稿（11月30日）</a>；<a href="https://www.theverge.com/tech/1046453/apple-siri-ai-associated-press-cnn-bbc" rel="noopener noreferrer" target="_blank">The Verge（11月30日，Andrew Liszewski）</a>；<a href="https://www.niemanlab.org/2026/11/apple-will-pay-publishers-to-feature-news-in-siri-ai-answers/" rel="noopener noreferrer" target="_blank">《Nieman Journalism Lab》（11月30日，Sarah Scire）</a>。圖源：Apple，經 The Verge</p>
+</section>
+<section id="f4" class="layout-b-section">
+<div class="section-head"><span class="section-no">04</span><div class="titles"><h2>官方套件中毒十天後，倉庫鑰匙仍寫「盡快」</h2><p class="persona">人物：The Register</p></div><span class="heat">B</span></div>
+<div class="layout-b-wide">
+<figure class="section-media reveal">
+<img src="assets/f4.jpg" alt="The Register" loading="lazy" decoding="async">
+<figcaption>The Register</figcaption>
+</figure>
+<div class="num-rail reveal">
+<div><strong>不是新的入侵</strong><span>這是十一月十八日事件的後續，不是新的入侵。Microsoft Agent Framework官方倉庫在惡意套件事件十多天後仍離線。</span></div>
+<div><strong>來自 PyPI，不是官方倉庫被植入</strong><span>惡意程式來自PyPI未經授權版本1.26.1／1.26.2，不是官方Git倉庫本身被植入。</span></div>
+<div><strong>已下架，仍無恢復日期</strong><span>1.26.1／1.26.2已從PyPI移除；未安裝者不應被寫成已中招。官方倉庫仍離線，沒有恢復日期。</span></div>
+</div>
+<div class="essay reveal">
+<p>微軟現在為把倉庫鎖上致歉。譯成普通人聽得懂的話，就是：掛著官方名號的Python套件中毒已經超過十天，檢疫仍在繼續，鑰匙何時回來，沒有人願意寫在日曆上。</p>
+<p>據《The Register》十一月三十日Richard Speed報道，Microsoft Agent Framework的程式庫在出現竊取憑證的Python套件後仍保持離線，公司道歉，但沒有給出恢復存取的日期。惡意程式碼是經PyPI上兩次未經授權的發佈流出，而非經該程式庫本身。十一月十八日該刊首報時，微軟發言人只稱正在調查，「必要時會採取進一步行動」。產品首席架構師Dan Taylor在十一月二十五日的更新中說，在公司能夠確認恢復是安全的之前，程式庫會繼續不可用，並補充「Microsoft Agent Framework並未停辦」。受影響的是agent-framework這個Python元套件的1.26.1與1.26.2版，於十一月十七日被上傳到PyPI，兩者都含竊取憑證的程式碼，現已從PyPI移除；其他Microsoft Agent Framework的Python套件、.NET套件與Semantic Kernel則未受影響。</p>
+<p>Taylor把持續離線稱為「必要的預防措施」，並說「我們正盡快恢復存取」。對已經安裝那兩個惡意版本的人，建議把受影響的機器、容器或持續整合工作視為已遭入侵——惡意程式碼在Python啟動時就會執行，即使應用程式從未匯入該套件。微軟建議輪替該環境能取用的所有憑證，從乾淨映像重建而不是就地降級，清除快取與鏡像複本，並檢查雲端與持續整合的稽核日誌。未安裝惡意版本的人，則應把agent-framework釘死在1.26.0，或改釘所需的子套件，以等待後續指引。</p>
+<p>這不是新的入侵故事，是舊傷口的延期。一個掛著官方名號的套件，兩次未經授權的版本就能把憑證偷走；十天之後，開發者得到的是一則沒有日期的道歉，以及一張自己必須重建環境的清單。前線工程師和持續整合管道，總是為這種「盡快」買單。半成品可以下架，時間表卻還在公關室裡以「必要預防」的名義繼續放假。</p>
+</div>
+</div>
+<p class="case-note">來源：<a href="https://www.theregister.com/cyber-crime/2026/11/30/microsoft-keeps-agent-framework-offline-after-malware-mess/5313365" rel="noopener noreferrer" target="_blank">The Register（11月30日，Richard Speed）</a>。圖源：The Register</p>
+</section>
+<section id="briefs" class="layout-c-mosaic">
+<div class="section-head">
+<span class="section-no">05</span>
+<div class="titles">
+<h2>其餘精選：二十九則，按欄排列</h2>
+</div>
+</div>
+<p class="intro">星期二稿，分類精選二十九則，含專題在所屬欄重出的短項。週二稿涵蓋 11-30 美國日間至 12-01 香港朝早。各欄底部為該欄熱度排行；同級熱度依內容包原序。圖源註寫在各卡內文區。不把 11-30 正刊已用主稿當今日突發重刊。</p>
+<div class="quote-row reveal">
+<blockquote class="pull-quote">人工智能「尚未具備」完全的遞迴自我改進。這是Amodei的明文判斷，不是已經發生的能力。
+      <cite>Dario Amodei，〈We Must Pace the Frontier, Part 2〉</cite>
+</blockquote>
+<blockquote class="pull-quote">新開關只對未來活動生效，公告未處理已收集數據。不要寫成過去的訓練已被撤回。
+      <cite>Google 官方網誌；並參《TechCrunch》</cite>
+</blockquote>
+<blockquote class="pull-quote span-2">「按使用量付費」是《Nieman Journalism Lab》報道，不是蘋果官方條款。Siri AI仍是測試版，歐盟系統仍不可用。
+      <cite>《Nieman Journalism Lab》；蘋果新聞稿未公布付費條件</cite>
+</blockquote>
+</div>
+<div id="hot" class="cat-block">
+<h3 class="cat-head">熱門話題</h3>
+<div class="mosaic">
+<article class="mosaic-card wide reveal" id="h1">
+<img src="assets/f1.jpg" alt="Getty Images，經 Ars Technica" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">Dario Amodei 個人網站；並參《TechCrunch》、Ars Technica</p>
+<h3><a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2" rel="noopener noreferrer" target="_blank">Anthropic 把下一款模型預訓練推遲到一月，並建議立法設立六十至九十天「速度限制」（見專題）</a></h3>
+<p class="summary">Amodei十一月三十日發表〈We Must Pace the Frontier, Part 2〉，把下一款前沿模型預訓練由十一月推遲到一月，至少六週，寫明並非回應特定事故，一月未達標還會再延。他建議立法設六十至九十天等待期，限制用更強模型提升下一代；公司自己先做十四天實驗，並寫明「完全的遞迴自我改進」尚未具備。不要寫成已立法或已失控。詳見專題。</p>
+<p class="media-credit">Getty Images，經 Ars Technica</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h2">
+<img src="assets/f2.jpg" alt="Google 官方網誌" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">Google 官方網誌；並參《TechCrunch》</p>
+<h3><a href="https://blog.google/products-and-platforms/products/search/search-services-history-controls/" rel="noopener noreferrer" target="_blank">Google 為搜尋服務歷史新增模型訓練選擇權，但只對未來活動生效（見專題）</a></h3>
+<p class="summary">Google十一月三十日宣布，用戶可繼續開啟Search Services History，同時選擇不讓搜尋、地圖與購物等「未來活動」被用來訓練生成式模型，設定將在數月內全球推出。《TechCrunch》寫成對今年稍早政策的後退：此前除非關掉搜尋歷史，否則相關紀錄可用於訓練。公告未處理已收集數據，不要寫成過去的訓練已被撤回。詳見專題。</p>
+<p class="media-credit">Google 官方網誌</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h3">
+<img src="assets/f3.jpg" alt="Apple，經 The Verge" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">蘋果新聞稿；並參 The Verge、《Nieman Journalism Lab》</p>
+<h3><a href="https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/" rel="noopener noreferrer" target="_blank">蘋果與美聯社、BBC 等達成商業合作，把新聞納入 Siri AI 回答（見專題）</a></h3>
+<p class="summary">蘋果十一月三十日宣布與美聯社、BBC、CNN、《衛報》、《華盛頓郵報》等達成商業合作，把過去與即時報道納入Siri AI回答，並附上來源連結。Siri AI仍是測試版，需iOS 27.2或更新系統；歐盟的iOS、iPadOS與watchOS仍不可用，且有每日用量限制。《Nieman Journalism Lab》報道出版商據稱按使用量獲付，蘋果新聞稿未公布條件。詳見專題。</p>
+<p class="media-credit">Apple，經 The Verge</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h4">
+<img src="assets/h4.jpg" alt="同類相關圖，非該則新聞原圖。Evelyn Hockstein／路透，經 CNBC（檔案照片）" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">CNBC；並參 The Register、《Roll Call》</p>
+<h3><a href="https://www.cnbc.com/2026/11/30/nvidia-ai-chip-export-controls-jensen-huang.html" rel="noopener noreferrer" target="_blank">英偉達要求美國以外 neo-cloud 使用 Fleet Intelligence 核對晶片；黃仁勳美國星期二將閉門出席兩場眾議院訪談</a></h3>
+<p class="summary">英偉達十一月三十日要求美國以外neo-cloud使用Fleet Intelligence，核對晶片身分與位置以供BIS審計，並稱已用於至少十萬顆數據中心GPU。黃仁勳將於美國星期二與眾議院外交及對華特設委員會閉門訪談。《Roll Call》報道情報委員會不再直接參與該場；總法律顧問星期三接受訪談，黃仁勳星期四將出席參議院公開聽證。截稿時證詞尚未發生。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。Evelyn Hockstein／路透，經 CNBC（檔案照片）</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h5">
+<img src="assets/h5.jpg" alt="路透／Jack Taylor（檔案照片）" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">GOV.UK；並參路透社</p>
+<h3><a href="https://www.gov.uk/government/news/prime-minister-andy-burnham-we-need-to-draw-a-line-in-the-sand-humans-must-remain-in-control-of-ai" rel="noopener noreferrer" target="_blank">英國首相倡議「曼徹斯特契約」：人類必須始終保持對人工智能的控制</a></h3>
+<p class="summary">英國首相Andy Burnham十一月三十日在聯絡委員會倡議，於二零二七年二十國集團主席任期內達成「曼徹斯特契約」，核心是人類必須始終保持對人工智能系統的控制。他引用安全研究所的信：實驗室已用人工智能開發下一代，能力可能快過監督，但「仍高度不確定」能否在無人類參與下建造更強系統。這是倡議，不是已簽署條約。詳見專題。</p>
+<p class="media-credit">路透／Jack Taylor（檔案照片）</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h6">
+<img src="assets/h6.jpg" alt="同類相關圖，非該則新聞原圖。Feature China／Future Publishing via Getty Images，經 Ars Technica（上海進博會上的特斯拉 Optimus；同類相關圖，非出口管制文件本身）" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">Ars Technica；並參中國商務部公告</p>
+<h3><a href="https://arstechnica.com/gadgets/2026/11/chinas-new-export-rules-may-block-us-access-to-robotics-hardware/" rel="noopener noreferrer" target="_blank">中國宣布對部分腿式機器人、一體化關節及相關軟件實施出口管制，十二月二十九日生效</a></h3>
+<p class="summary">中國商務部十一月三十日公布，對部分雙用途機器人相關物項實施出口管制，十二月二十九日生效。據Ars Technica，範圍包括無電池重逾六十五公斤、或具特定通信、環境與運動能力的腿式及輪式腿機器人，以及一體化關節與相關軟件，出口須申請許可。不要寫成全面禁運或已經生效。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。Feature China／Future Publishing via Getty Images，經 Ars Technica（上海進博會上的特斯拉 Optimus；同類相關圖，非出口管制文件本身）</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h7">
+<img src="assets/f4.jpg" alt="The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">The Register</p>
+<h3><a href="https://www.theregister.com/cyber-crime/2026/11/30/microsoft-keeps-agent-framework-offline-after-malware-mess/5313365" rel="noopener noreferrer" target="_blank">微軟 Agent Framework 官方倉庫在 PyPI 惡意套件事件後仍離線，沒有恢復日期（見專題）</a></h3>
+<p class="summary">《The Register》十一月三十日報道，Microsoft Agent Framework程式庫在PyPI出現竊取憑證套件後仍離線，微軟道歉但未給恢復日期。惡意程式來自十一月十七日的agent-framework 1.26.1與1.26.2，不是官方倉庫被植入，兩者已下架。已安裝惡意版本者應視環境為已遭入侵，因程式在Python啟動時就會執行；未安裝者應釘死在1.26.0。這是11-18事件後續。詳見專題。</p>
+<p class="media-credit">The Register</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="熱門話題熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#h1">h1 Anthropic 推遲預訓練／速度限制（A）</a></li>
+<li><span class="idx">2</span><span class="heat">A</span><a href="#h4">h4 英偉達 Fleet Intelligence 與黃仁勳作證行程（A）</a></li>
+<li><span class="idx">3</span><span class="heat">A</span><a href="#h2">h2 Google 訓練選擇權（A）</a></li>
+<li><span class="idx">4</span><span class="heat">A</span><a href="#h3">h3 Siri AI 新聞合作（A）</a></li>
+<li><span class="idx">5</span><span class="heat">A</span><a href="#h5">h5 曼徹斯特契約（A）</a></li>
+<li><span class="idx">6</span><span class="heat">A</span><a href="#h6">h6 中國機器人出口管制（A）</a></li>
+<li><span class="idx">7</span><span class="heat">B</span><a href="#h7">h7 Microsoft Agent Framework 仍離線（B）</a></li>
+</ol></aside>
+</div>
+<div id="ai" class="cat-block">
+<h3 class="cat-head">AI 與模型</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="a1">
+<img src="assets/a1.jpg" alt="OpenAI" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">OpenAI</p>
+<h3><a href="https://openai.com/index/people-must-remain-in-control-of-the-future" rel="noopener noreferrer" target="_blank">OpenAI 主張為超級智能設定「演進中的」能力上限，但未給出數字</a></h3>
+<p class="summary">Sam Altman、Greg Brockman與OpenAI十一月三十日發文，主張對超級智能相對人類有多聰明設立「演進中的」限制，跨越能力門檻須先證明有足夠防護。他們以perplexity為接近「模型智商」的度量，並稱第一個門檻應聚焦可監測性。文中提及九月曾暫停最厲害模型的訓練與評估。這是原則倡議，沒有數字上限，也不是已生效的國際標準。</p>
+<p class="media-credit">OpenAI</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a2">
+<img src="assets/a2.jpg" alt="Amazon／AWS 官方" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">AWS／Amazon 官方；並參 The Verge</p>
+<h3><a href="https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work" rel="noopener noreferrer" target="_blank">AWS 推出 Quick Docs、Sheets、Slides，稱專為人與代理在同一檔案裡協作</a></h3>
+<p class="summary">AWS十一月三十日在企業工作區Quick中推出Quick Docs、Sheets與Slides，稱以代理優先架構讓人與代理在同一檔案協作，並有可見游標。Docs預覽於十二月開始，Sheets與Slides於二零二七年一月。檔案可匯入匯出Microsoft格式；Amazon尚未完全停用Office。The Verge詢問正式推出是否僅限AWS客戶，截稿未獲回覆。不要把預覽寫成已全面取代Office。</p>
+<p class="media-credit">Amazon／AWS 官方</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a3">
+<img src="assets/a3.jpg" alt="The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">The Register（援引愛立信 Mobility Report）</p>
+<h3><a href="https://www.theregister.com/networks/2026/11/30/ai-barely-dents-mobile-traffic-as-ericsson-warns-of-heavier-demands-ahead/5313321" rel="noopener noreferrer" target="_blank">愛立信：生成式人工智能在一張運營商網絡上只佔流動流量百分之零點三一，但上行佔比已提高</a></h3>
+<p class="summary">《The Register》引述愛立信十一月報告：在一張運營商網絡上，生成式人工智能佔流動流量由百分之零點零六升至百分之零點三一，約十八個月五倍，但仍低。該類流量上行佔比升至約三成；ChatGPT約佔人工智能流量七成。ChatGPT與Gemini合計約佔相關應用使用量三分之二。愛立信警告個人化代理尚未規模化。不要寫成網絡已被塞爆。</p>
+<p class="media-credit">The Register</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a4">
+<img src="assets/f1.jpg" alt="同類相關圖，非該則新聞原圖。Getty Images，經 Ars Technica（同類相關圖，非榜單原圖）" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">X 討論叢集；並參昨日正刊已處理的 DeepMind 訪問</p>
+<h3><a href="https://x.com/i/trending/2127398172435853347" rel="noopener noreferrer" target="_blank">週末至週一的基準討論仍在比較 Gemini 與 Claude，沒有新的旗艦模型發布</a></h3>
+<p class="summary">X上持續討論Claude與Gemini 4 Neon在公開榜單上的位置，互有領先說法。這是基準與論壇討論，不是新的旗艦模型發布，亦不是實驗室官方排名。昨日正刊已處理DeepMind主管把近期躍進歸因於遞迴自我改進的訪問，今日不重刊。不要把網上社群流傳的榜單寫成最終評測結論。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。Getty Images，經 Ars Technica（同類相關圖，非榜單原圖）</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="AI 與模型熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#a1">a1 OpenAI 超級智能原則文章（A）</a></li>
+<li><span class="idx">2</span><span class="heat">B</span><a href="#a2">a2 AWS Quick Docs／Sheets／Slides（B）</a></li>
+<li><span class="idx">3</span><span class="heat">B</span><a href="#a3">a3 愛立信流動流量報告（B）</a></li>
+<li><span class="idx">4</span><span class="heat">B</span><a href="#a4">a4 基準討論延續（B）</a></li>
+</ol></aside>
+</div>
+<div id="security" class="cat-block">
+<h3 class="cat-head">資安與基礎設施</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="s1">
+<img src="assets/s1.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">BleepingComputer</p>
+<h3><a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/" rel="noopener noreferrer" target="_blank">黑客正利用 WordPress 外掛 WP Rocket 高危漏洞入侵網站</a></h3>
+<p class="summary">BleepingComputer報道，黑客正利用WP Rocket外掛高危漏洞CVE-2026-125812，在WordPress網站執行任意PHP。該外掛用於超過五百六十萬個網站。受影響為3.24.2之前版本，且需啟用CSS背景延遲載入或本機字型託管，兩者預設關閉。廠商十一月十九日已修復。Patchstack稱十一月二十五日起出現利用，次日轉為自動化。暫時無法更新者應關閉這兩項功能。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s2">
+<img src="assets/s2.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">BleepingComputer</p>
+<h3><a href="https://www.bleepingcomputer.com/news/security/turnitin-confirms-student-data-exposed-in-education-platform-breach/" rel="noopener noreferrer" target="_blank">Turnitin 確認攻擊者曾進入部分系統，可能暴露部分用戶姓名與電郵；目前無跡象顯示學生文稿被取用</a></h3>
+<p class="summary">Turnitin確認攻擊者在十月一日至十一月二十三日期間進入部分系統，包括Similarity、iThenticate與Feedback Studio。行政總裁稱可能暴露部分用戶姓名與電郵，目前無跡象顯示學生文稿被取用；ExamSoft與Gradescope等未受影響。公司將在十二月十四日前通知院校，院校須在一月八日前決定由誰通知個人。未公布人數。不要寫成文稿已外洩。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s3">
+<img src="assets/s3.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">BleepingComputer</p>
+<h3><a href="https://www.bleepingcomputer.com/news/security/german-drugstore-dm-discloses-bazaarvoice-customer-data-breach/" rel="noopener noreferrer" target="_blank">德國藥妝連鎖 dm 披露 Bazaarvoice 第三方洩密，紐西蘭 Noel Leeming 亦中招</a></h3>
+<p class="summary">德國藥妝連鎖dm披露，評論平台Bazaarvoice於十月十五日至二十二日遇入侵，網店顧客可能被取走姓名、電郵、訂單編號與金額；密碼與付款資料未暴露，dm自身系統未遭攻擊。紐西蘭電器商Noel Leeming亦中招，並稱付款資料未受影響。Bazaarvoice截稿時尚未發表公告，影響品牌總數不明。不要寫成付款資料已外洩。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s4">
+<img src="assets/s4.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">BleepingComputer</p>
+<h3><a href="https://www.bleepingcomputer.com/news/security/insurance-provider-pacific-blue-cross-investigates-cyberattack/" rel="noopener noreferrer" target="_blank">加拿大保險商 Pacific Blue Cross 調查網絡攻擊，網站一度下線；影響範圍尚未公布</a></h3>
+<p class="summary">加拿大保險商Pacific Blue Cross正調查網絡事件，部分系統受影響，網站曾下線。該公司為約一百七十萬人提供醫療與牙科等保障，稱已採取遏制措施，將在服務恢復後處理索償；傷殘給付將繼續，並提醒提防冒充騙案。目前尚未公布是否有個人資料外洩。不要寫成資料已經失竊。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s5">
+<img src="assets/s5.jpg" alt="同類相關圖，非該則新聞原圖。9to5Google（Google 帳戶介面截圖；同類相關圖）" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">9to5Google；並參 Ars Technica</p>
+<h3><a href="https://9to5google.com/2026/11/29/google-account-suspensions-sms/" rel="noopener noreferrer" target="_blank">Google 擴大以短訊驗證解除自動停權，稱上週末帳戶被封並非 Antigravity 或 Gemini 使用所致</a></h3>
+<p class="summary">十一月二十八日一則Google帳戶被封帖文廣傳。Google稱此事「並非Antigravity或Gemini使用所致」，並承認自動系統誤判異常信號。公司說，若只違反該些服務的使用政策，標準做法是停用該服務而非鎖上整個帳戶，並宣布十二月一日起擴大短訊驗證，讓更多停權可由用戶直接解除。不要寫成Antigravity大規模封號。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。9to5Google（Google 帳戶介面截圖；同類相關圖）</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="資安與基礎設施熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#s1">s1 WP Rocket 高危漏洞遭利用（A）</a></li>
+<li><span class="idx">2</span><span class="heat">B</span><a href="#s2">s2 Turnitin 洩密更新（B）</a></li>
+<li><span class="idx">3</span><span class="heat">B</span><a href="#s5">s5 Google 擴大短訊驗證（B）</a></li>
+<li><span class="idx">4</span><span class="heat">B</span><a href="#s3">s3 dm／Bazaarvoice（B）</a></li>
+<li><span class="idx">5</span><span class="heat">B</span><a href="#s4">s4 Pacific Blue Cross（B）</a></li>
+</ol></aside>
+</div>
+<div id="consumer" class="cat-block">
+<h3 class="cat-head">消費電子／平台</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="c1">
+<img src="assets/c1.jpg" alt="Apple，經 Ars Technica" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Ars Technica</p>
+<h3><a href="https://arstechnica.com/gadgets/2026/11/apple-launches-its-first-red-products-in-three-years/" rel="noopener noreferrer" target="_blank">蘋果時隔三年再推 (RED) 產品，並為世界艾滋病日提供限時購滿捐款</a></h3>
+<p class="summary">蘋果十一月三十日推出新一批(PRODUCT)RED產品，是三年來首次，包括Watch Series 12、AirTag、AirPods Pro 3與AirPods Max 2的(RED)款，售價與普通版相同。即日起至星期五，在官方渠道每完成一筆購買，將向全球基金捐五美元，上限三百萬美元。不要把限時購滿捐款寫成每件裝置的固定分成；稿件未解釋為何中斷三年。</p>
+<p class="media-credit">Apple，經 Ars Technica</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="c2">
+<img src="assets/c2.jpg" alt="iFixit，經 The Verge（截圖）" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">The Verge</p>
+<h3><a href="https://www.theverge.com/tech/1046647/ifixit-nintendo-switch-2-joy-con-teardown-battery-swap" rel="noopener noreferrer" target="_blank">iFixit 拆解歐洲修訂版 Switch 2：主機與 Joy-Con 電池改為螺絲固定、不再靠強力膠水</a></h3>
+<p class="summary">The Verge報道，iFixit拆解面向歐洲的修訂版Switch 2：主機電池改為標準十字螺絲、不再靠強力膠水；Joy-Con亦不再使用三角螺絲與背膠，以符合二零二七年二月十八日生效的歐洲電池法規。修訂版不會在日本及美洲上市，iFixit稱這兩地約佔該主機六成銷量。不要寫成全球版本都可輕易換電池。</p>
+<p class="media-credit">iFixit，經 The Verge（截圖）</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="c3">
+<img src="assets/c3.jpg" alt="Samuel Boivin／NurPhoto，經 Ars Technica" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Ars Technica（轉述《金融時報》Tim Bradshaw）</p>
+<h3><a href="https://arstechnica.com/tech-policy/2026/11/openai-says-apple-is-trying-to-crush-its-hardware-ambitions/" rel="noopener noreferrer" target="_blank">OpenAI 反訴蘋果：指責其竊取商業機密並向供應商施壓（起訴主張，非認定）</a></h3>
+<p class="summary">Ars Technica轉述《金融時報》：OpenAI上週五在加州法院反訴蘋果，指責其竊取商業機密並向供應商施壓，背景是OpenAI收購io後進軍個人裝置。蘋果七月曾起訴包括硬件主管Tang Tan在內的前僱員洩密，並稱反訴是「轉移視線」，且OpenAI已被命令停止使用其機密資訊。以上均為雙方主張，不是判決。</p>
+<p class="media-credit">Samuel Boivin／NurPhoto，經 Ars Technica</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="c4">
+<img src="assets/c4.jpg" alt="同類相關圖，非該則新聞原圖。Insta360，經 The Verge（發表會前預告圖，非今晚會上正式產品照）" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">The Verge（預告）；發表會定於北京時間十二月一日晚上八時</p>
+<h3><a href="https://www.theverge.com/tech/1042219/insta360-ace-pro-3-action-camera-china-announce" rel="noopener noreferrer" target="_blank">Insta360 今晚在中國發表 Ace Pro 3 運動相機（發表會尚未舉行）</a></h3>
+<p class="summary">The Verge較早前報道，Insta360將於十二月一日在中國發表Ace Pro 3運動相機，預告包括可換鏡頭與可變光圈。本報截稿為香港十二月一日朝早，發表會定於北京時間今晚八時，正式規格、售價與上市地區以會上公布為準。不要把先前洩漏、渲染圖或預告寫成已確認的正式參數。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。Insta360，經 The Verge（發表會前預告圖，非今晚會上正式產品照）</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="消費電子／平台熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">B</span><a href="#c3">c3 OpenAI 反訴蘋果（B）</a></li>
+<li><span class="idx">2</span><span class="heat">B</span><a href="#c2">c2 歐洲版 Switch 2 可換電池（B）</a></li>
+<li><span class="idx">3</span><span class="heat">B</span><a href="#c1">c1 蘋果 (RED) 產品（B）</a></li>
+<li><span class="idx">4</span><span class="heat">C</span><a href="#c4">c4 Insta360 Ace Pro 3 今晚發表會（C，尚未舉行）</a></li>
+</ol></aside>
+</div>
+<div id="chips" class="cat-block">
+<h3 class="cat-head">晶片／硬體／地緣</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="p1">
+<img src="assets/p1.jpg" alt="The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">The Register；並參 CNBC</p>
+<h3><a href="https://www.theregister.com/public-sector/2026/11/30/nvidia-cracks-down-on-chinese-chip-smuggling-with-new-gpu-tracking-mandate/5313464" rel="noopener noreferrer" target="_blank">英偉達擴大合規：美國以外 neo-cloud 須用 Fleet Intelligence；並增設合規與安全高層（見 h4）</a></h3>
+<p class="summary">英偉達要求美國以外neo-cloud部署Fleet Intelligence，以便在BIS審計中核對晶片身分與位置。The Register寫道，該服務亦可與認證SDK一併做驗證，公司稱已覆蓋超過十萬顆GPU，但拒絕說明是否追溯既有部署、客戶是否要付費。這是公司自行宣布的合規措施，並不是新的美國出口法規本身。詳見h4。</p>
+<p class="media-credit">The Register</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="p2">
+<img src="assets/p2.jpg" alt="同類相關圖，非該則新聞原圖。Bill Clark／CQ Roll Call（情報委員會主席與首席成員檔案照片；同類相關圖，非黃仁勳出席畫面）" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">《Roll Call》</p>
+<h3><a href="https://www.rollcall.com/2026/11/30/huang-to-testify-tuesday-before-just-two-house-panels" rel="noopener noreferrer" target="_blank">黃仁勳美國星期二只閉門出席兩場眾議院訪談，情報委員會改走機密資訊要求（見 h4）</a></h3>
+<p class="summary">《Roll Call》十一月三十日傍晚報道，黃仁勳星期二只與眾議院外交及對華特設委員會主席、首席成員閉門做書面紀錄訪談，情報委員會不再直接參與，改走機密資訊要求。首席民主黨議員Himes批評可能拖延查清問題。Teter星期三接受訪談，黃仁勳星期四將出席參議院公開聽證。截稿時證詞尚未發生。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。Bill Clark／CQ Roll Call（情報委員會主席與首席成員檔案照片；同類相關圖，非黃仁勳出席畫面）</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="p3">
+<img src="assets/h6.jpg" alt="同類相關圖，非該則新聞原圖。Feature China／Future Publishing via Getty Images，經 Ars Technica（同類相關圖）" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">Ars Technica；並參中國商務部</p>
+<h3><a href="https://arstechnica.com/gadgets/2026/11/chinas-new-export-rules-may-block-us-access-to-robotics-hardware/" rel="noopener noreferrer" target="_blank">中國機器人出口管制十二月二十九日生效，軟件與一體化關節亦在範圍內（見 h6）</a></h3>
+<p class="summary">商務部對部分腿式及輪式腿機器人、一體化關節與相關軟件的出口管制，將於十二月二十九日生效，出口須申請許可。Ars Technica指出此事發生在美國加強限制遠端使用先進晶片約兩週後，並引用研究說明美國仍依賴中國機器人供應鏈；後者是背景分析，不是新的禁令條文。詳見h6。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。Feature China／Future Publishing via Getty Images，經 Ars Technica（同類相關圖）</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="晶片／硬體／地緣熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#p1">p1 Fleet Intelligence 合規要求（A）</a></li>
+<li><span class="idx">2</span><span class="heat">A</span><a href="#p2">p2 黃仁勳出席行程改為兩委員會（A）</a></li>
+<li><span class="idx">3</span><span class="heat">A</span><a href="#p3">p3 中國機器人出口管制（A）</a></li>
+</ol></aside>
+</div>
+<div id="policy" class="cat-block">
+<h3 class="cat-head">政策／監管</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="y1">
+<img src="assets/h5.jpg" alt="路透／Jack Taylor（檔案照片）" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">GOV.UK；並參路透社</p>
+<h3><a href="https://www.gov.uk/government/news/prime-minister-andy-burnham-we-need-to-draw-a-line-in-the-sand-humans-must-remain-in-control-of-ai" rel="noopener noreferrer" target="_blank">英國倡議二零二七年 G20「曼徹斯特契約」，並新設由首相主持的人工智能內閣委員會（見 h5、專題）</a></h3>
+<p class="summary">Burnham除提出「曼徹斯特契約」外，宣布成立由他主持的人工智能內閣委員會；安全研究所將在下一次G20會議前公布供討論的標準細節。談及就業及退休保障部遇襲時，他說調查仍在進行，但攻擊速度與性質「顯示」可能得到人工智能工具協助。這是進行中的表述，不是已公布的技術鑑證。DWP遇襲已在日前正刊出現。</p>
+<p class="media-credit">路透／Jack Taylor（檔案照片）</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="y2">
+<img src="assets/y2.jpg" alt="The New York Times DealBook Summit，經《TechCrunch》" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">《TechCrunch》</p>
+<h3><a href="https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/" rel="noopener noreferrer" target="_blank">Anthropic 建議由合資格政府機構審核能力門檻；批評者指十四天實驗與遊說紀錄不一致（見專題）</a></h3>
+<p class="summary">Amodei除速度限制外，還建議強制風險評估、由政府或第三方做強制測試，以及派駐具僱員級權限的評估人員。《TechCrunch》引述批評者指，公司過去遊說紀錄與行政總裁文章並不完全一致；Anthropic發言人稱，公司對「損害前執法」的立場多年來有所轉變。這些是倡議與外界批評，不是已通過的法案。</p>
+<p class="media-credit">The New York Times DealBook Summit，經《TechCrunch》</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="y3">
+<img src="assets/f2.jpg" alt="Google 官方網誌" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">Google 官方網誌；並參《TechCrunch》</p>
+<h3><a href="https://blog.google/products-and-platforms/products/search/search-services-history-controls/" rel="noopener noreferrer" target="_blank">Google 把搜尋歷史與模型訓練脫鉤，選擇權只約束未來活動（見專題、h2）</a></h3>
+<p class="summary">Google新設定讓用戶在保留搜尋服務歷史的同時，拒絕將未來活動用於訓練生成式模型，並在未來數月全球推出。這是對今年稍早「不關歷史就等於同意訓練」做法的調整。律師事務所調查與人權組織批評是背景，不是判決。公告未處理已收集數據。詳見專題。</p>
+<p class="media-credit">Google 官方網誌</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="政策／監管熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#y1">y1 曼徹斯特契約與內閣委員會（A）</a></li>
+<li><span class="idx">2</span><span class="heat">A</span><a href="#y3">y3 Google 訓練選擇權（A）</a></li>
+<li><span class="idx">3</span><span class="heat">B</span><a href="#y2">y2 Anthropic 立法構想與批評（B）</a></li>
+</ol></aside>
+</div>
+<div id="opensource" class="cat-block">
+<h3 class="cat-head">開源／開發</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="o1">
+<img src="assets/o1.jpg" alt="Phoronix（該文配圖）" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Phoronix（援引樹莓派官方網誌）</p>
+<h3><a href="https://www.phoronix.com/news/Raspberry-Pi-OS-Daily-ISOs" rel="noopener noreferrer" target="_blank">樹莓派改為每日推出系統映像，並不再預裝 Firefox 或 Chromium，歸因於人工智能帶動的漏洞上報潮</a></h3>
+<p class="summary">Phoronix報道，Raspberry Pi OS因開源生態出現大量由人工智能帶動的安全問題上報，改為每日推出安裝映像，並不再預裝Firefox或Chromium。首次啟動精靈改為提供安裝其中一個瀏覽器的選項；不需要瀏覽器的用戶，系統上就不會有瀏覽器。官方仍建議持續更新。請用官方或產品配圖，勿只放Phoronix標誌。</p>
+<p class="media-credit">Phoronix（該文配圖）</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="o2">
+<img src="assets/o2.jpg" alt="Phoronix（該文配圖）" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">Phoronix（援引 Junio C Hamano 郵件列表宣布）</p>
+<h3><a href="https://www.phoronix.com/news/Git-2.98-rc0" rel="noopener noreferrer" target="_blank">Git 2.98-rc0 釋出，維護者稱之為邁向 Git 3.0 的倒數第三個版本</a></h3>
+<p class="summary">Git維護者Junio C Hamano宣布推出2.98候選版，稱之為邁向3.0的「倒數第三個」版本。後者預期將預設改用SHA-256、可能把預設分支改名，並把Rust列為必要編譯依賴；那些只是未來方向，不是這次候選版已經完成的切換。此候選版為「git history」新增可把一段提交摺成一次提交的squash子命令。不要寫成第三版已經正式發布。</p>
+<p class="media-credit">Phoronix（該文配圖）</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="o3">
+<img src="assets/o3.jpg" alt="Phoronix（該文配圖）" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">Phoronix</p>
+<h3><a href="https://www.phoronix.com/news/Tenstorrent-Atlantis-Linux-DT" rel="noopener noreferrer" target="_blank">Linux 7.5 有望合併 Tenstorrent Atlantis 平台的初步裝置樹支援</a></h3>
+<p class="summary">Phoronix報道，Tenstorrent Atlantis（十二納米台積電、八核RVA23兼容Ascalon-XG、標稱五十瓦）的初步裝置樹補丁已進入面向Linux 7.5的-next分支，預期在數週後的合併窗口進入主線。目前只涵蓋內部驗證板的中斷控制器與序列埠，完整機器描述尚待後續補丁。這只是補丁在排隊，並不表示7.5版核心已經發布，功能也不算完備。</p>
+<p class="media-credit">Phoronix（該文配圖）</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="開源／開發熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">B</span><a href="#o1">o1 樹莓派每日映像、停預裝瀏覽器（B）</a></li>
+<li><span class="idx">2</span><span class="heat">C</span><a href="#o2">o2 Git 2.98-rc0（C）</a></li>
+<li><span class="idx">3</span><span class="heat">C</span><a href="#o3">o3 Linux 7.5 Tenstorrent Atlantis 裝置樹（C）</a></li>
+</ol></aside>
+</div>
+</section>
+</div>
+<p class="site-foot">每日 IT 報 · 2026年12月1日 · 星期二<br>資料視覺專題版。週二稿，涵蓋 11-30 美國日間至 12-01 香港朝早。數字分源呈現，不合併。</p>
+</main>
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nodes = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    nodes.forEach(function (el) { el.classList.add('is-in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    nodes.forEach(function (el) { io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>

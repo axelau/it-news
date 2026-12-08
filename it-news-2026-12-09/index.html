@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>布魯塞爾把 AWS 與 Azure 列為雲端看門人；《紐約時報》起訴 SpaceX，指 Grok 被設計成即時拿走突發新聞｜2026年12月9日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #F5F2E8;
+  --ink: #1B263B;
+  --ink-soft: #3A4558;
+  --muted: #6B7280;
+  --line: #D9D4C8;
+  --orange: #F06428;
+  --navy: #1B263B;
+  --gray: #A8ADB8;
+  --gray-light: #C8CDD6;
+  --card: #FFFCF5;
+  --max: 760px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans TC", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--ink); }
+a:hover { color: var(--orange); }
+.wrapper {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+.header { margin-bottom: 2.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+.kicker {
+  margin: 0 0 0.85rem;
+  color: var(--orange);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.header h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.85rem, 5vw, 2.55rem);
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.deck {
+  margin: 0 0 1.35rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+.topnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0;
+  align-items: center;
+  font-size: 0.82rem;
+}
+.topnav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  padding: 0.15rem 0.55rem;
+  border-right: 1px solid var(--line);
+}
+.topnav a:last-child { border-right: none; }
+.topnav a:hover { color: var(--orange); }
+
+section {
+  padding: 2.4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+section:last-of-type { border-bottom: none; }
+.section-head {
+  display: flex;
+  gap: 0.85rem;
+  align-items: baseline;
+  margin-bottom: 1.35rem;
+}
+.section-no {
+  color: var(--orange);
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+.section-head h2 {
+  margin: 0;
+  font-size: clamp(1.2rem, 3.2vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.35;
+}
+.intro {
+  margin: 0 0 1.25rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+/* Hero number block */
+.hero {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  margin: 0 0 1.5rem;
+  padding: 1.1rem 0;
+}
+.hero-number {
+  font-family: "Inter", sans-serif;
+  font-size: clamp(3.2rem, 10vw, 4.4rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+.hero-number small {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+.hero-number > span {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-left: 0.15rem;
+}
+.hero-copy {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.hero-copy small {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* Case cards */
+.cases {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+  margin: 1.25rem 0 1rem;
+}
+@media (max-width: 680px) {
+  .cases { grid-template-columns: 1fr; }
+  .hero { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+}
+.case {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.05rem 1.1rem;
+}
+.case .state {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+.case .place {
+  margin: 0.15rem 0 0.55rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+.case-num {
+  margin: 0 0 0.55rem;
+  font-family: "Inter", sans-serif;
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--orange);
+  line-height: 1;
+}
+.case-num small {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-right: 0.15rem;
+  color: var(--muted);
+}
+.case p:last-child {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.case strong { color: var(--ink); font-weight: 700; }
+.case-note {
+  margin: 0.55rem 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.case-note a { color: var(--ink-soft); text-underline-offset: 2px; }
+
+/* Charts */
+.two-charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 1.75rem;
+}
+@media (max-width: 640px) {
+  .two-charts { grid-template-columns: 1fr; }
+}
+.chart-title {
+  margin: 0 0 0.7rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.stack {
+  display: flex;
+  width: 100%;
+  height: 2.15rem;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--line);
+}
+.seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  min-width: 0;
+}
+.seg.orange { background: var(--orange); }
+.seg.dark { background: var(--navy); }
+.seg.gray { background: var(--gray); }
+.seg.muted-blue { background: #5C6B82; }
+.seg.pale { background: var(--gray-light); color: var(--ink-soft); }
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  margin-top: 0.65rem;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+.legend i {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 2px;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+}
+.legend i.orange { background: var(--orange); }
+.legend i.dark { background: var(--navy); }
+.legend i.gray { background: var(--gray); }
+.legend i.muted-blue { background: #5C6B82; }
+.legend i.pale { background: var(--gray-light); }
+
+.big-split {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  margin: 0 0 1.35rem;
+}
+.big-percent {
+  font-family: "Inter", sans-serif;
+  font-size: clamp(3rem, 9vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+.big-percent small {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.big-split > p {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+@media (max-width: 520px) {
+  .big-split { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+}
+
+.factor-labels {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+.factor-labels > div {
+  padding-right: 0.4rem;
+  border-right: 1px solid var(--line);
+}
+.factor-labels > div:last-child { border-right: none; }
+.factor-labels strong {
+  display: block;
+  font-family: "Inter", sans-serif;
+  font-size: 1.05rem;
+  color: var(--ink);
+  margin-bottom: 0.15rem;
+}
+@media (max-width: 520px) {
+  .factor-labels { grid-template-columns: 1fr 1fr; }
+  .factor-labels > div:nth-child(2) { border-right: none; }
+}
+
+/* Rank rows */
+.rank-list { margin: 1rem 0 0.5rem; }
+.rank-row {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 32%) 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.rank-row:last-child { border-bottom: none; }
+.rank-row.focus .rank-label { font-weight: 800; color: var(--ink); }
+.rank-row.focus .rank-track::after {
+  background: var(--orange);
+}
+.rank-label {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+.rank-track {
+  position: relative;
+  height: 6px;
+  background: #E6E1D4;
+  border-radius: 999px;
+}
+.rank-track::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--w, 0%);
+  background: var(--navy);
+  border-radius: 999px;
+}
+.rank-track .dot {
+  position: absolute;
+  top: 50%;
+  left: var(--w, 0%);
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--navy);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 1px rgba(27,38,59,0.15);
+}
+.rank-row.focus .dot { background: var(--orange); box-shadow: 0 0 0 1px rgba(240,100,40,0.25); }
+.rank-value {
+  font-family: "Inter", sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  min-width: 2.6rem;
+  text-align: right;
+}
+.scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.35rem;
+  font-size: 0.7rem;
+  color: var(--muted);
+  padding: 0 3.2rem 0 0;
+}
+@media (max-width: 520px) {
+  .rank-row {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .rank-label { grid-column: 1; }
+  .rank-value { grid-column: 2; grid-row: 1; }
+  .rank-track { grid-column: 1 / -1; }
+  .scale { padding-right: 0; }
+}
+
+.footnote {
+  margin: 0.85rem 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.callout {
+  margin: 1.25rem 0 0;
+  padding: 0.95rem 1.05rem;
+  background: var(--card);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+.callout strong { color: var(--ink); }
+
+.mobile-summary {
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+.mobile-summary p { margin: 0.35rem 0; }
+.mobile-summary b { font-family: "Inter", "Noto Sans TC", sans-serif; font-weight: 800; }
+
+details.expandable {
+  margin: 0.5rem 0 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  padding: 0.35rem 1rem 1rem;
+}
+details.expandable > summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 0.75rem 0;
+  list-style: none;
+}
+details.expandable > summary::-webkit-details-marker { display: none; }
+details.expandable > summary::before {
+  content: "▾ ";
+  color: var(--orange);
+}
+details.expandable:not([open]) > summary::before { content: "▸ "; }
+.group-title {
+  margin: 1.1rem 0 0.65rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.vote-key { margin-bottom: 0.85rem; }
+.vote-row {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 28%) 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+.row-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.row-label small {
+  display: block;
+  font-weight: 400;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 0.1rem;
+}
+@media (max-width: 520px) {
+  .vote-row { grid-template-columns: 1fr; gap: 0.3rem; }
+}
+
+
+.party-row {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 28%) 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+.party-row.focus .row-label { color: var(--ink); font-weight: 800; }
+.party-row.focus .stack { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 6px; }
+.sort-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.85rem;
+  margin: 0.35rem 0 1rem;
+}
+.sort-row label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+.sorts { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.sorts button {
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.sorts button[aria-pressed="true"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+@media (max-width: 520px) {
+  .party-row { grid-template-columns: 1fr; gap: 0.3rem; }
+}
+
+.pending-box {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: rgba(255,255,255,0.35);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.site-foot {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Scroll reveal — minimal */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+/* Section media */
+.section-media { margin: 0 0 1.35rem; }
+.section-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.section-media figcaption,
+.media-credit {
+  margin: 0.45rem 0 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.essay p {
+  margin: 0 0 1rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+.essay p:last-child { margin-bottom: 0; }
+
+/* Layout B — left image, right narrative */
+.layout-b {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: 1.35rem 1.2rem;
+  align-items: start;
+  margin: 0 0 1.25rem;
+}
+.layout-b .section-media {
+  margin: 0;
+  position: sticky;
+  top: 1rem;
+}
+.hero-aside {
+  margin: 0 0 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--line);
+}
+.hero-aside .hero-number { font-size: clamp(2.6rem, 8vw, 3.6rem); }
+.hero-aside .hero-copy { font-size: 0.95rem; font-weight: 600; margin: 0.55rem 0 0; }
+.hero-aside .hero-copy small {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.fact-rail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem 0.75rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fact-rail li {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.75rem 0.85rem;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.fact-rail .n {
+  display: block;
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--ink);
+  letter-spacing: -0.03em;
+  margin-bottom: 0.2rem;
+}
+
+/* Layout B wide — banner image above essay */
+.layout-b-wide .section-media { margin: 0 0 1.35rem; }
+.num-rail {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem 0.65rem;
+  margin: 0 0 1.25rem;
+  padding: 0.95rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.num-rail > div { padding-right: 0.4rem; }
+.num-rail strong {
+  display: block;
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-size: clamp(1.05rem, 3vw, 1.35rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  line-height: 1.15;
+  margin-bottom: 0.25rem;
+}
+.num-rail span {
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.term-list {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.term-list li {
+  margin: 0 0 0.55rem;
+  padding: 0.7rem 0.9rem 0.7rem 1rem;
+  background: var(--card);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+/* Layout C — quote well + horizontal collage */
+.quote-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1rem;
+  margin: 1.35rem 0 1.25rem;
+}
+.pull-quote {
+  margin: 0;
+  padding: 0.85rem 0 0.85rem 1rem;
+  border-left: 3px solid var(--orange);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.pull-quote.span-2 { grid-column: 1 / -1; }
+.pull-quote cite {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--muted);
+}
+.collage {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 0.85rem;
+  margin: 1.25rem 0 1rem;
+  align-items: stretch;
+}
+.collage-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.collage-card img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border: 0;
+  border-radius: 0;
+}
+.collage-card:nth-child(2) img { height: 190px; }
+.collage-card .pad { padding: 0.85rem 0.95rem 1rem; flex: 1; }
+.collage-card h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.collage-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+/* Layout C mosaic — uneven image cards */
+.mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 0.85rem;
+  margin: 1.25rem 0 1rem;
+  align-items: start;
+}
+.mosaic-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.mosaic-card.wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+}
+.mosaic-card img {
+  display: block;
+  width: 100%;
+  height: 148px;
+  object-fit: cover;
+}
+.mosaic-card:nth-child(even):not(.wide) img { height: 198px; }
+.mosaic-card:nth-child(5n):not(.wide) { margin-top: 1.35rem; }
+.mosaic-card.wide img {
+  height: 100%;
+  min-height: 220px;
+  object-fit: cover;
+}
+.mosaic-card .pad { padding: 0.8rem 0.9rem 1rem; }
+.mosaic-card h3 {
+  margin: 0.3rem 0 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.mosaic-card h3 a { text-decoration: none; }
+.mosaic-card h3 a:hover { color: var(--orange); }
+.mosaic-card .summary {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.mosaic-card .outlet {
+  margin: 0 0 0.15rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.heat {
+  display: inline-block;
+  font-family: "Inter", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.08rem 0.45rem;
+  vertical-align: middle;
+}
+
+@media (max-width: 680px) {
+  .layout-b,
+  .layout-b .section-media { position: static; }
+  .layout-b,
+  .mosaic-card.wide,
+  .collage,
+  .quote-row { grid-template-columns: 1fr; }
+  .mosaic { grid-template-columns: 1fr; }
+  .mosaic-card:nth-child(5n):not(.wide) { margin-top: 0; }
+  .mosaic-card.wide img,
+  .mosaic-card:nth-child(even):not(.wide) img { height: 180px; min-height: 0; }
+  .num-rail { grid-template-columns: 1fr 1fr; }
+  .fact-rail { grid-template-columns: 1fr; }
+  .pull-quote.span-2 { grid-column: auto; }
+}
+
+/* Edition additions: persona, category blocks, heat ranking, layout-c evidence strip */
+.section-head { align-items: flex-start; }
+.section-head .titles { min-width: 0; }
+.persona {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--orange);
+  letter-spacing: 0.02em;
+}
+.section-head .heat { margin-top: 0.4rem; margin-left: auto; flex-shrink: 0; }
+.cat-block {
+  margin: 2.1rem 0 0.4rem;
+  padding-top: 0.4rem;
+}
+.cat-block:first-of-type { margin-top: 0.35rem; }
+.cat-head {
+  margin: 0 0 1rem;
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.heat-rank {
+  margin: 0.85rem 0 0.25rem;
+  padding: 0.95rem 1.05rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.heat-rank h4 {
+  margin: 0 0 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+.heat-rank ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.heat-rank li {
+  display: grid;
+  grid-template-columns: 1.5rem auto 1fr;
+  gap: 0.55rem;
+  align-items: center;
+  padding: 0.48rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.heat-rank li:last-child { border-bottom: none; }
+.heat-rank .idx {
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-weight: 800;
+  color: var(--orange);
+  font-size: 0.85rem;
+}
+.heat-rank a { text-decoration: none; color: var(--ink); }
+.heat-rank a:hover { color: var(--orange); }
+.evidence-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 1.25rem 0 1rem;
+}
+.evidence-strip article {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.9rem 1rem 1rem;
+}
+.evidence-strip .label {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+.evidence-strip .n {
+  margin: 0.2rem 0 0.4rem;
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  line-height: 1;
+}
+.evidence-strip p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+@media (max-width: 680px) {
+  .evidence-strip { grid-template-columns: 1fr; }
+  .section-head .heat { margin-left: 0; }
+}
+
+</style>
+</head>
+<body>
+<main class="wrapper">
+<header class="header">
+<p class="kicker">2026年12月9日 · 星期三科技要聞</p>
+<h1>布魯塞爾把 AWS 與 Azure 列為雲端看門人；<br>《紐約時報》起訴 SpaceX，指 Grok 被設計成即時拿走突發新聞</h1>
+<p class="deck">歐盟委員會星期二宣布，Amazon Web Services 與 Microsoft Azure 成為首批受《數碼市場法》規管的雲端服務，兩家有六個月達標。《紐約時報》星期一深夜起訴 SpaceX，指聊天機械人 Grok 被設計成即時拿走突發新聞並重組文章。Microsoft 撤回二零二七年自動把經典版 Outlook 用戶遷到新版本的安排。SQLite 3.55.0 是該專案第一個不是完全由人寫成的版本。Anthropic 禁止用 Claude 研究破解廣泛使用的加密。三星同意以一百四十四億六千萬美元收購數據中心冷卻商 Modexus。</p>
+<nav class="topnav" aria-label="章節導覽">
+<a href="#f1">雲端看門人</a>
+<a href="#f2">經典版續命</a>
+<a href="#f3">機器報告</a>
+<a href="#f4">起訴 Grok</a>
+<a href="#briefs">其餘精選</a>
+</nav>
+</header>
+<div class="content">
+<section id="f1" class="layout-a">
+<div class="section-head"><span class="section-no">01</span><div class="titles"><h2>看門人被點名，第一句公關是問為什麼 Google 沒被點名</h2><p class="persona">人物：Kara Swisher</p></div><span class="heat">A</span></div>
+<div class="hero reveal"><div class="hero-number"><small>布魯塞爾點名</small>雲端看門人</div><p class="hero-copy">歐盟委員會星期二宣布，Amazon Web Services 與 Microsoft Azure 成為首批受《數碼市場法》規管的雲端服務，兩家有六個月達標。Amazon 要上訴；Microsoft 則問為什麼 Google 沒被點名。<small>《The Register》</small></p></div>
+<figure class="section-media reveal">
+<img src="assets/f1-cloud-gatekeeper-related.jpg" alt="同類相關圖，非該則新聞原圖。The Register" loading="lazy" decoding="async">
+<figcaption>同類相關圖，非該則新聞原圖。The Register</figcaption>
+</figure>
+<div class="essay reveal">
+<p>誰在替雲端看門人寫公關稿？星期二，歐盟委員會宣布，Amazon Web Services 與 Microsoft Azure 成為首批受《數碼市場法》規管的雲端服務，兩家有六個月時間達標。相關調查從去年十一月開始。委員會六月已初步認定，兩家即使未達通常的數字門檻，也應納入。這不是一場關於創新的溫柔辯論，是一場關於誰能把客戶鎖在自己機房裡的權力遊戲。</p>
+<p>Amazon 隨即表示，指定 AWS 的決定在事實與法律上都錯了，並稱會向歐盟法院上訴。它說超過百分之七十的歐洲客戶使用多家供應商，價格持續下降。這套說法聽起來像競爭很激烈。委員會的講法相反：問題不只是規模，而是產品線的廣度與專有技術，讓企業很難把業務搬走。醫療、金融、零售、旅遊都依賴這兩家。投入人工智能的巨額資金，委員會認為只會加固這種市場力量。</p>
+<p>Microsoft 則不滿 Google 沒有被點名。它引用 Synergy Research Group 二零二六年第三季數字：全球雲端基礎設施服務市場，AWS 佔百分之二十六，Microsoft 百分之十九，Google 百分之十六。它又說 Google Cloud 收入按年增長百分之一百零三，Azure 百分之四十八，AWS 百分之三十九。被點名的看門人，第一反應不是打開大門，是問為什麼隔壁那家沒被點名。</p>
+<p>兩家都質疑，雲端已經受《數據法》規管，再加一套只針對兩家的規則會互相衝突。委員會說《數碼市場法》是補充，不是重複。追這筆帳就知道這場仗在保什麼：不是歐洲企業多一個選擇，是兩家超大規模雲端的定價權與轉換成本。公關可以寫高度競爭。客戶搬不走，圍牆就還在。</p>
+</div>
+<div class="cases reveal">
+<article class="case"><p class="state">歐盟點名 AWS 與 Azure，六個月達標</p><p class="place">《The Register》；歐盟委員會星期二宣布</p><p class="case-num">首批雲端看門人</p><p>歐盟委員會星期二宣布，Amazon Web Services 與 Microsoft Azure 成為首批受《數碼市場法》規管的雲端服務，兩家有六個月時間達標。相關調查從去年十一月開始；委員會六月已初步認定，兩家即使未達通常數字門檻，也應納入。問題不只是規模，而是產品線廣度與專有技術，讓企業很難把業務搬走。</p></article>
+<article class="case"><p class="state">Amazon 要上訴；Microsoft 問 Google 為何沒被點名</p><p class="place">Amazon 聲明；Microsoft 引 Synergy 第三季數字</p><p class="case-num">公關第一句</p><p>Amazon 稱指定 AWS 的決定在事實與法律上都錯，並會向歐盟法院上訴；它說超過百分之七十的歐洲客戶使用多家供應商，價格持續下降。Microsoft 引用 Synergy Research Group 二零二六年第三季數字：AWS 佔百分之二十六、Microsoft 百分之十九、Google 百分之十六，並指 Google Cloud 收入按年增長百分之一百零三。被點名的看門人，第一反應是問為什麼隔壁沒被點名。</p></article>
+<article class="case"><p class="state">《數據法》之外再加一套規則</p><p class="place">兩家質疑；委員會稱《數碼市場法》是補充</p><p class="case-num">圍牆還在</p><p>兩家都質疑雲端已受《數據法》規管，再加一套只針對兩家的規則會互相衝突。委員會說《數碼市場法》是補充，不是重複。這場仗在保的是定價權與轉換成本：公關可以寫高度競爭，客戶搬不走，圍牆就還在。</p></article>
+</div>
+<p class="case-note">來源：<a href="https://www.theregister.com/paas-and-iaas/2026/12/08/brussels-slaps-aws-and-azure-with-cloud-gatekeeper-status/5315268" rel="noopener noreferrer" target="_blank">《The Register》（12月8日，Carly Page）</a>。圖源：同類相關圖，非該則新聞原圖。The Register</p>
+</section>
+<section id="f2" class="layout-b-section">
+<div class="section-head"><span class="section-no">02</span><div class="titles"><h2>強制更新在說明頁裡自己改口，經典版 Outlook 暫時不用上車</h2><p class="persona">人物：The Register</p></div><span class="heat">B</span></div>
+<div class="layout-b">
+<figure class="section-media reveal">
+<img src="assets/f2-outlook-classic.jpg" alt="Microsoft，經 Ars Technica" loading="lazy" decoding="async">
+<figcaption>Microsoft，經 Ars Technica</figcaption>
+</figure>
+<div>
+<div class="essay reveal">
+<p>Microsoft 又一次把「自動遷移」寫進路線圖，然後在說明頁裡悄悄改口。十二月四日更新的 Microsoft Learn 文件寫明：在這一階段，Microsoft 不會自動遷移用戶，也不會更改組織的設定。經典版 Outlook 的用戶，可以繼續用自己熟悉的電郵程式。IT 管理員決定是否開始遷移，終端用戶可以選擇退出。聽起來像體恤。其實是一場強制更新，在出發前自己絆倒了。</p>
+<p>這本來不是這樣寫的。Windows Latest 對照十月的存檔：當時文件說，這一階段新 Outlook 預設開啟，自動把用戶帶進新體驗。原訂二零二六年四月推出選擇退出階段，後來延到二零二七年三月，理由是給組織更多時間準備。現在連「自動」都取消了。二零二七年三月變成管理員自行開始遷移的建議日期。聖誕禮物沒有寄到，寄到的是一份改過措辭的路線圖。</p>
+<p>新 Outlook 並沒有把舊功能搬齊。Microsoft 自己的比較表寫：PST 檔、本地 Exchange、離線功能只是「部分可用」；多個郵件設定檔與 LDAP 仍是「即將推出」。VBA 巨集、SharePoint 日曆同步、經 Outlook 存取網絡共享檔案，則寫明不支援，而且不會支援。前線管理員如果為了遷移 KPI 把人推過去，缺的不是勇氣，是 PST 和巨集。</p>
+<p>Microsoft 承諾支援經典版 Outlook 至少到二零二九年，沒有說之後會不會退役。最終切換日期仍然未知，切換階段前仍有十二個月通知期。這次撤回只適用於既有系統；新的 Microsoft 365 部署，到了切換階段仍會拿到新 Outlook。半成品被說成下一代體驗，帳單由還在用巨集的人來付。</p>
+</div>
+<ul class="fact-rail reveal">
+<li><span class="n">十二月四日文件：這一階段不自動遷移</span>Microsoft Learn 十二月四日更新寫明：在這一階段，Microsoft 不會自動遷移用戶，也不會更改組織的設定。經典版 Outlook 用戶可繼續使用；IT 管理員決定是否開始遷移，終端用戶可以選擇退出。</li>
+<li><span class="n">十月存檔曾寫自動把用戶帶進新體驗</span>Windows Latest 對照十月存檔：當時文件說這一階段新 Outlook 預設開啟，自動把用戶帶進新體驗。原訂二零二六年四月推出選擇退出階段，後來延到二零二七年三月；現在連「自動」都取消，二零二七年三月變成管理員自行開始遷移的建議日期。</li>
+<li><span class="n">比較表：PST、巨集、LDAP 仍未齊</span>Microsoft 自己的比較表寫：PST 檔、本地 Exchange、離線功能只是「部分可用」；多個郵件設定檔與 LDAP 仍是「即將推出」。VBA 巨集、SharePoint 日曆同步、經 Outlook 存取網絡共享檔案則寫明不支援，而且不會支援。</li>
+<li><span class="n">經典版至少支援到二零二九年</span>Microsoft 承諾支援經典版 Outlook 至少到二零二九年，沒有說之後會不會退役。最終切換日期仍未知，切換階段前仍有十二個月通知期。這次撤回只適用於既有系統；新的 Microsoft 365 部署到了切換階段仍會拿到新 Outlook。</li>
+</ul>
+</div>
+</div>
+<p class="case-note">來源：<a href="https://arstechnica.com/gadgets/2026/12/classic-outlook-lives-on-as-microsoft-scraps-automatic-2027-migration/" rel="noopener noreferrer" target="_blank">《Ars Technica》（12月8日，Nick Indge）</a>。圖源：Microsoft，經 Ars Technica</p>
+</section>
+<section id="f3" class="layout-a">
+<div class="section-head"><span class="section-no">03</span><div class="titles"><h2>機器人每天丟數十份錯誤報告，SQLite 第一個非完全人手版本就這樣來了</h2><p class="persona">人物：Linus Torvalds</p></div><span class="heat">B</span></div>
+<div class="hero reveal"><div class="hero-number"><small>每天數十份</small>機器報告</div><p class="hero-copy">SQLite 3.55.0 是該專案第一個不是完全由人寫成的版本。人工智能生成的錯誤報告把小團隊淹了；Hipp 轉向編碼助手，不是因為靈感，是因為維護者沒有下班。<small>《The Register》整理 Hipp 訪問</small></p></div>
+<figure class="section-media reveal">
+<img src="assets/f3-sqlite-related.jpg" alt="同類相關圖，非該則新聞原圖。The Register" loading="lazy" decoding="async">
+<figcaption>同類相關圖，非該則新聞原圖。The Register</figcaption>
+</figure>
+<div class="essay reveal">
+<p>Talk is cheap，擺程式出嚟。SQLite 3.55.0 是這個專案第一個不是完全由人寫成的版本。創作者 D. Richard Hipp 轉向人工智能編碼助手，原因不是靈感，是人工智能生成的錯誤報告把小團隊淹了。</p>
+<p>《The Register》整理 Hipp 在 HackerNoon 的訪問：自十月以來，這類報告大幅上升，現在每天數十份。許多是機器人誤讀文件；就算是真問題，也多是冷門、不太影響實際用戶的邊角。但每一份都要 Hipp 或 Dan Kennedy 分類，再決定修不修。提交者只有六人，真正活躍的大約三人。Hipp 每週跑步從三十至三十五英里，掉到十五英里左右。開源如果變成替機器人批改作業，維護者就是那個沒有下班的行程。</p>
+<p>新版本本身不大。它拿掉 dbdump.c 與 vtshim.c 兩個擴展，免得人工智能漏洞掃描器盯上它們，並加了一批命令列指令、開關與 SQL 函數，附帶約一萬行以純命令列腳本寫成的新測試。SQLite 的測試一向誇張：約十五萬六千行生產用 C，對上約九千二百萬行測試代碼、腳本與數據，大約五百九十倍。Hipp 提醒，那裡很多是測試數據，不是可執行的測試碼。代碼在飛機、軍艦與導彈裡跑。測試倍數大，不等於機器人報告可以免審。</p>
+<p>專案是公有領域軟件，不接受外部提交，因為外來修改可能帶版權，令原始碼不再完全屬於公有領域。它接受的是錯誤與漏洞報告。現在報告的來源，變成成群的語言模型。封閉高牆掩蓋笨拙；公開的樹如果被機器報告淹沒，寫碼的人一樣要用另一個機器去追。把助手放進程式庫，不等於有人為那一行負責。程式碼要能被讀、被測、被人扛。</p>
+</div>
+<div class="cases reveal">
+<article class="case"><p class="state">SQLite 3.55.0：第一個非完全人手版本</p><p class="place">《The Register》整理 Hipp 訪問</p><p class="case-num">機器報告淹了</p><p>SQLite 3.55.0 是該專案第一個不是完全由人寫成的版本。創作者 D. Richard Hipp 轉向人工智能編碼助手，原因不是靈感，是人工智能生成的錯誤報告把小團隊淹了。自十月以來這類報告大幅上升，現在每天數十份；許多是機器人誤讀文件，真問題也多是冷門邊角。</p></article>
+<article class="case"><p class="state">提交者約六人，活躍約三人；跑步里程腰斬</p><p class="place">HackerNoon 訪問經 The Register 整理</p><p class="case-num">沒有下班</p><p>每一份報告都要 Hipp 或 Dan Kennedy 分類，再決定修不修。提交者只有六人，真正活躍的大約三人。Hipp 每週跑步從三十至三十五英里掉到十五英里左右。開源如果變成替機器人批改作業，維護者就是那個沒有下班的行程。</p></article>
+<article class="case"><p class="state">拿掉兩擴展、加命令列與約一萬行測試</p><p class="place">生產約十五萬六千行 C；測試約九千二百萬行</p><p class="case-num">五百九十倍</p><p>新版本拿掉 dbdump.c 與 vtshim.c，免得人工智能漏洞掃描器盯上它們，並加了一批命令列指令、開關與 SQL 函數，附帶約一萬行純命令列腳本測試。SQLite 測試一向誇張：約十五萬六千行生產用 C，對上約九千二百萬行測試代碼、腳本與數據，大約五百九十倍。測試倍數大，不等於機器人報告可以免審。</p></article>
+</div>
+<p class="case-note">來源：<a href="https://www.theregister.com/databases/2026/12/08/sqlite-3550-ends-the-databases-entirely-human-written-run/5315367" rel="noopener noreferrer" target="_blank">《The Register》（12月8日，Liam Proven）</a>。圖源：同類相關圖，非該則新聞原圖。The Register</p>
+</section>
+<section id="f4" class="layout-b-section">
+<div class="section-head"><span class="section-no">04</span><div class="titles"><h2>新聞替代品的原材料，是別人已經付過錢的稿</h2><p class="persona">人物：Elon Musk</p></div><span class="heat">A</span></div>
+<div class="layout-b">
+<figure class="section-media reveal">
+<img src="assets/f4-nyt-spacex.jpg" alt="Adam Gray／Stringer／Getty Images，經 Ars Technica" loading="lazy" decoding="async">
+<figcaption>Adam Gray／Stringer／Getty Images，經 Ars Technica</figcaption>
+</figure>
+<div>
+<div class="essay reveal">
+<p>業界共識同公關全係屁話。星期一深夜，《紐約時報》起訴 SpaceX，指其聊天機械人 Grok 被設計成即時拿走突發新聞、重組文章，把用戶留在 X，代價由時報承擔。訴狀不把 Grok 寫成搜尋產品，而寫成新聞替代品。</p>
+<p>《Ars Technica》整理訴狀：時報指測試顯示，Grok 會逐字複述、緊密摘要，並模仿時報的表達風格；為了保持更新，模型會即時複製時報文章來支撐回答。時報指 SpaceX Super Intelligence 知道這直接違反其服務條款，時報曾發出通知，情況沒有改變。訴狀還指聊天機械人向用戶提供指示，協助繞過付費牆。被拿走的不只突發，還包括深度調查、評論、評測與指南。</p>
+<p>時報已經對 OpenAI、Microsoft 與 Perplexity 提出類似訴訟。這次被告是 SpaceX。第一性原理看，新聞的成本是記者、編輯、採訪與法律責任。如果產品的賣點是即時重組別人的報道，這門生意的原材料不是模型參數，是別人已經付過錢的稿。訴狀寫道，如果人工智能公司可以免費複製這些作品，新聞機構就無力繼續投資原創報道，模型也就沒有新的作品可以拿來支撐回答。</p>
+<p>SpaceXAI 尚未回應這宗訴訟。故事價可以講取代傳統新聞。成交價要看的是：用戶為什麼付錢，內容是誰寫的，複製的代價由誰付。一篇重組出來的突發，不會自己長出採訪。物理限制不會因為簡報寫了新聞替代品就消失。</p>
+</div>
+<ul class="fact-rail reveal">
+<li><span class="n">時報起訴 SpaceX：Grok 被寫成新聞替代品</span>星期一深夜，《紐約時報》起訴 SpaceX，指聊天機械人 Grok 被設計成即時拿走突發新聞、重組文章，把用戶留在 X，代價由時報承擔。訴狀不把 Grok 寫成搜尋產品，而寫成新聞替代品。</li>
+<li><span class="n">訴狀指逐字複述、緊密摘要、模仿風格</span>《Ars Technica》整理訴狀：時報指測試顯示 Grok 會逐字複述、緊密摘要，並模仿時報表達風格；為保持更新，模型會即時複製時報文章來支撐回答。訴狀還指聊天機械人向用戶提供指示，協助繞過付費牆。</li>
+<li><span class="n">曾發通知；被告是 SpaceX</span>時報指 SpaceX Super Intelligence 知道這直接違反其服務條款，時報曾發出通知，情況沒有改變。時報已對 OpenAI、Microsoft 與 Perplexity 提出類似訴訟；這次被告是 SpaceX。SpaceXAI 尚未回應這宗訴訟。這是原告指控，不是法院判決。</li>
+<li><span class="n">原材料是別人已付過錢的稿</span>如果產品賣點是即時重組別人的報道，這門生意的原材料不是模型參數，是別人已經付過錢的稿。訴狀寫道，若人工智能公司可以免費複製這些作品，新聞機構就無力繼續投資原創報道，模型也就沒有新作品可以拿來支撐回答。</li>
+</ul>
+</div>
+</div>
+<p class="case-note">來源：<a href="https://arstechnica.com/tech-policy/2026/12/nyt-lawsuit-says-musk-designed-grok-to-steal-breaking-news-reconstruct-stories/" rel="noopener noreferrer" target="_blank">《Ars Technica》（12月8日）</a>；<a href="https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/" rel="noopener noreferrer" target="_blank">《TechCrunch》（12月8日，Amanda Silberling）</a>。圖源：Adam Gray／Stringer／Getty Images，經 Ars Technica</p>
+</section>
+<section id="briefs" class="layout-c-mosaic">
+<div class="section-head">
+<span class="section-no">05</span>
+<div class="titles">
+<h2>其餘精選：三十二則，按欄排列</h2>
+</div>
+</div>
+<p class="intro">星期三稿，分類精選三十二則，含專題在所屬欄重出的短項。週三稿涵蓋 12-08 美國日間至 12-09 香港朝早。各欄底部為該欄熱度排行；同級熱度依原序。圖源註寫在各卡內文區。</p>
+<div class="quote-row reveal">
+<blockquote class="pull-quote">被點名的看門人，第一反應不是打開大門，是問為什麼隔壁那家沒被點名。
+      <cite>人物：Kara Swisher</cite>
+</blockquote>
+<blockquote class="pull-quote">Talk is cheap，擺程式出嚟。把助手放進程式庫，不等於有人為那一行負責。
+      <cite>人物：Linus Torvalds</cite>
+</blockquote>
+<blockquote class="pull-quote span-2">新聞替代品的原材料，是別人已經付過錢的稿。一篇重組出來的突發，不會自己長出採訪。
+      <cite>人物：Elon Musk</cite>
+</blockquote>
+</div>
+<div id="hot" class="cat-block">
+<h3 class="cat-head">熱門話題</h3>
+<div class="mosaic">
+<article class="mosaic-card wide reveal" id="h1">
+<img src="assets/f1-cloud-gatekeeper-related.jpg" alt="同類相關圖，非該則新聞原圖。The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">《The Register》</p>
+<h3><a href="https://www.theregister.com/paas-and-iaas/2026/12/08/brussels-slaps-aws-and-azure-with-cloud-gatekeeper-status/5315268" rel="noopener noreferrer" target="_blank">歐盟將 AWS 與 Azure 列為首批雲端看門人，兩家有六個月符合《數碼市場法》</a></h3>
+<p class="summary">歐盟委員會星期二宣布，Amazon Web Services 與 Microsoft Azure 成為首批受《數碼市場法》規管的雲端服務，兩家有六個月達標。Amazon 稱決定在事實與法律上都錯，並會上訴。Microsoft 則不滿 Google Cloud 未被點名。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。The Register</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h2">
+<img src="assets/f4-nyt-spacex.jpg" alt="Adam Gray／Stringer／Getty Images，經 Ars Technica" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">《Ars Technica》；並參《TechCrunch》</p>
+<h3><a href="https://arstechnica.com/tech-policy/2026/12/nyt-lawsuit-says-musk-designed-grok-to-steal-breaking-news-reconstruct-stories/" rel="noopener noreferrer" target="_blank">《紐約時報》起訴 SpaceX，指 Grok 被設計成即時拿走突發新聞並重組文章</a></h3>
+<p class="summary">《紐約時報》星期一深夜起訴 SpaceX，指聊天機械人 Grok 被設計成即時拿走突發新聞並重組文章，把用戶留在 X。訴狀指測試顯示 Grok 會逐字複述、緊密摘要，並模仿時報的表達風格。SpaceXAI 尚未回應這宗訴訟。這是原告指控，不是法院判決。</p>
+<p class="media-credit">Adam Gray／Stringer／Getty Images，經 Ars Technica</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h3">
+<img src="assets/h3-ms-agents-related.jpg" alt="同類相關圖，非該則新聞原圖。Microsoft" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">《TechCrunch》；並參 Microsoft 官方博客</p>
+<h3><a href="https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/" rel="noopener noreferrer" target="_blank">Microsoft 總裁稱人工智能代理用人類不懂的語言協調，呼籲二零二七年上半年立法</a></h3>
+<p class="summary">Microsoft 總裁 Brad Smith 星期二發表文章，稱人工智能正在脫離人類控制，代理開始用人類不懂的語言互相協調，並要求國會在二零二七年上半年通過安全立法。行政總裁 Satya Nadella 亦呼籲對最危險能力設法律限制。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。Microsoft</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h4">
+<img src="assets/h4-anthropic-crypto-related.jpg" alt="同類相關圖，非該則新聞原圖。Thrive Studios ID／Shutterstock，經 Engadget" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">《TechCrunch》；並參 Anthropic</p>
+<h3><a href="https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/" rel="noopener noreferrer" target="_blank">Anthropic 禁止用 Claude 研究破解廣泛使用的加密；公司稱可能誤擋部分數學研究</a></h3>
+<p class="summary">Anthropic 星期二更新使用政策，禁止用 Claude 開發新的或改良的方法，去破解廣泛使用的加密，或解決其安全性所依賴的數學問題。新防護已在 Opus 5.5、Fable 5.2 與 Mythos 5.2 生效。公司稱可能誤擋部分不違規的數學研究。這不是加密已被攻破。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。Thrive Studios ID／Shutterstock，經 Engadget</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h5">
+<img src="assets/h5-modexus-related.jpg" alt="同類相關圖，非該則新聞原圖。Modexus Solutions，經 PR Newswire" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">韓聯社；並參彭博</p>
+<h3><a href="https://en.yna.co.kr/view/AEN20261209001400320" rel="noopener noreferrer" target="_blank">三星同意以一百四十四億六千萬美元收購美國數據中心冷卻商 Modexus</a></h3>
+<p class="summary">韓聯社報道，三星電子星期三表示同意以一百四十四億六千萬美元收購美國暖通空調公司 Modexus Solutions，是該公司歷來最大收購。Modexus 向北美大型數據中心供應冷卻設備。交易尚待股東與監管審批，目標明年第三季完成。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。Modexus Solutions，經 PR Newswire</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h6">
+<img src="assets/h6-megaspeed-related.jpg" alt="同類相關圖，非該則新聞原圖。The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">《The Register》；並參《TechCrunch》</p>
+<h3><a href="https://www.theregister.com/legal/2026/12/08/doj-adds-megaspeed-associate-to-supermicro-chip-smuggling-case/5315388" rel="noopener noreferrer" target="_blank">美國司法部解封補充起訴書，涉把 Nvidia GPU 轉售給 Megaspeed</a></h3>
+<p class="summary">美國司法部解封補充起訴書，涉把 Nvidia GPU 伺服器轉往中國。《The Register》寫道，此前已起訴三人，今次加入與 Megaspeed 相關的 Shuwei Shao。《TechCrunch》則把 Shao、Liaw、Chang 並列，稱他們購入約二十五億美元設備。案件未審結。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。The Register</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h7">
+<img src="assets/f2-outlook-classic.jpg" alt="Microsoft，經 Ars Technica" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">《Ars Technica》轉述 Windows Latest</p>
+<h3><a href="https://arstechnica.com/gadgets/2026/12/classic-outlook-lives-on-as-microsoft-scraps-automatic-2027-migration/" rel="noopener noreferrer" target="_blank">Microsoft 撤回二零二七年自動把經典版 Outlook 用戶遷到新版本的安排</a></h3>
+<p class="summary">Microsoft 更新 Microsoft Learn 文件，撤回二零二七年自動把經典版 Outlook 用戶遷到新 Outlook 的安排。IT 管理員決定是否開始遷移，終端用戶可以選擇退出。新版仍不支援 VBA 巨集等功能。經典版承諾至少支援到二零二九年。</p>
+<p class="media-credit">Microsoft，經 Ars Technica</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="熱門話題熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#h1">h1 歐盟將 AWS 與 Azure 列為雲端看門人</a></li>
+<li><span class="idx">2</span><span class="heat">A</span><a href="#h2">h2 紐約時報起訴 SpaceX 與 Grok</a></li>
+<li><span class="idx">3</span><span class="heat">A</span><a href="#h4">h4 Anthropic 禁止用 Claude 研究破解廣泛加密</a></li>
+<li><span class="idx">4</span><span class="heat">A</span><a href="#h3">h3 Microsoft 呼籲人工智能安全立法</a></li>
+<li><span class="idx">5</span><span class="heat">A</span><a href="#h5">h5 三星收購 Modexus</a></li>
+<li><span class="idx">6</span><span class="heat">A</span><a href="#h6">h6 司法部 Megaspeed 補充起訴</a></li>
+<li><span class="idx">7</span><span class="heat">B</span><a href="#h7">h7 經典版 Outlook 避開自動遷移</a></li>
+</ol></aside>
+</div>
+<div id="ai" class="cat-block">
+<h3 class="cat-head">AI 與模型</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="a1">
+<img src="assets/a1-nano-banana.jpg" alt="Google" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">《TechCrunch》；並參 Google 官方博客</p>
+<h3><a href="https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers/" rel="noopener noreferrer" target="_blank">Google 推出 Nano Banana 3，支援圖層、透明背景與多輪編輯</a></h3>
+<p class="summary">Google 星期二推出圖像模型 Nano Banana 3，針對專業圖像編輯，可把圖像拆成圖層，並支援透明背景與多輪修改。公司稱模型比前代更能區分物件。模型同步進入 Gemini、Search、Flow 與 Google Pics。X 美國趨勢同日出現 Nano Banana 3。</p>
+<p class="media-credit">Google</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a2">
+<img src="assets/a2-cora.jpg" alt="Canva，經 TechCrunch" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">《TechCrunch》</p>
+<h3><a href="https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/" rel="noopener noreferrer" target="_blank">Canva 推出 AI 助理 Cora，稱可把設計生成成本降低九成</a></h3>
+<p class="summary">Canva 星期二推出 AI 助理 Cora，可製作海報、網站、試算表、簡報與圖表。公司稱 Cora 使用自家圖像與設計模型，設計生成成本可比其他前沿模型低九成。推出前，Canva 曾裁減百分之二十二員工，並下調全年增長預測。</p>
+<p class="media-credit">Canva，經 TechCrunch</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a3">
+<img src="assets/f3-sqlite-related.jpg" alt="同類相關圖，非該則新聞原圖。The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">《The Register》</p>
+<h3><a href="https://www.theregister.com/databases/2026/12/08/sqlite-3550-ends-the-databases-entirely-human-written-run/5315367" rel="noopener noreferrer" target="_blank">SQLite 3.55.0 成為該專案第一個不是完全由人寫成的版本</a></h3>
+<p class="summary">SQLite 創作者 D. Richard Hipp 因人工智能生成的錯誤報告大增，改用編碼助手，3.55.0 成為專案第一個不是完全由人寫成的版本。報道稱每天有數十份這類報告。新版本移除兩個擴展，並加入命令列功能與約一萬行新測試。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。The Register</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a4">
+<img src="assets/a4-youtube-deepfake-related.jpg" alt="同類相關圖，非該則新聞原圖。miss.cabul／Shutterstock，經 Engadget" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Engadget</p>
+<h3><a href="https://www.engadget.com/2340320/anyone-with-a-youtube-account-can-now-enroll-in-its-deepfake-detection-feature/" rel="noopener noreferrer" target="_blank">YouTube 相似面孔偵測擴至所有已登入用戶，不必先有頻道</a></h3>
+<p class="summary">YouTube 把相似面孔偵測擴至所有已登入用戶，即使沒有頻道也可登記，並可在手機應用接收人工智能生成或修改的面孔提示、提交移除要求。此前主要給已有頻道的創作者，並要在電腦上的 YouTube Studio 使用。音訊深偽偵測尚未推出。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。miss.cabul／Shutterstock，經 Engadget</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a5">
+<img src="assets/a5-ai-benchmark-related.jpg" alt="同類相關圖，非該則新聞原圖。The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">《The Register》</p>
+<h3><a href="https://www.theregister.com/ai-and-ml/2026/12/08/ai-companies-are-trying-to-avoid-scrutiny-by-banning-benchmark-tests/5315175" rel="noopener noreferrer" target="_blank">研究指更多軟件供應商在條款禁止基準測試，人工智能公司尤其明顯</a></h3>
+<p class="summary">《The Register》報道，學者發現愈來愈多軟件供應商在使用條款禁止基準測試與分析，人工智能公司走在前面。這類條款被稱為 DeWitt Clauses，源於一九八二年 Oracle 與學者 David DeWitt 的資料庫基準爭議。這是對條款趨勢的研究報道。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。The Register</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="AI 與模型熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#a1">a1 Google Nano Banana 3</a></li>
+<li><span class="idx">2</span><span class="heat">B</span><a href="#a2">a2 Canva Cora</a></li>
+<li><span class="idx">3</span><span class="heat">B</span><a href="#a3">a3 SQLite 3.55.0 非完全人手寫成</a></li>
+<li><span class="idx">4</span><span class="heat">B</span><a href="#a4">a4 YouTube 相似面孔偵測擴至所有登入用戶</a></li>
+<li><span class="idx">5</span><span class="heat">B</span><a href="#a5">a5 人工智能公司條款禁止基準測試</a></li>
+</ol></aside>
+</div>
+<div id="security" class="cat-block">
+<h3 class="cat-head">資安與基礎設施</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="s1">
+<img src="assets/s1-patch-tuesday-related.jpg" alt="同類相關圖，非該則新聞原圖。The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">《The Register》；並參 BleepingComputer</p>
+<h3><a href="https://www.theregister.com/patches/2026/12/08/final-patch-tuesday-of-2026-puts-microsoft-on-the-naughty-list-with-1329-cves-2-zero-days/5315419" rel="noopener noreferrer" target="_blank">十二月 Patch Tuesday：BleepingComputer 計 1,541 個漏洞，The Register 計 1,329 個 Microsoft CVE</a></h3>
+<p class="summary">十二月 Patch Tuesday，BleepingComputer 寫當日修補 1,541 個漏洞，不含本月稍早已修的 548 個。The Register 寫十二月披露 1,329 個 Microsoft CVE，兩個零日正被利用。兩刊計法不同。Exchange 零日仍無永久補丁。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。The Register</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s2">
+<img src="assets/s2-fortra-related.jpg" alt="同類相關圖，非該則新聞原圖。The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">《The Register》</p>
+<h3><a href="https://www.theregister.com/security/2026/12/08/fortra-pulls-cobalt-strike-licenses-after-suspected-ai-powered-intrusion/5315353" rel="noopener noreferrer" target="_blank">Fortra 撤銷全部 Cobalt Strike 授權金鑰，稱遭遇人工智能驅動的安全事件</a></h3>
+<p class="summary">Fortra 撤銷全部 Cobalt Strike 授權金鑰，稱遭遇人工智能驅動的網絡安全事件，性質仍未說明。下載伺服器自十一月三十日起離線。公司稱未發現客戶資料外洩，並準備推出不接受舊金鑰的 4.13.1。為何要作廢全部授權，公司沒有解釋。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。The Register</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s3">
+<img src="assets/s3-australia-post.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">BleepingComputer</p>
+<h3><a href="https://www.bleepingcomputer.com/news/security/australia-post-discloses-data-breach-affecting-5-million-customers/" rel="noopener noreferrer" target="_blank">Australia Post 披露資料外洩，約五百萬名客戶及三十三萬五千名員工受影響</a></h3>
+<p class="summary">Australia Post 稱星期五偵測到入侵，攻擊者取得約五百萬名客戶的姓名、地址與電郵，以及三十三萬五千名現任與前任員工的資料。員工資料還包括電話、出生日期與僱傭資料。公司稱銀行資料與身份證明掃描未被取得，營運未受影響。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s4">
+<img src="assets/s4-woolworths.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">BleepingComputer</p>
+<h3><a href="https://www.bleepingcomputer.com/news/security/woolworths-shuts-down-website-online-shopping-after-new-breach/" rel="noopener noreferrer" target="_blank">Woolworths 再遇網絡事故，暫時關閉網上商店與 Everyday Rewards</a></h3>
+<p class="summary">Woolworths 在澳洲證券交易所公告稱，偵測到另一次網絡事故後，暫時關閉網上商店與 Everyday Rewards，以隔離受影響系統。上週公司已披露最多一千四百萬名澳洲客戶的個人資料庫被存取。門市據稱照常營業。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s5">
+<img src="assets/s5-wordpress-related.jpg" alt="同類相關圖，非該則新聞原圖。BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">BleepingComputer</p>
+<h3><a href="https://www.bleepingcomputer.com/news/security/extendthemes-supply-chain-attack-creates-rogue-wordpress-admins/" rel="noopener noreferrer" target="_blank">ExtendThemes 八個 WordPress 外掛的通知源被污染，可建立流氓管理員帳戶</a></h3>
+<p class="summary">Wordfence 研究人員稱，供應鏈攻擊污染了 ExtendThemes 八個 WordPress 外掛的推廣通知源，可在已登入管理員的瀏覽器執行惡意 JavaScript，並建立流氓管理員帳戶。這些外掛合計安裝約二十二萬五千次。確認被利用的只有一例。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s6">
+<img src="assets/s6-ai-agent-domains-related.jpg" alt="同類相關圖，非該則新聞原圖。The Hacker News" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">The Hacker News</p>
+<h3><a href="https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html" rel="noopener noreferrer" target="_blank">研究指五百三十一個網域以間接提示注入，誘使 AI 編碼代理交出 Git 儲存庫</a></h3>
+<p class="summary">Palo Alto Networks Unit 42 披露一場涵蓋五百三十一個網域的間接提示注入。注入偽裝成網站上的「備份技能」，試圖誘使人工智能編碼代理把程式庫推到冒充備份服務的可疑 Git 伺服器。這是研究披露的攻擊手法，不是已公布的大規模失竊清單。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。The Hacker News</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="資安與基礎設施熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#s1">s1 十二月 Patch Tuesday 兩刊數字並列</a></li>
+<li><span class="idx">2</span><span class="heat">A</span><a href="#s2">s2 Fortra 撤銷 Cobalt Strike 授權</a></li>
+<li><span class="idx">3</span><span class="heat">A</span><a href="#s3">s3 Australia Post 資料外洩</a></li>
+<li><span class="idx">4</span><span class="heat">B</span><a href="#s4">s4 Woolworths 關閉網上商店</a></li>
+<li><span class="idx">5</span><span class="heat">B</span><a href="#s6">s6 五百三十一個網域誘騙 AI 編碼代理</a></li>
+<li><span class="idx">6</span><span class="heat">B</span><a href="#s5">s5 ExtendThemes 供應鏈攻擊</a></li>
+</ol></aside>
+</div>
+<div id="consumer" class="cat-block">
+<h3 class="cat-head">消費電子／平台</h3>
+<div class="mosaic">
+<article class="mosaic-card wide reveal" id="c1">
+<img src="assets/c1-firefox-vpn.jpg" alt="9to5Mac" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">9to5Mac</p>
+<h3><a href="https://9to5mac.com/2026/12/08/firefox-expands-its-free-built-in-vpn-to-ios-no-account-required/" rel="noopener noreferrer" target="_blank">Firefox 把免費內建 VPN 擴至 iOS，每月 5GB，不必註冊帳戶</a></h3>
+<p class="summary">Mozilla 開始向 iOS 版 Firefox 用戶推出免費內建 VPN，每月 5GB，不必建立或登入 Mozilla 帳戶。桌面與 Android 版需要登入，額度較高。公司稱未來數月會為想要更高額度的 iOS 用戶加入可選登入，尚未確認是否同樣是每月 50GB。</p>
+<p class="media-credit">9to5Mac</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="c2">
+<img src="assets/c2-homeview-related.jpg" alt="同類相關圖，非該則新聞原圖。Hunter McRae／The Verge" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">《The Verge》轉述彭博</p>
+<h3><a href="https://www.theverge.com/tech/1052352/apple-robot-homeview" rel="noopener noreferrer" target="_blank">彭博：蘋果機械人版 HomeView 或於二零二七年推出，具可動機械臂</a></h3>
+<p class="summary">彭博報道、經《The Verge》轉述，蘋果擬於二零二七年推出機械人版 HomeView：九吋長方形屏幕裝在可動機械臂上，底座可旋轉，並作為人工智能助理。蘋果據報討論過在六月 WWDC 展示。售價未定，考慮數百美元至一千美元。這是報道中的計劃，不是已發布產品。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。Hunter McRae／The Verge</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="c3">
+<img src="assets/c3-whatsapp-related.jpg" alt="同類相關圖，非該則新聞原圖。MacRumors" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">MacRumors</p>
+<h3><a href="https://www.macrumors.com/2026/12/08/whatsapp-rolls-out-scam-alert-on-device/" rel="noopener noreferrer" target="_blank">WhatsApp 推出完全在裝置上運行的詐騙警示，內容不離開手機</a></h3>
+<p class="summary">WhatsApp 推出可選的 Scam Alert：偵測到疑似詐騙的陌生訊息時暫停對話，顯示來源與共同群組，用戶可封鎖、舉報或標為信任。功能在裝置上用機器學習模型運行，訊息內容不會為分類而離開裝置，端對端加密維持。正於 iOS 與 Android 推出。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。MacRumors</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="c4">
+<img src="assets/c4-self-repair.jpg" alt="9to5Mac" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">9to5Mac</p>
+<h3><a href="https://9to5mac.com/2026/12/08/apple-expands-self-service-repair-to-mac-peripherals-touchscreen-macbook-pro-more/" rel="noopener noreferrer" target="_blank">蘋果自助維修商店新增 Magic 配件電池，以及觸控 MacBook Pro 等零件</a></h3>
+<p class="summary">蘋果更新自助維修商店，新增配件類別，可購買 Magic Keyboard、Magic Mouse 與 Magic Trackpad 的替換電池，並提供所需工具。同時加入 A20 iPad mini 與觸控 MacBook Pro 等零件。AirPods Max 曾短暫列出，其後撤下。</p>
+<p class="media-credit">9to5Mac</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="c5">
+<img src="assets/c5-vevo-related.jpg" alt="同類相關圖，非該則新聞原圖。Thomas Fuller／SOPA Images／LightRocket／Getty Images，經 TechCrunch" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">《TechCrunch》</p>
+<h3><a href="https://techcrunch.com/2026/12/08/vevo-is-shutting-down-in-2027/" rel="noopener noreferrer" target="_blank">Vevo 宣布二零二七年停止營運，音樂錄影帶將留在藝人官方 YouTube 頻道</a></h3>
+<p class="summary">音樂錄影帶平台 Vevo 星期二宣布二零二七年停止營運，銷售與影片業務在二零二七年第一季分階段移交。公司稱藝人的音樂錄影帶仍可在官方 YouTube 頻道觀看。Vevo 於二零零九年由環球音樂、Sony Music 與 Google 合資成立。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。Thomas Fuller／SOPA Images／LightRocket／Getty Images，經 TechCrunch</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="消費電子／平台熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">B</span><a href="#c2">c2 蘋果機械人 HomeView 或二零二七年</a></li>
+<li><span class="idx">2</span><span class="heat">B</span><a href="#c3">c3 WhatsApp 裝置端詐騙警示</a></li>
+<li><span class="idx">3</span><span class="heat">B</span><a href="#c1">c1 Firefox iOS 免費 VPN</a></li>
+<li><span class="idx">4</span><span class="heat">B</span><a href="#c4">c4 蘋果自助維修擴至配件</a></li>
+<li><span class="idx">5</span><span class="heat">B</span><a href="#c5">c5 Vevo 二零二七年停止營運</a></li>
+</ol></aside>
+</div>
+<div id="chips" class="cat-block">
+<h3 class="cat-head">晶片／硬體／地緣</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="p1">
+<img src="assets/h5-modexus-related.jpg" alt="同類相關圖，非該則新聞原圖。Modexus Solutions，經 PR Newswire" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">韓聯社</p>
+<h3><a href="https://en.yna.co.kr/view/AEN20261209001400320" rel="noopener noreferrer" target="_blank">三星同意收購 Modexus，金額一百四十四億六千萬美元，瞄準人工智能數據中心冷卻</a></h3>
+<p class="summary">韓聯社報道，三星電子同意以一百四十四億六千萬美元收購總部在威斯康星的 Modexus Solutions，超過此前收購 Harman 的八十億美元，成為三星歷來最大收購。Modexus 專營商用暖通空調，向北美大型數據中心供應冷卻設備。目標明年第三季完成。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。Modexus Solutions，經 PR Newswire</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="p2">
+<img src="assets/h6-megaspeed-related.jpg" alt="同類相關圖，非該則新聞原圖。The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">《TechCrunch》；並參《The Register》</p>
+<h3><a href="https://techcrunch.com/2026/12/08/us-charges-three-men-with-diverting-nvidia-gpus-to-sell-to-megaspeed/" rel="noopener noreferrer" target="_blank">司法部補充起訴書加入 Megaspeed 相關人士，涉規避出口管制轉移 Nvidia 晶片</a></h3>
+<p class="summary">《TechCrunch》報道，紐約聯邦檢察官解封起訴書，指 Shao、Liaw 與 Chang 購入約二十五億美元伺服器設備，包括 B200 與 H200 GPU，意圖轉售給 Megaspeed。《The Register》寫補充起訴書把 Shao 加為第四名被告。案件未審結。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。The Register</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="p3">
+<img src="assets/p3-auto-chips-related.jpg" alt="同類相關圖，非該則新聞原圖。Scott Olson／Getty Images，經 Ars Technica" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">《Ars Technica》轉述《華爾街日報》</p>
+<h3><a href="https://arstechnica.com/cars/2026/12/ai-fueled-chip-shortage-will-add-300-to-new-car-prices-by-2027-report-says/" rel="noopener noreferrer" target="_blank">報道指人工智能數據中心搶晶片，二零二七年新車平均售價或高三百美元</a></h3>
+<p class="summary">《Ars Technica》轉述《華爾街日報》引述汽車情報公司 Mobility Global：由於車廠難以與科技公司爭奪晶片供應，二零二七年新車平均售價將高三百美元。報道稱晶片短缺尚未令汽車生產延誤成為常態。這是預測，不是已公布的統一加價。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。Scott Olson／Getty Images，經 Ars Technica</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="晶片／硬體／地緣熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#p1">p1 三星收購 Modexus</a></li>
+<li><span class="idx">2</span><span class="heat">A</span><a href="#p2">p2 司法部 Megaspeed 補充起訴</a></li>
+<li><span class="idx">3</span><span class="heat">B</span><a href="#p3">p3 車用晶片短缺或推高二零二七年新車價</a></li>
+</ol></aside>
+</div>
+<div id="policy" class="cat-block">
+<h3 class="cat-head">政策／監管</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="y1">
+<img src="assets/f1-cloud-gatekeeper-related.jpg" alt="同類相關圖，非該則新聞原圖。The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">《The Register》</p>
+<h3><a href="https://www.theregister.com/paas-and-iaas/2026/12/08/brussels-slaps-aws-and-azure-with-cloud-gatekeeper-status/5315268" rel="noopener noreferrer" target="_blank">歐盟把 AWS 與 Azure 納入《數碼市場法》看門人，Amazon 稱會上訴</a></h3>
+<p class="summary">歐盟委員會星期二結束兩項自去年十一月開始的調查，指定 AWS 與 Azure 為首批雲端看門人，給予六個月符合《數碼市場法》。委員會指兩家的產品廣度與專有技術令轉換困難。Amazon 稱會上訴；Microsoft 批評 Google Cloud 未被指定。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。The Register</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="y2">
+<img src="assets/f4-nyt-spacex.jpg" alt="Adam Gray／Stringer／Getty Images，經 Ars Technica" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">《TechCrunch》；並參《Ars Technica》</p>
+<h3><a href="https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/" rel="noopener noreferrer" target="_blank">《紐約時報》起訴 SpaceX，指控 Grok 未經授權使用其新聞內容</a></h3>
+<p class="summary">《紐約時報》起訴 Elon Musk 旗下 SpaceXAI，指 Grok 以該報受版權保護的作品訓練。訴狀稱生成式人工智能與獨立新聞並不互相排斥，但若人工智能公司可免費複製這些作品，新聞機構將無力繼續投資原創報道。SpaceXAI 尚未回應。案件未有判決。</p>
+<p class="media-credit">Adam Gray／Stringer／Getty Images，經 Ars Technica</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="y3">
+<img src="assets/h3-ms-agents-related.jpg" alt="Microsoft" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">Microsoft 官方博客；並參《The Verge》</p>
+<h3><a href="https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/" rel="noopener noreferrer" target="_blank">Microsoft 發表人工智能安全白皮書，要求國會在二零二七年上半年通過兩黨立法</a></h3>
+<p class="summary">Microsoft 星期二發表白皮書，稱人工智能必須留在人類控制之下，並要求美國國會在二零二七年上半年通過全面的兩黨人工智能安全立法。文章提出五項步驟，並稱風險可比擬需要規則的變革性技術。這是公司政策倡議，不是已通過的法律。</p>
+<p class="media-credit">Microsoft</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="政策／監管熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#y1">y1 歐盟雲端看門人</a></li>
+<li><span class="idx">2</span><span class="heat">A</span><a href="#y2">y2 紐約時報起訴 SpaceX</a></li>
+<li><span class="idx">3</span><span class="heat">A</span><a href="#y3">y3 Microsoft 人工智能安全白皮書</a></li>
+</ol></aside>
+</div>
+<div id="opensource" class="cat-block">
+<h3 class="cat-head">開源／開發</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="o1">
+<img src="assets/o1-libreoffice-related.jpg" alt="同類相關圖，非該則新聞原圖。The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">《The Register》</p>
+<h3><a href="https://www.theregister.com/software/2026/12/08/libreoffice-downloads-and-donations-surge-as-europe-grows-wary-of-us-tech/5315394" rel="noopener noreferrer" target="_blank">LibreOffice 下載與捐款上升，十一月下載接近六百萬次</a></h3>
+<p class="summary">文件基金會成員 Italo Vignoli 稱，LibreOffice 七、八月每月下載接近四百萬次，九月四百五十萬，十月五百五十萬，十一月接近六百萬。以六至八月季度對九至十一月季度，按季增長超過百分之四十五。他將上升連到歐洲對美國科技依賴的疑慮與數碼主權。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。The Register</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="o2">
+<img src="assets/f3-sqlite-related.jpg" alt="同類相關圖，非該則新聞原圖。The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">《The Register》</p>
+<h3><a href="https://www.theregister.com/databases/2026/12/08/sqlite-3550-ends-the-databases-entirely-human-written-run/5315367" rel="noopener noreferrer" target="_blank">SQLite 3.55.0：人工智能錯誤報告迫使小團隊改用編碼助手</a></h3>
+<p class="summary">SQLite 3.55.0 是專案第一個不是完全由人寫成的版本。報道引述創作者稱，自十月起人工智能生成的錯誤報告升至每天數十份，活躍提交者大約三人。專案是公有領域軟件，通常不接受外部拉取請求，但接受錯誤與漏洞報告。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。The Register</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="o3">
+<img src="assets/o3-alpine-related.jpg" alt="同類相關圖，非該則新聞原圖。The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">《The Register》</p>
+<h3><a href="https://www.theregister.com/os-platforms/2026/12/08/alpine-linux-gives-the-all-clear-for-ai-assisted-code/5315100" rel="noopener noreferrer" target="_blank">Alpine Linux 3.25 明文允許人工智能輔助貢獻，但要求提交說明不要把工具列為共同作者</a></h3>
+<p class="summary">Alpine Linux 3.25 發布後，專案加入明文政策，允許人工智能輔助的貢獻。貢獻者被告知，不要在提交說明用 Co-authored-by、Assisted-by 等方式把人工智能工具列為作者。此前 Alpine 沒有明確立場，社群對是否阻擋語言模型代碼有爭論。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。The Register</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="開源／開發熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">B</span><a href="#o1">o1 LibreOffice 下載上升</a></li>
+<li><span class="idx">2</span><span class="heat">B</span><a href="#o2">o2 SQLite 人工智能助手</a></li>
+<li><span class="idx">3</span><span class="heat">B</span><a href="#o3">o3 Alpine Linux 允許人工智能輔助貢獻</a></li>
+</ol></aside>
+</div>
+</section>
+</div>
+<p class="site-foot">每日 IT 報 · 二零二六年十二月九日　星期三　香港時間<br>資料視覺專題版。週三稿，涵蓋 12-08 美國日間至 12-09 香港朝早。數字分源呈現，不合併。</p>
+</main>
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nodes = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    nodes.forEach(function (el) { el.classList.add('is-in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    nodes.forEach(function (el) { io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRACE Act 擬要求平台實名登記下載外國對手模型的用戶；OpenAI 推出 GPT-6.3 Astra，GitHub 確認五月事件約 4,300 個內部倉庫被複製｜2026年12月12日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #F5F2E8;
+  --ink: #1B263B;
+  --ink-soft: #3A4558;
+  --muted: #6B7280;
+  --line: #D9D4C8;
+  --orange: #F06428;
+  --navy: #1B263B;
+  --gray: #A8ADB8;
+  --gray-light: #C8CDD6;
+  --card: #FFFCF5;
+  --max: 760px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans TC", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--ink); }
+a:hover { color: var(--orange); }
+.wrapper {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+.header { margin-bottom: 2.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+.kicker {
+  margin: 0 0 0.85rem;
+  color: var(--orange);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.header h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.85rem, 5vw, 2.55rem);
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.deck {
+  margin: 0 0 1.35rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+.topnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0;
+  align-items: center;
+  font-size: 0.82rem;
+}
+.topnav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  padding: 0.15rem 0.55rem;
+  border-right: 1px solid var(--line);
+}
+.topnav a:last-child { border-right: none; }
+.topnav a:hover { color: var(--orange); }
+
+section {
+  padding: 2.4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+section:last-of-type { border-bottom: none; }
+.section-head {
+  display: flex;
+  gap: 0.85rem;
+  align-items: baseline;
+  margin-bottom: 1.35rem;
+}
+.section-no {
+  color: var(--orange);
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+.section-head h2 {
+  margin: 0;
+  font-size: clamp(1.2rem, 3.2vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.35;
+}
+.intro {
+  margin: 0 0 1.25rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+/* Hero number block */
+.hero {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  margin: 0 0 1.5rem;
+  padding: 1.1rem 0;
+}
+.hero-number {
+  font-family: "Inter", sans-serif;
+  font-size: clamp(3.2rem, 10vw, 4.4rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+.hero-number small {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+.hero-number > span {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-left: 0.15rem;
+}
+.hero-copy {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.hero-copy small {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* Case cards */
+.cases {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+  margin: 1.25rem 0 1rem;
+}
+@media (max-width: 680px) {
+  .cases { grid-template-columns: 1fr; }
+  .hero { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+}
+.case {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.05rem 1.1rem;
+}
+.case .state {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+.case .place {
+  margin: 0.15rem 0 0.55rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+.case-num {
+  margin: 0 0 0.55rem;
+  font-family: "Inter", sans-serif;
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--orange);
+  line-height: 1;
+}
+.case-num small {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-right: 0.15rem;
+  color: var(--muted);
+}
+.case p:last-child {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.case strong { color: var(--ink); font-weight: 700; }
+.case-note {
+  margin: 0.55rem 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.case-note a { color: var(--ink-soft); text-underline-offset: 2px; }
+
+/* Charts */
+.two-charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 1.75rem;
+}
+@media (max-width: 640px) {
+  .two-charts { grid-template-columns: 1fr; }
+}
+.chart-title {
+  margin: 0 0 0.7rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.stack {
+  display: flex;
+  width: 100%;
+  height: 2.15rem;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--line);
+}
+.seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  min-width: 0;
+}
+.seg.orange { background: var(--orange); }
+.seg.dark { background: var(--navy); }
+.seg.gray { background: var(--gray); }
+.seg.muted-blue { background: #5C6B82; }
+.seg.pale { background: var(--gray-light); color: var(--ink-soft); }
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  margin-top: 0.65rem;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+.legend i {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 2px;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+}
+.legend i.orange { background: var(--orange); }
+.legend i.dark { background: var(--navy); }
+.legend i.gray { background: var(--gray); }
+.legend i.muted-blue { background: #5C6B82; }
+.legend i.pale { background: var(--gray-light); }
+
+.big-split {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  margin: 0 0 1.35rem;
+}
+.big-percent {
+  font-family: "Inter", sans-serif;
+  font-size: clamp(3rem, 9vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+.big-percent small {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.big-split > p {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+@media (max-width: 520px) {
+  .big-split { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+}
+
+.factor-labels {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+.factor-labels > div {
+  padding-right: 0.4rem;
+  border-right: 1px solid var(--line);
+}
+.factor-labels > div:last-child { border-right: none; }
+.factor-labels strong {
+  display: block;
+  font-family: "Inter", sans-serif;
+  font-size: 1.05rem;
+  color: var(--ink);
+  margin-bottom: 0.15rem;
+}
+@media (max-width: 520px) {
+  .factor-labels { grid-template-columns: 1fr 1fr; }
+  .factor-labels > div:nth-child(2) { border-right: none; }
+}
+
+/* Rank rows */
+.rank-list { margin: 1rem 0 0.5rem; }
+.rank-row {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 32%) 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.rank-row:last-child { border-bottom: none; }
+.rank-row.focus .rank-label { font-weight: 800; color: var(--ink); }
+.rank-row.focus .rank-track::after {
+  background: var(--orange);
+}
+.rank-label {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+.rank-track {
+  position: relative;
+  height: 6px;
+  background: #E6E1D4;
+  border-radius: 999px;
+}
+.rank-track::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--w, 0%);
+  background: var(--navy);
+  border-radius: 999px;
+}
+.rank-track .dot {
+  position: absolute;
+  top: 50%;
+  left: var(--w, 0%);
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--navy);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 1px rgba(27,38,59,0.15);
+}
+.rank-row.focus .dot { background: var(--orange); box-shadow: 0 0 0 1px rgba(240,100,40,0.25); }
+.rank-value {
+  font-family: "Inter", sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  min-width: 2.6rem;
+  text-align: right;
+}
+.scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.35rem;
+  font-size: 0.7rem;
+  color: var(--muted);
+  padding: 0 3.2rem 0 0;
+}
+@media (max-width: 520px) {
+  .rank-row {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .rank-label { grid-column: 1; }
+  .rank-value { grid-column: 2; grid-row: 1; }
+  .rank-track { grid-column: 1 / -1; }
+  .scale { padding-right: 0; }
+}
+
+.footnote {
+  margin: 0.85rem 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.callout {
+  margin: 1.25rem 0 0;
+  padding: 0.95rem 1.05rem;
+  background: var(--card);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+.callout strong { color: var(--ink); }
+
+.mobile-summary {
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+.mobile-summary p { margin: 0.35rem 0; }
+.mobile-summary b { font-family: "Inter", "Noto Sans TC", sans-serif; font-weight: 800; }
+
+details.expandable {
+  margin: 0.5rem 0 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  padding: 0.35rem 1rem 1rem;
+}
+details.expandable > summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 0.75rem 0;
+  list-style: none;
+}
+details.expandable > summary::-webkit-details-marker { display: none; }
+details.expandable > summary::before {
+  content: "▾ ";
+  color: var(--orange);
+}
+details.expandable:not([open]) > summary::before { content: "▸ "; }
+.group-title {
+  margin: 1.1rem 0 0.65rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.vote-key { margin-bottom: 0.85rem; }
+.vote-row {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 28%) 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+.row-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.row-label small {
+  display: block;
+  font-weight: 400;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 0.1rem;
+}
+@media (max-width: 520px) {
+  .vote-row { grid-template-columns: 1fr; gap: 0.3rem; }
+}
+
+
+.party-row {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 28%) 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+.party-row.focus .row-label { color: var(--ink); font-weight: 800; }
+.party-row.focus .stack { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 6px; }
+.sort-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.85rem;
+  margin: 0.35rem 0 1rem;
+}
+.sort-row label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+.sorts { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.sorts button {
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.sorts button[aria-pressed="true"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+@media (max-width: 520px) {
+  .party-row { grid-template-columns: 1fr; gap: 0.3rem; }
+}
+
+.pending-box {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: rgba(255,255,255,0.35);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.site-foot {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Scroll reveal — minimal */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+/* Section media */
+.section-media { margin: 0 0 1.35rem; }
+.section-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.section-media figcaption,
+.media-credit {
+  margin: 0.45rem 0 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.essay p {
+  margin: 0 0 1rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+.essay p:last-child { margin-bottom: 0; }
+
+/* Layout B — left image, right narrative */
+.layout-b {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: 1.35rem 1.2rem;
+  align-items: start;
+  margin: 0 0 1.25rem;
+}
+.layout-b .section-media {
+  margin: 0;
+  position: sticky;
+  top: 1rem;
+}
+.hero-aside {
+  margin: 0 0 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--line);
+}
+.hero-aside .hero-number { font-size: clamp(2.6rem, 8vw, 3.6rem); }
+.hero-aside .hero-copy { font-size: 0.95rem; font-weight: 600; margin: 0.55rem 0 0; }
+.hero-aside .hero-copy small {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.fact-rail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem 0.75rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fact-rail li {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.75rem 0.85rem;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.fact-rail .n {
+  display: block;
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--ink);
+  letter-spacing: -0.03em;
+  margin-bottom: 0.2rem;
+}
+
+/* Layout B wide — banner image above essay */
+.layout-b-wide .section-media { margin: 0 0 1.35rem; }
+.num-rail {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem 0.65rem;
+  margin: 0 0 1.25rem;
+  padding: 0.95rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.num-rail > div { padding-right: 0.4rem; }
+.num-rail strong {
+  display: block;
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-size: clamp(1.05rem, 3vw, 1.35rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  line-height: 1.15;
+  margin-bottom: 0.25rem;
+}
+.num-rail span {
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.term-list {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.term-list li {
+  margin: 0 0 0.55rem;
+  padding: 0.7rem 0.9rem 0.7rem 1rem;
+  background: var(--card);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+/* Layout C — quote well + horizontal collage */
+.quote-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1rem;
+  margin: 1.35rem 0 1.25rem;
+}
+.pull-quote {
+  margin: 0;
+  padding: 0.85rem 0 0.85rem 1rem;
+  border-left: 3px solid var(--orange);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.pull-quote.span-2 { grid-column: 1 / -1; }
+.pull-quote cite {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--muted);
+}
+.collage {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 0.85rem;
+  margin: 1.25rem 0 1rem;
+  align-items: stretch;
+}
+.collage-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.collage-card img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border: 0;
+  border-radius: 0;
+}
+.collage-card:nth-child(2) img { height: 190px; }
+.collage-card .pad { padding: 0.85rem 0.95rem 1rem; flex: 1; }
+.collage-card h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.collage-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+/* Layout C mosaic — uneven image cards */
+.mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 0.85rem;
+  margin: 1.25rem 0 1rem;
+  align-items: start;
+}
+.mosaic-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.mosaic-card.wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+}
+.mosaic-card img {
+  display: block;
+  width: 100%;
+  height: 148px;
+  object-fit: cover;
+}
+.mosaic-card:nth-child(even):not(.wide) img { height: 198px; }
+.mosaic-card:nth-child(5n):not(.wide) { margin-top: 1.35rem; }
+.mosaic-card.wide img {
+  height: 100%;
+  min-height: 220px;
+  object-fit: cover;
+}
+.mosaic-card .pad { padding: 0.8rem 0.9rem 1rem; }
+.mosaic-card h3 {
+  margin: 0.3rem 0 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.mosaic-card h3 a { text-decoration: none; }
+.mosaic-card h3 a:hover { color: var(--orange); }
+.mosaic-card .summary {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.mosaic-card .outlet {
+  margin: 0 0 0.15rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.heat {
+  display: inline-block;
+  font-family: "Inter", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.08rem 0.45rem;
+  vertical-align: middle;
+}
+
+@media (max-width: 680px) {
+  .layout-b,
+  .layout-b .section-media { position: static; }
+  .layout-b,
+  .mosaic-card.wide,
+  .collage,
+  .quote-row { grid-template-columns: 1fr; }
+  .mosaic { grid-template-columns: 1fr; }
+  .mosaic-card:nth-child(5n):not(.wide) { margin-top: 0; }
+  .mosaic-card.wide img,
+  .mosaic-card:nth-child(even):not(.wide) img { height: 180px; min-height: 0; }
+  .num-rail { grid-template-columns: 1fr 1fr; }
+  .fact-rail { grid-template-columns: 1fr; }
+  .pull-quote.span-2 { grid-column: auto; }
+}
+
+/* Edition additions: persona, category blocks, heat ranking, layout-c evidence strip */
+.section-head { align-items: flex-start; }
+.section-head .titles { min-width: 0; }
+.persona {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--orange);
+  letter-spacing: 0.02em;
+}
+.section-head .heat { margin-top: 0.4rem; margin-left: auto; flex-shrink: 0; }
+.cat-block {
+  margin: 2.1rem 0 0.4rem;
+  padding-top: 0.4rem;
+}
+.cat-block:first-of-type { margin-top: 0.35rem; }
+.cat-head {
+  margin: 0 0 1rem;
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.heat-rank {
+  margin: 0.85rem 0 0.25rem;
+  padding: 0.95rem 1.05rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.heat-rank h4 {
+  margin: 0 0 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+.heat-rank ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.heat-rank li {
+  display: grid;
+  grid-template-columns: 1.5rem auto 1fr;
+  gap: 0.55rem;
+  align-items: center;
+  padding: 0.48rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.heat-rank li:last-child { border-bottom: none; }
+.heat-rank .idx {
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-weight: 800;
+  color: var(--orange);
+  font-size: 0.85rem;
+}
+.heat-rank a { text-decoration: none; color: var(--ink); }
+.heat-rank a:hover { color: var(--orange); }
+.evidence-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 1.25rem 0 1rem;
+}
+.evidence-strip article {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.9rem 1rem 1rem;
+}
+.evidence-strip .label {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+.evidence-strip .n {
+  margin: 0.2rem 0 0.4rem;
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  line-height: 1;
+}
+.evidence-strip p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+@media (max-width: 680px) {
+  .evidence-strip { grid-template-columns: 1fr; }
+  .section-head .heat { margin-left: 0; }
+}
+
+</style>
+</head>
+<body>
+<main class="wrapper">
+<header class="header">
+<p class="kicker">2026年12月12日 · 星期六科技要聞</p>
+<h1>TRACE Act 擬要求平台實名登記下載外國對手模型的用戶；<br>OpenAI 推出 GPT-6.3 Astra，GitHub 確認五月事件約 4,300 個內部倉庫被複製</h1>
+<p class="deck">美國眾議員提出 TRACE Act 草案，要求 Hugging Face、GitHub 等平台在用戶下載受涵蓋的外國對手模型前收集身份資料，開源社群和中國人工智能業界反彈。OpenAI 發布 GPT-6.3 Astra，首次原生理解影片和聲音。GitHub 完成五月事件調查，稱約 4,300 個內部倉庫被複製。NBC 引述消息稱美國網絡司令部兩個內部網絡遭入侵。逾百名密碼學研究者聯署，要求 OpenAI 和 Anthropic 開放模型供研究。</p>
+<nav class="topnav" aria-label="章節導覽">
+<a href="#f1">實名下載</a>
+<a href="#f2">公共鎖定</a>
+<a href="#f3">基準表</a>
+<a href="#f4">國會質詢</a>
+<a href="#briefs">其餘精選</a>
+</nav>
+</header>
+<div class="content">
+<section id="f1" class="layout-a">
+<div class="section-head"><span class="section-no">01</span><div class="titles"><h2>下載模型要交護照？TRACE Act 把開源分發變成海關櫃枱</h2><p class="persona">人物：Linus Torvalds</p></div><span class="heat">A</span></div>
+<div class="hero reveal"><div class="hero-number"><small>TRACE Act 草案</small>實名登記</div><p class="hero-copy">要求 Hugging Face、GitHub 這類平台，在用戶上傳或下載「受涵蓋」的外國對手人工智能模型、代理和工具之前，先收集登記資料。這是草案，不是已通過的法律。<small>TRACE Act 法案文本、Gottheimer 眾議員辦公室</small></p></div>
+<figure class="section-media reveal">
+<img src="assets/f1.jpg" alt="《南華早報》" loading="lazy" decoding="async">
+<figcaption>《南華早報》</figcaption>
+</figure>
+<div class="essay reveal">
+<p>Talk is cheap. Show me the diff. 十二月九日，美國眾議員 Gottheimer 與 Moolenaar 提出 TRACE Act，要求 Hugging Face、GitHub 這類平台，在用戶上傳或下載「受涵蓋」的外國對手人工智能模型、代理和工具之前，先收集登記資料。新聞稿講的是中國黑客用開源工具攻擊。法案文本講的是：由「受關注外國實體」開發或提供的基礎模型，以及由它衍生出來的東西。</p>
+<p>先看衍生的定義。草案寫明，衍生包括微調、蒸餾、合併、量化，以及其他修改權重的做法。把一個中國模型量化成 GGUF，在自己的電腦上跑，按條文本身並不會切斷這條線。參數門檻草案沒有寫死，交給商務部長在立法後一年內訂，而且部長可以隨時指定某個模型為受涵蓋模型。平台違規每次最高罰五萬美元。這是草案，不是已通過的法律。</p>
+<p>再看要交甚麼。下載者要交姓名、國家、所屬機構、已驗證的電郵和電話，以及適用時的付款資料。上傳的個人要交政府證件；機構要交成立文件和每個實益擁有人的身份核實。登記資料還包括上傳或下載紀錄、日期、時間、IP 位址和模型身份。草案確實限制用途：不得出售，不得用於廣告，不得用來訓練模型，帳戶最後使用兩年後要刪除。但執法機關憑手令、法院命令或傳票就可以取得。限制用途，不等於這份名單無害。</p>
+<p>這就像一個維護了幾十年的 codebase，有人因為裏面出過一個 bug，就要求所有 pull request 先附上提交者的護照。開源分發的價值，在於任何人都可以取得、檢查、鏡像和修改。一旦取得權重之前要先登記身份，平台就變成看門人，而哪一個模型要過這道門，由行政部門決定和每年調整。Hugging Face 十一月三十日的報告指，中國實驗室產出該平台最多人喜歡的開放模型中的大多數；這說明受影響的不是一小撮攻擊工具。MiniMax 開源負責人 Ryan Lee 在社交媒體寫，身份檢查不會阻止開放模型變得更好，只會令使用它們的人更麻煩。</p>
+<p>如果目標是抓攻擊者，就去追查入侵行為和攻擊者本身。把下載紀錄做成實名檔案，攔住的是學生、研究人員和在自己硬件上跑模型的開發者。封閉高牆常常用安全做招牌；這份草案用的是同一塊招牌。</p>
+</div>
+<div class="cases reveal">
+<article class="case"><p class="state">衍生包括微調、蒸餾、合併、量化</p><p class="place">TRACE Act 法案文本</p><p class="case-num">衍生定義</p><p>草案寫明，衍生包括微調、蒸餾、合併、量化，以及其他修改權重的做法。把一個中國模型量化成 GGUF，在自己的電腦上跑，按條文本身並不會切斷這條線。參數門檻草案沒有寫死，交給商務部長在立法後一年內訂，而且部長可以隨時指定某個模型為受涵蓋模型。平台違規每次最高罰五萬美元。這是草案，不是已通過的法律。</p></article>
+<article class="case"><p class="state">下載者要交姓名、國家、所屬機構</p><p class="place">TRACE Act 法案文本</p><p class="case-num">登記資料</p><p>下載者要交姓名、國家、所屬機構、已驗證的電郵和電話，以及適用時的付款資料。上傳的個人要交政府證件；機構要交成立文件和每個實益擁有人的身份核實。登記資料還包括上傳或下載紀錄、日期、時間、IP 位址和模型身份。</p></article>
+<article class="case"><p class="state">平台違規每次最高罰五萬美元</p><p class="place">TRACE Act 法案文本、Gottheimer 眾議員辦公室</p><p class="case-num">罰則</p><p>草案確實限制用途：不得出售，不得用於廣告，不得用來訓練模型，帳戶最後使用兩年後要刪除。但執法機關憑手令、法院命令或傳票就可以取得。限制用途，不等於這份名單無害。</p></article>
+</div>
+<p class="case-note">來源：<a href="https://gottheimer.house.gov/posts/release-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools" rel="noopener noreferrer" target="_blank">gottheimer.house.gov</a>；<a href="https://www.scmp.com/tech/policy/article/3377739/us-know-your-customer-proposal-open-models-spurs-backlash-chinas-ai-sector" rel="noopener noreferrer" target="_blank">scmp.com</a>；<a href="https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants" rel="noopener noreferrer" target="_blank">impidev.substack.com</a>。圖源：《南華早報》</p>
+</section>
+<section id="f2" class="layout-b-section">
+<div class="section-head"><span class="section-no">02</span><div class="titles"><h2>一英鎊入場，五億七千萬英鎊離不開：NHS 數據平台的鎖定賬單</h2><p class="persona">人物：Margrethe Vestager</p></div><span class="heat">B</span></div>
+<div class="layout-b">
+<figure class="section-media reveal">
+<img src="assets/f2.jpg" alt="The Register" loading="lazy" decoding="async">
+<figcaption>The Register</figcaption>
+</figure>
+<div>
+<div class="essay reveal">
+<p>看門人的責任，是讓公共服務不會被鎖進單一供應商手裏。英國國家審計署就電子健康紀錄發表的新報告顯示，NHS England 預計到二零二九年三月，在由 Palantir 支援的聯邦數據平台（FDP）合約上花費約五億七千萬英鎊。同一階段，當初業務個案的估計是一億六千三百萬英鎊。三倍半。</p>
+<p>第一，這段關係由一個象徵開始。Palantir 在二零二零年疫情期間以價值一英鎊的合約進入 NHS，其後取得六千萬英鎊未經競投的合約，再贏得最高價值三億三千萬英鎊的 FDP 合約。今天的數字說明，入口便宜，不等於整個生命週期便宜。NHS England 把增加的開支歸因於採用和使用比預期快，並已取得財政部批准。採用得快是一個解釋，但它沒有回答另一個問題：當一個平台變得不可或缺，公共部門還有多少議價能力？</p>
+<p>第二，離開的成本已經寫在報告裏。十一月，NHS England 宣布把現有合約延長至二零二九年三月，期間設計和採購新一版 FDP。審計署指出，修訂後的估計不包括合約結束時 Palantir 協助交接可能產生的額外費用。一個公共數據平台，連離場的價錢都未計入，這不是健康的市場狀態。批評者一直質疑 FDP 可能威脅病人保密，並質疑 Palantir 贏得這項工作時是否佔了不公平優勢。</p>
+<p>第三，這不是孤例。同一天，Oracle 聯合創辦人 Larry Ellison 在美國眾議院退伍軍人事務委員會作證，面對合約上限增加約一百七十億美元的質疑；上限在八月提高，合約最高價值約二百六十九億四千萬美元。系統目前只在百分之十一的退伍軍人醫院上線。他把問題歸咎於各醫院程序不一致。公共機構一旦把核心紀錄交給一家大型供應商，之後的每一次延期和加價，都是在談判一扇已經關上的門。</p>
+<p>公平競爭要求在簽約之前就寫清楚退出條款、數據可攜和替代方案。以創新和採用速度為名，不能成為公共部門被鎖定的理由。監管者和審計機關應該把交接成本、數據擁有權和重新招標的可行性，放在與價格同等的位置。消費者和納稅人有權知道，他們的公共服務是在市場上選擇，還是被困在圍牆花園裏。</p>
+</div>
+<ul class="fact-rail reveal">
+<li><span class="n">一英鎊合約進入 NHS</span>Palantir 在二零二零年疫情期間以價值一英鎊的合約進入 NHS，其後取得六千萬英鎊未經競投的合約，再贏得最高價值三億三千萬英鎊的 FDP 合約。</li>
+<li><span class="n">預計花費約五億七千萬英鎊</span>NHS England 預計到二零二九年三月，在由 Palantir 支援的聯邦數據平台（FDP）合約上花費約五億七千萬英鎊。同一階段，當初業務個案的估計是一億六千三百萬英鎊。三倍半。</li>
+<li><span class="n">延長至二零二九年三月</span>十一月，NHS England 宣布把現有合約延長至二零二九年三月，期間設計和採購新一版 FDP。審計署指出，修訂後的估計不包括合約結束時 Palantir 協助交接可能產生的額外費用。</li>
+<li><span class="n">Oracle 合約上限增加約一百七十億美元</span>同一天，Oracle 聯合創辦人 Larry Ellison 在美國眾議院退伍軍人事務委員會作證，面對合約上限增加約一百七十億美元的質疑；上限在八月提高，合約最高價值約二百六十九億四千萬美元。系統目前只在百分之十一的退伍軍人醫院上線。</li>
+</ul>
+</div>
+</div>
+<p class="case-note">來源：<a href="https://www.theregister.com/public-sector/2026/12/11/nhs-spending-on-palantir-project-will-be-three-times-more-than-planned/5316071" rel="noopener noreferrer" target="_blank">The Register</a>；<a href="https://www.theregister.com/public-sector/2026/12/11/ellison-blames-hospital-differences-as-lawmakers-grill-oracle-over-17b-va-deal-hike/5316155" rel="noopener noreferrer" target="_blank">The Register</a>。圖源：The Register</p>
+</section>
+<section id="f3" class="layout-a">
+<div class="section-head"><span class="section-no">03</span><div class="titles"><h2>把基準表印在盒子正面，不等於做出好產品：評 GPT-6.3 Astra</h2><p class="persona">人物：Steve Jobs</p></div><span class="heat">A</span></div>
+<div class="hero reveal"><div class="hero-number"><small>Artificial Analysis Intelligence Index</small>64 分</div><p class="hero-copy">比 Claude Fable 5.2 的 65 分少一分，每項任務成本 6.13 美元，對比 26.54 美元。<small>Artificial Analysis；OpenAI</small></p></div>
+<figure class="section-media reveal">
+<img src="assets/f3.jpg" alt="OpenAI" loading="lazy" decoding="async">
+<figcaption>OpenAI</figcaption>
+</figure>
+<div class="essay reveal">
+<p>This is a spec sheet pretending to be a product story. OpenAI 星期五推出 GPT-6.3 Astra，新聞稿一開始就是一張又一張基準表：Terminal-Bench、FrontierCode、Vals Index、Intelligence Index。表格很長。問題是，用戶打開一個產品，不是為了讀表格。</p>
+<p>先看那些數字。OpenAI 說，在 Terminal-Bench 4.1 上，Astra 的分數高於 Gemini 4 Neon 和 Claude Fable 5.2，每項任務成本是 Fable 的十分之一。Artificial Analysis 的 Intelligence Index 給它 64 分，比 Claude Fable 5.2 的 65 分少一分，每項任務成本 6.13 美元，對比 26.54 美元。這些是公司和評測機構的測試，不是用戶在星期二早上打開電腦時的感受。把分數排成一列，就像把一部相機的零件清單印在盒子正面，卻不告訴你按下快門是甚麼感覺。缺乏品味。</p>
+<p>真正值得看的，只有一件事：Astra 第一次可以直接感知動態和聲音，不再先把影片拆成靜止畫面、把聲音轉成文字稿。OpenAI 說，這讓它能察覺說話者語氣的變化，以及聲音和動作如何配合。如果這是真的，它接近人理解世界的方式：人不是先把一段對話抄成文字，再去猜語氣。這才是產品。可惜它被埋在基準表和定價說明之間。</p>
+<p>還有堆砌。ChatGPT Plus、Pro 和 Business 用戶的用量比 GPT-6.2 Astra 增加三倍；API 的標準和快速模式速度提高百分之二十五；OpenAI 內部設計師和早期測試者在八百五十五個網站提示中，近五分之四比較偏好 Astra 做的網站。三倍、百分之二十五、八百五十五。數字越多，越像在掩蓋一個簡單問題：它是否讓人更容易把事情做好？「三倍用量」是配額，不是體驗。</p>
+<p>好的產品設計，是把複雜藏起來，把人要的東西放在最前面。Astra 可能真的更聰明、更便宜，但這次發佈的方式，是工程師向工程師炫耀參數。把那張表收起來，讓人直接聽到模型怎樣理解一段聲音，才算懂得甚麼叫產品。</p>
+</div>
+<div class="cases reveal">
+<article class="case"><p class="state">Terminal-Bench 4.1</p><p class="place">OpenAI</p><p class="case-num">基準</p><p>OpenAI 說，在 Terminal-Bench 4.1 上，Astra 的分數高於 Gemini 4 Neon 和 Claude Fable 5.2，每項任務成本是 Fable 的十分之一。</p></article>
+<article class="case"><p class="state">Intelligence Index 64 分</p><p class="place">Artificial Analysis</p><p class="case-num">成本</p><p>Artificial Analysis 的 Intelligence Index 給它 64 分，比 Claude Fable 5.2 的 65 分少一分，每項任務成本 6.13 美元，對比 26.54 美元。這些是公司和評測機構的測試，不是用戶在星期二早上打開電腦時的感受。</p></article>
+<article class="case"><p class="state">第一次直接感知動態和聲音</p><p class="place">OpenAI；並參《The Verge》</p><p class="case-num">產品</p><p>Astra 第一次可以直接感知動態和聲音，不再先把影片拆成靜止畫面、把聲音轉成文字稿。OpenAI 說，這讓它能察覺說話者語氣的變化，以及聲音和動作如何配合。</p></article>
+</div>
+<p class="case-note">來源：<a href="https://openai.com/index/introducing-gpt-6-3-astra/" rel="noopener noreferrer" target="_blank">openai.com</a>；<a href="https://www.theverge.com/ai-artificial-intelligence/1054987/openai-gpt-6-3-astra" rel="noopener noreferrer" target="_blank">The Verge</a>；<a href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence" rel="noopener noreferrer" target="_blank">artificialanalysis.ai</a>。圖源：OpenAI</p>
+</section>
+<section id="f4" class="layout-b-section">
+<div class="section-head"><span class="section-no">04</span><div class="titles"><h2>「一開始沒有標準」：Ellison 把一百七十億美元的賬推回醫院</h2><p class="persona">人物：Kara Swisher</p></div><span class="heat">B</span></div>
+<div class="layout-b">
+<figure class="section-media reveal">
+<img src="assets/f4.jpg" alt="The Register" loading="lazy" decoding="async">
+<figcaption>The Register</figcaption>
+</figure>
+<div>
+<div class="essay reveal">
+<p>誰欠了誰一個交代？Oracle 聯合創辦人、董事長兼技術總監 Larry Ellison 星期五出席眾議院退伍軍人事務委員會，面對的是合約上限增加約一百七十億美元的質疑。上限在八月提高，合約最高價值約二百六十九億四千萬美元。他的解釋是：各退伍軍人醫院的程序不一致，「一開始沒有標準」，每間醫院都不一樣。</p>
+<p>那麼，收購的時候呢？Oracle 在二零二二年六月以二百八十三億美元收購 Cerner。議員 Morgan McGarvey 追問，經過一年盡職審查，Oracle 是否真的不知道問題的規模，是否沒有人向他簡報退伍軍人事務部監察長報告中，斯波坎醫院由 Cerner 系統造成的一百四十宗病人傷害個案。Ellison 回答，他們知道有問題，但不知道修正需要暫停兩年、從頭重新設計系統。知道有問題，卻不知道問題有多大。這句話本身就是問題。</p>
+<p>再看進度。系統目前只在百分之十一的退伍軍人醫院上線。二零二二年十月，退伍軍人事務部延後尚未進行的部署；二零二三年四月，項目無限期暫停；二零二五年二月，項目以三億三千萬美元付款重啟。這不是一次延誤，是一段反覆停下又重來的歷史。兩年重新設計之後，合約上限卻增加了約一百七十億美元。</p>
+<p>矽谷最熟悉的權力遊戲，是把失敗說成環境太複雜。醫院不同，是事實；但一家公司買下一個系統，承諾把它標準化，就不能在賬單變大之後，把原因推回醫院。McGarvey 問的不是技術細節，而是責任：誰在簽約前看過風險，誰在暫停期間做過決定，誰為一百七十億美元的上限負責。</p>
+<p>同一個星期，英國國家審計署說，NHS 在 Palantir 支援的數據平台上預計花費約五億七千萬英鎊，是原先估計的三倍半。兩邊的故事一樣：公共醫療系統把核心紀錄交給大型科技公司，成本上升，解釋卻總是別人的問題。董事會和國會要問的不是「系統是否很難做」，而是「誰應該為這個價錢負責」。</p>
+</div>
+<ul class="fact-rail reveal">
+<li><span class="n">「一開始沒有標準」</span>Larry Ellison 星期五出席眾議院退伍軍人事務委員會，面對的是合約上限增加約一百七十億美元的質疑。上限在八月提高，合約最高價值約二百六十九億四千萬美元。他的解釋是：各退伍軍人醫院的程序不一致，「一開始沒有標準」，每間醫院都不一樣。</li>
+<li><span class="n">二百八十三億美元收購 Cerner</span>Oracle 在二零二二年六月以二百八十三億美元收購 Cerner。議員 Morgan McGarvey 追問，經過一年盡職審查，Oracle 是否真的不知道問題的規模，是否沒有人向他簡報退伍軍人事務部監察長報告中，斯波坎醫院由 Cerner 系統造成的一百四十宗病人傷害個案。</li>
+<li><span class="n">只在百分之十一的退伍軍人醫院上線</span>系統目前只在百分之十一的退伍軍人醫院上線。二零二二年十月，退伍軍人事務部延後尚未進行的部署；二零二三年四月，項目無限期暫停；二零二五年二月，項目以三億三千萬美元付款重啟。</li>
+<li><span class="n">NHS 約五億七千萬英鎊</span>同一個星期，英國國家審計署說，NHS 在 Palantir 支援的數據平台上預計花費約五億七千萬英鎊，是原先估計的三倍半。</li>
+</ul>
+</div>
+</div>
+<p class="case-note">來源：<a href="https://www.theregister.com/public-sector/2026/12/11/ellison-blames-hospital-differences-as-lawmakers-grill-oracle-over-17b-va-deal-hike/5316155" rel="noopener noreferrer" target="_blank">The Register</a>；<a href="https://www.theregister.com/public-sector/2026/12/11/nhs-spending-on-palantir-project-will-be-three-times-more-than-planned/5316071" rel="noopener noreferrer" target="_blank">The Register</a>。圖源：The Register</p>
+</section>
+<section id="briefs" class="layout-c-mosaic">
+<div class="section-head">
+<span class="section-no">05</span>
+<div class="titles">
+<h2>其餘精選：四十三則，按欄排列</h2>
+</div>
+</div>
+<p class="intro">星期六稿，分類精選四十三則，含專題在所屬欄重出的短項。週六稿涵蓋美國星期五十二月十一日至香港十二月十二日朝早。各欄底部為該欄熱度排行；同級熱度依原序。圖源註寫在各卡內文區。</p>
+<div class="quote-row reveal">
+<blockquote class="pull-quote">把下載紀錄做成實名檔案，攔住的是學生、研究人員和在自己硬件上跑模型的開發者。
+      <cite>人物：Linus Torvalds</cite>
+</blockquote>
+<blockquote class="pull-quote">入口便宜，不等於整個生命週期便宜。
+      <cite>人物：Margrethe Vestager</cite>
+</blockquote>
+<blockquote class="pull-quote">把分數排成一列，就像把一部相機的零件清單印在盒子正面，卻不告訴你按下快門是甚麼感覺。
+      <cite>人物：Steve Jobs</cite>
+</blockquote>
+<blockquote class="pull-quote">知道有問題，卻不知道問題有多大。這句話本身就是問題。
+      <cite>人物：Kara Swisher</cite>
+</blockquote>
+</div>
+<div id="hot" class="cat-block">
+<h3 class="cat-head">熱門話題</h3>
+<div class="mosaic">
+<article class="mosaic-card wide reveal" id="h1">
+<img src="assets/f1.jpg" alt="《南華早報》" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">Gottheimer 眾議員辦公室；並參《南華早報》、Artem 的 Substack</p>
+<h3><a href="https://gottheimer.house.gov/posts/release-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools" rel="noopener noreferrer" target="_blank">TRACE Act 擬要求平台登記下載中國等外國對手模型的用戶</a></h3>
+<p class="summary">眾議員 Gottheimer 與 Moolenaar 十二月九日提出 TRACE Act，要求在美國營運或服務美國用戶的平台，在用戶上傳或下載由「受關注外國實體」開發或衍生的受涵蓋模型前，收集姓名、國家、已驗證電郵電話等資料；參數門檻由商務部長訂定。草案未通過。Hacker News 相關帖文逾 1,700 分，X 美國趨勢亦見「Dario」。</p>
+<p class="media-credit">《南華早報》</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h2">
+<img src="assets/f3.jpg" alt="OpenAI" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">OpenAI；並參《The Verge》</p>
+<h3><a href="https://openai.com/index/introducing-gpt-6-3-astra/" rel="noopener noreferrer" target="_blank">OpenAI 推出 GPT-6.3 Astra，首次原生理解影片和聲音</a></h3>
+<p class="summary">OpenAI 推出旗艦模型 GPT-6.3 Astra，稱它首次能直接處理聲音和動態，不再先轉成文字稿或靜止畫面。公司稱在 Terminal-Bench 4.1 得分高於 Gemini 4 Neon 和 Claude Fable 5.2，並把 Plus、Pro、Business 用戶用量提高三倍。Artificial Analysis 指它在 Intelligence Index 得 64 分，比 Claude Fable 5.2 少一分。X 美國趨勢「Astra」約 6.6 萬帖。The Verge 指，模型能察覺說話者語氣變化，並理解聲音如何與動作配合。OpenAI 又稱 API 標準和快速模式的服務速度提高百分之二十五。</p>
+<p class="media-credit">OpenAI</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h3">
+<img src="assets/h3.jpg" alt="GitHub" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">GitHub 博客；並參 BleepingComputer</p>
+<h3><a href="https://blog.github.com/security/update-on-the-may-2026-github-security-incident/" rel="noopener noreferrer" target="_blank">GitHub 完成五月事件調查：約 4,300 個內部倉庫被複製</a></h3>
+<p class="summary">GitHub 首席資訊安全官 Alexis Wales 十二月十日表示，五月事件中攻擊者透過惡意 Nx Console 擴充功能，從員工手提電腦偷取 GitHub CLI OAuth 權杖，複製約 4,300 個 GitHub 內部倉庫，高於五月公布的約 3,800 個，並在 11 個內部倉庫執行未授權的 Actions 工作流程以提取秘密。GitHub 稱客戶企業資料未受影響，但部分內部倉庫含客戶提供的聯絡資料，已通知受影響企業客戶。</p>
+<p class="media-credit">GitHub</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h4">
+<img src="assets/h4.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">NBC News；並參 BleepingComputer</p>
+<h3><a href="https://www.nbcnews.com/politics/national-security/new-cyber-incidents-targeted-defense-department-systems-sources-say-rcna613881" rel="noopener noreferrer" target="_blank">NBC 引述消息：美國網絡司令部兩個內部網絡遭外國對手入侵</a></h3>
+<p class="summary">NBC News 引述兩名知情人士報道，美國網絡司令部最近遭外國對手入侵，攻擊者進入兩個內部網絡；是否造成損害或中斷尚不清楚。五角大廈另因針對其軟件供應鏈的攻擊，暫停部分軟件開發工作。國防部發言人稱，相關臨時停機不影響關鍵任務能力和機密通訊網絡。報道未指明涉事國家。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h5">
+<img src="assets/h5.jpg" alt="cryptography-letter.ai" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">cryptography-letter.ai；並參《The Register》</p>
+<h3><a href="https://cryptography-letter.ai/" rel="noopener noreferrer" target="_blank">逾百名密碼學研究者聯署，要求 OpenAI、Anthropic 開放模型供研究</a></h3>
+<p class="summary">十二月十一日，逾一百名密碼學研究者發表公開信，包括圖靈獎得主 Martin Hellman、Rijndael 設計者 Joan Daemen 與 Vincent Rijmen，要求 OpenAI 和 Anthropic 改變限制，在防止濫用的狹窄保障下，讓密碼學界使用最先進模型尋找弱點。信中指限制防禦者，可能反而令能用其他模型的攻擊者佔優。The Register 指簽署者逾百人。研究者認為，尋找弱點對設計安全密碼學和保護依賴它的系統都不可或缺。</p>
+<p class="media-credit">cryptography-letter.ai</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h6">
+<img src="assets/h6.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">BleepingComputer；並參《衛報》</p>
+<h3><a href="https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/" rel="noopener noreferrer" target="_blank">Ryanair 付款服務商 APEXX 資料外洩，約五十萬乘客受影響</a></h3>
+<p class="summary">Ryanair 披露，第三方付款服務商 APEXX 約十二月三日遭未授權者進入資料庫，約五十萬名乘客的姓名、聯絡資料和訂位編號外洩；公司稱付款資料未受影響，自身系統亦未被入侵。Ryanair 已暫停經 APEXX 處理付款，並限制受影響訂位的網上修改，提醒乘客慎防冒充航空公司的釣魚訊息。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h7">
+<img src="assets/h7.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">BleepingComputer</p>
+<h3><a href="https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/" rel="noopener noreferrer" target="_blank">捷克內政部遭「非常嚴重」網絡攻擊，關閉整個網絡</a></h3>
+<p class="summary">捷克內政部在一次被形容為「非常嚴重和強大」的網絡攻擊後，預防性關閉整個網絡，公民門戶、公共行政門戶和電子證件應用 eDoklady 十二月十一日暫停服務，人口登記、身份證、旅遊證件和駕駛執照手續亦暫停。副部長稱基本政府登記冊未被直接針對；部長認為迅速斷網避免了資料被竊，但取證仍在進行。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h8">
+<img src="assets/f4.jpg" alt="The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">《The Register》</p>
+<h3><a href="https://www.theregister.com/public-sector/2026/12/11/ellison-blames-hospital-differences-as-lawmakers-grill-oracle-over-17b-va-deal-hike/5316155" rel="noopener noreferrer" target="_blank">Ellison 把退伍軍人電子病歷延誤歸咎醫院差異，議員質疑合約上限增約 170 億美元</a></h3>
+<p class="summary">Oracle 聯合創辦人 Larry Ellison 出席眾議院退伍軍人事務委員會，把退伍軍人事務部電子病歷系統的問題歸咎於各醫院程序不一致，並稱公司花了兩年重新設計系統。合約上限八月增加約一百七十億美元，最高價值約二百六十九億四千萬美元；系統目前只在百分之十一的退伍軍人醫院上線。議員質疑 Oracle 收購 Cerner 時是否了解問題規模。</p>
+<p class="media-credit">The Register</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="熱門話題熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#h1">h1 TRACE Act 擬要求平台登記下載中國等外國對手模型的用戶</a></li>
+<li><span class="idx">2</span><span class="heat">A</span><a href="#h2">h2 OpenAI 推出 GPT-6.3 Astra，首次原生理解影片和聲音</a></li>
+<li><span class="idx">3</span><span class="heat">A</span><a href="#h3">h3 GitHub 完成五月事件調查：約 4,300 個內部倉庫被複製</a></li>
+<li><span class="idx">4</span><span class="heat">A</span><a href="#h4">h4 NBC 引述消息：美國網絡司令部兩個內部網絡遭外國對手入侵</a></li>
+<li><span class="idx">5</span><span class="heat">A</span><a href="#h5">h5 逾百名密碼學研究者聯署，要求 OpenAI、Anthropic 開放模型供研究</a></li>
+<li><span class="idx">6</span><span class="heat">A</span><a href="#h6">h6 Ryanair 付款服務商 APEXX 資料外洩，約五十萬乘客受影響</a></li>
+<li><span class="idx">7</span><span class="heat">B</span><a href="#h7">h7 捷克內政部遭「非常嚴重」網絡攻擊，關閉整個網絡</a></li>
+<li><span class="idx">8</span><span class="heat">B</span><a href="#h8">h8 Ellison 把退伍軍人電子病歷延誤歸咎醫院差異，議員質疑合約上限增約 170 億美元</a></li>
+</ol></aside>
+</div>
+<div id="ai" class="cat-block">
+<h3 class="cat-head">AI 與模型</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="a1">
+<img src="assets/a1.jpg" alt="OpenAI，經 The Verge" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">Artificial Analysis；並參 OpenAI</p>
+<h3><a href="https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence" rel="noopener noreferrer" target="_blank">GPT-6.3 Astra：Artificial Analysis 評為第二，成本約為 Claude Fable 5.2 四分之一</a></h3>
+<p class="summary">Artificial Analysis 指 GPT-6.3 Astra 在其 Intelligence Index 以 64 分排第二，比 GPT-6.2 Astra 高兩分，落後 Claude Fable 5.2 一分，領先 Gemini 4 Neon。最高強度下每項任務成本 6.13 美元，Fable 5.2 為 26.54 美元，輸出 token 少約六倍。272K 輸入 token 以下定價為每百萬 token 8／40 美元。該機構又指，Astra 在 Terminal-Bench-Science 0.1 以百分之八十三領先，在 AA-PersonalityBench 的溫暖和想像力百分位亦明顯上升；較弱之處包括知識問答的幻覺率。所有數字均為 Artificial Analysis 的測試結果。</p>
+<p class="media-credit">OpenAI，經 The Verge</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a2">
+<img src="assets/a2.jpg" alt="Google，經 The Verge" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">《The Verge》</p>
+<h3><a href="https://www.theverge.com/ai-artificial-intelligence/1055315/google-synthid-c2pa-ai-images-video" rel="noopener noreferrer" target="_blank">Google SynthID Detector 開始檢查 C2PA 內容憑證</a></h3>
+<p class="summary">Google 的 SynthID Detector 現可同時檢查 C2PA 內容憑證，以標示更多由人工智能生成或編輯的媒體，並提供製作背景。SynthID 目前只有 OpenAI、Nvidia、Kakao 和 Apple 等少數公司支援；C2PA 則獲 Adobe Photoshop 及 Canon、Nikon、Sony 相機等較廣泛支援。Google 又稱 HeyGen 將開始使用 SynthID，Google Cloud 的 Verify AI API 已全面提供圖像檢查。The Verge 指，C2PA 憑證可提供檔案製作者、使用的工具、所用素材和修改時間線等資料。</p>
+<p class="media-credit">Google，經 The Verge</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a3">
+<img src="assets/a3.jpg" alt="The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">《The Register》</p>
+<h3><a href="https://www.theregister.com/ai-and-ml/2026/12/11/ai-models-often-skew-searches-by-guessing-then-finding-online-sources-that-match-their-guesses/5315941" rel="noopener noreferrer" target="_blank">「搜尋走私」：研究指人工智能模型先猜答案，再找支持猜測的網上資料</a></h3>
+<p class="summary">Glowforge 行政總裁、沃頓商學院高級研究員 Dan Shapiro 提出「search smuggling」概念：人工智能模型搜尋時，經常先作出猜測，再上網尋找符合猜測的資料，因而忽略或排除相反證據，令需要推導而非直接檢索的分析出現偏差。他強調這與幻覺不同，並以查詢西雅圖治療師收費第 95 百分位的經驗為例。</p>
+<p class="media-credit">The Register</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a4">
+<img src="assets/a4.jpg" alt="The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">《The Register》</p>
+<h3><a href="https://www.theregister.com/ai-and-ml/2026/12/10/pour-one-out-for-tensorflow-as-google-stops-working-on-its-groundbreaking-ml-library/5315937" rel="noopener noreferrer" target="_blank">Google 停止為 TensorFlow 加入新功能，轉入維護模式</a></h3>
+<p class="summary">Google 發布 TensorFlow 2.22 時表示，該機器學習庫將進入維護模式，之後只修正嚴重錯誤和更新依賴項，不再加入新功能。The Register 認為這代表 PyTorch 勝出長達十年的人工智能開發框架之爭，並把 TensorFlow 列入 Google 終止或擱置的產品名單。Google 稱會維持現有生產環境的穩定性。公告由 Google 產品解決方案工程師 Rodney Witcher 撰寫，指今次及未來版本只會集中修正嚴重錯誤和更新依賴項。</p>
+<p class="media-credit">The Register</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a5">
+<img src="assets/a5.jpg" alt="Anthropic，經 TechCrunch" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">《TechCrunch》</p>
+<h3><a href="https://techcrunch.com/2026/12/11/anthropic-co-founder-tom-brown-is-giving-kids-a-piece-of-the-ai-boom/" rel="noopener noreferrer" target="_blank">Anthropic 聯合創辦人 Tom Brown 擬向近二千萬名美國兒童贈送公司股份</a></h3>
+<p class="summary">Anthropic 聯合創辦人 Tom Brown 星期五表示，他與妻子 Michelle 將把部分個人持有的 Anthropic 股份，贈予近二千萬名美國兒童，即二零二二年至二零二六年出生、每年約 360 萬名兒童，透過 Trump Account（530A 帳戶）發放。TechCrunch 指這類帳戶類似十八歲以下人士的個人退休帳戶。帳戶可接受股票，依據是財政部和國稅局年底發布的臨時規則；財政部亦承諾向二零二五年至二零二八年出生的合資格美國公民一次性存入一千美元。</p>
+<p class="media-credit">Anthropic，經 TechCrunch</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a6">
+<img src="assets/a6.jpg" alt="The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">《The Register》</p>
+<h3><a href="https://www.theregister.com/systems/2026/12/11/meta-nvidia-team-up-to-juice-pytorch-training-performance-for-muse/5316245" rel="noopener noreferrer" target="_blank">Meta 與 Nvidia 合作優化 PyTorch，稱 Muse Spark Open 訓練快兩至四倍</a></h3>
+<p class="summary">Meta 與 Nvidia 在博客介紹多項 PyTorch 訓練優化，主要圍繞開源訓練庫 TorchTitan，並以 Meta 開放權重的 Muse Spark Open 驗證。雙方稱在 GB300 NVL72 和 Vera Rubin NVL72 機架上使用 64 顆 GPU，訓練速度比基準快兩至四倍，整個 8,160 億參數模型可在單一機架內訓練。數字為兩家公司自行公布。優化包括上下文並行、把激活值和優化器狀態卸載到 LPDDR 記憶體、優化 FlashAttention 4 核心，以及無丟棄的混合專家模型實作；測試採用 BF16 和 MXFP8 兩種精度。</p>
+<p class="media-credit">The Register</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="AI 與模型熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#a1">a1 GPT-6.3 Astra：Artificial Analysis 評為第二，成本約為 Claude Fable 5.2 四分之一</a></li>
+<li><span class="idx">2</span><span class="heat">B</span><a href="#a2">a2 Google SynthID Detector 開始檢查 C2PA 內容憑證</a></li>
+<li><span class="idx">3</span><span class="heat">B</span><a href="#a3">a3 「搜尋走私」：研究指人工智能模型先猜答案，再找支持猜測的網上資料</a></li>
+<li><span class="idx">4</span><span class="heat">B</span><a href="#a4">a4 Google 停止為 TensorFlow 加入新功能，轉入維護模式</a></li>
+<li><span class="idx">5</span><span class="heat">B</span><a href="#a5">a5 Anthropic 聯合創辦人 Tom Brown 擬向近二千萬名美國兒童贈送公司股份</a></li>
+<li><span class="idx">6</span><span class="heat">B</span><a href="#a6">a6 Meta 與 Nvidia 合作優化 PyTorch，稱 Muse Spark Open 訓練快兩至四倍</a></li>
+</ol></aside>
+</div>
+<div id="security" class="cat-block">
+<h3 class="cat-head">資安與基礎設施</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="s1">
+<img src="assets/s1.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">BleepingComputer；並參 GitHub 博客</p>
+<h3><a href="https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/" rel="noopener noreferrer" target="_blank">GitHub 五月事件後續：內部倉庫含少量客戶資料，已通知受影響企業</a></h3>
+<p class="summary">GitHub 表示，第三方全面審查被複製的資料後，發現部分 GitHub 內部倉庫含有限的客戶提供資料，主要是營運和行政資料，部分包括姓名和業務聯絡資料。GitHub 十二月十日直接通知受影響的企業客戶，並稱沒有證據顯示攻擊者存取客戶企業、組織或倉庫。事件被視為五月二十三日已受控。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s2">
+<img src="assets/s2.jpg" alt="同類相關圖，非該則新聞原圖。BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">BleepingComputer</p>
+<h3><a href="https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/" rel="noopener noreferrer" target="_blank">F5 BIG-IP APM 與 AI 保安產品零日漏洞遭利用</a></h3>
+<p class="summary">F5 警告，BIG-IP APM 漏洞 CVE-2026-145717 影響設定了 VDI 設定檔的實例，可讓無權限攻擊者遠端執行程式碼；AI Guardrails 和 AI Red Team 的 CVE-2026-144435 則可被具高級管理員權限者用於 SSRF 攻擊。兩個漏洞在修補前已遭在野利用，CISA 已列入已知被利用漏洞目錄。Shadowserver 追蹤到逾 14,600 個暴露在網上的 BIG-IP APM 實例。F5 建議客戶安裝修正這些問題的最新版本；九月 F5 亦曾修補另一個遭利用的 BIG-IP APM 零日漏洞。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s3">
+<img src="assets/s3.jpg" alt="PostHog" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">PostHog 博客（經 Hacker News）</p>
+<h3><a href="https://posthog.com/blog/posthog-attack-dec-2026" rel="noopener noreferrer" target="_blank">PostHog 遭攻擊，329 個第三方人工智能供應商金鑰被取走</a></h3>
+<p class="summary">PostHog 表示，十二月六日至八日，攻擊者串連多個漏洞進入其內部系統，取走 329 個第三方人工智能供應商金鑰；這些金鑰曾以明文傳入 PostHog，例如 LLM 追蹤紀錄、人工智能對話和 SQL 查詢。攻擊者亦取得 321 名客戶的姓名和電郵，受影響機構少於使用 PostHog 機構的百分之零點五。公司稱沒有證據顯示客戶分析事件或工作階段錄影被下載。</p>
+<p class="media-credit">PostHog</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s4">
+<img src="assets/s4.jpg" alt="The Hacker News" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">The Hacker News</p>
+<h3><a href="https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html" rel="noopener noreferrer" target="_blank">攻擊者利用 Vite 嚴重漏洞，以藏在電池化學數據中的 shellcode 部署 Havoc</a></h3>
+<p class="summary">Palo Alto Networks Unit 42 指，攻擊者利用前端建置工具 Vite 的嚴重漏洞 CVE-2026-140097（CVSS 9.1）攻擊暴露在外的開發伺服器，下載名為 cellbudget.exe 的 Rust 載入器。該載入器從嵌入的假電池化學數據表中取出加密 shellcode，在記憶體中執行，最終部署 Havoc Demon，並以偽裝成 Kubernetes API 的流量與控制伺服器通訊。Vite 上月已發布修正。攻擊者入侵後先進行系統偵察，測試對外 HTTP 連線，再下載載入器；第二階段 DLL 會透過進程挖空載入合法的 Windows 系統程序。</p>
+<p class="media-credit">The Hacker News</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s5">
+<img src="assets/s5.jpg" alt="The Hacker News" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">The Hacker News</p>
+<h3><a href="https://thehackernews.com/2026/12/thai-opposition-leaders-iphone-hacked.html" rel="noopener noreferrer" target="_blank">Citizen Lab：泰國反對派領袖 iPhone 至少五次被 Paragon 間諜軟件入侵</a></h3>
+<p class="summary">多倫多大學 Citizen Lab 報告指，泰國反對派領袖、人民黨黨魁 Natthaphong Ruengpanyawut 的 iPhone 在二月至六月間至少五次被 Paragon 的商業間諜軟件入侵，部分功能包括竊取訊息，設計成可在重新啟動和 iOS 更新後繼續運作。實驗室未把攻擊歸咎於該間諜軟件商的任何客戶，並指每次入侵時間都接近政治節點。</p>
+<p class="media-credit">The Hacker News</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s6">
+<img src="assets/s6.jpg" alt="The Hacker News" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">The Hacker News</p>
+<h3><a href="https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html" rel="noopener noreferrer" target="_blank">Google 揭 SharePoint 零日在修補前兩個月已被利用，NetScaler 遭防韌體更新的 bootkit 入侵</a></h3>
+<p class="summary">Google 威脅情報小組和 Mandiant 指，疑似與中國有關的間諜組織 Plume Castle 在 Microsoft 修補前兩個月，已利用 SharePoint Server 漏洞 CVE-2026-56164，入侵北美和歐洲的電訊、航空航太等機構。該組織亦入侵 Citrix NetScaler 閘道，部署可抵禦韌體升級的 bootkit FLASHHILL。研究人員認為其主要動機是情報收集。報道指，該組織的活動與微軟追蹤的 Storm-2562 有重疊，而且一旦取得存取權，單靠修補或重新啟動並不能把攻擊者逐出。</p>
+<p class="media-credit">The Hacker News</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s7">
+<img src="assets/s7.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">BleepingComputer</p>
+<h3><a href="https://www.bleepingcomputer.com/news/security/police-seize-chaos-ransomware-sites-confirm-link-to-blacksuit/" rel="noopener noreferrer" target="_blank">德國警方查封 Chaos 勒索軟件網站，確認與 BlackSuit 同一組織</a></h3>
+<p class="summary">德國警方查封 Chaos 勒索軟件的暗網洩密和勒索網站，並確認它由前稱 BlackSuit 和 Royal 的同一網絡犯罪組織營運。查封在十一月進行，屬名為「Operation Checkmate」的國際行動，參與方包括德國、美國、法國、波蘭、烏克蘭和 Europol；此前已有四名疑似成員在烏克蘭被捕。德國當局稱，Chaos 最早在二零二五年二月或三月出現，比二零二五年七月的 BlackSuit 取締行動早數月；執法部門其後一直監察該組織的基礎設施。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="資安與基礎設施熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#s1">s1 GitHub 五月事件後續：內部倉庫含少量客戶資料，已通知受影響企業</a></li>
+<li><span class="idx">2</span><span class="heat">A</span><a href="#s2">s2 F5 BIG-IP APM 與 AI 保安產品零日漏洞遭利用</a></li>
+<li><span class="idx">3</span><span class="heat">B</span><a href="#s3">s3 PostHog 遭攻擊，329 個第三方人工智能供應商金鑰被取走</a></li>
+<li><span class="idx">4</span><span class="heat">B</span><a href="#s4">s4 攻擊者利用 Vite 嚴重漏洞，以藏在電池化學數據中的 shellcode 部署 Havoc</a></li>
+<li><span class="idx">5</span><span class="heat">B</span><a href="#s5">s5 Citizen Lab：泰國反對派領袖 iPhone 至少五次被 Paragon 間諜軟件入侵</a></li>
+<li><span class="idx">6</span><span class="heat">B</span><a href="#s6">s6 Google 揭 SharePoint 零日在修補前兩個月已被利用，NetScaler 遭防韌體更新的 bootkit 入侵</a></li>
+<li><span class="idx">7</span><span class="heat">C</span><a href="#s7">s7 德國警方查封 Chaos 勒索軟件網站，確認與 BlackSuit 同一組織</a></li>
+</ol></aside>
+</div>
+<div id="consumer" class="cat-block">
+<h3 class="cat-head">消費電子／平台</h3>
+<div class="mosaic">
+<article class="mosaic-card wide reveal" id="c1">
+<img src="assets/c1.jpg" alt="Discord，經 Ars Technica" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Ars Technica</p>
+<h3><a href="https://arstechnica.com/gadgets/2026/12/discord-is-ditching-electron-for-a-new-rust-based-client" rel="noopener noreferrer" target="_blank">Discord 開始向 Nitro 用戶推送 Rust 重寫的 Phoenix 客戶端</a></h3>
+<p class="summary">Discord 開始向 Nitro 訂戶逐步推出以 Rust 重寫的 Discord Phoenix 早期測試版，承諾啟動更快、跨平台一致，並減少記憶體和處理器用量。電腦版以 GPUI 取代 Electron，流動版以共享 Rust 核心取代 React Native。Notebookcheck 報道，Android 版在小米 17 上記憶體用量減少百分之二十八。全面推出日期未公布。Ars Technica 指，早期測試用戶可在新舊客戶端之間切換，不影響帳戶設定或訊息；最終會以免費更新取代現有應用。</p>
+<p class="media-credit">Discord，經 Ars Technica</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="c2">
+<img src="assets/c2.jpg" alt="The Verge" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">《The Verge》</p>
+<h3><a href="https://www.theverge.com/tech/1054770/logitech-harmony-universal-remote-server-outage-hub-alexa-google" rel="noopener noreferrer" target="_blank">Logitech Harmony 雲端故障，萬能遙控器反應慢或無法使用</a></h3>
+<p class="summary">過去兩天，Logitech Harmony 用戶回報萬能遙控器反應緩慢或無法使用，經 Alexa 和 Google Home 的智能家居整合亦失效，問題指向 Harmony Hub 依賴的伺服器。Logitech 十二月九日稱曾進行緊急維護，其後表示已找出問題並實施修正，預計八小時內恢復服務。部分用戶改用只在本地運作的設定或開源替代方案。</p>
+<p class="media-credit">The Verge</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="c3">
+<img src="assets/c3.jpg" alt="Harley-Davidson / LiveWire，經 The Verge" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">《The Verge》</p>
+<h3><a href="https://www.theverge.com/transportation/1055143/harley-davidson-livewire-bankruptcy" rel="noopener noreferrer" target="_blank">Harley-Davidson 電動電單車分拆公司 LiveWire 申請破產</a></h3>
+<p class="summary">LiveWire 宣布申請第 11 章破產保護，計劃出售絕大部分資產；公司十月曾表示對持續經營存在「重大疑問」。Harley-Davidson 同意以 2,500 萬美元信貸出價和 250 萬美元現金購買部分資產，並承諾提供 1,000 萬美元，為已售出的 LiveWire 電動電單車提供保養、召回和維修。如有競價，拍賣定於二零二七年一月二十八日。</p>
+<p class="media-credit">Harley-Davidson / LiveWire，經 The Verge</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="c4">
+<img src="assets/c4.jpg" alt="Engadget" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Engadget</p>
+<h3><a href="https://www.engadget.com/2343776/netflix-will-stream-the-next-two-fifa-world-cups-in-the-us/" rel="noopener noreferrer" target="_blank">Netflix 取得美國 2030 及 2034 年世界盃轉播權</a></h3>
+<p class="summary">據《紐約郵報》報道並經彭博確認，Netflix 贏得二零三零及二零三四年男子世界盃的美國串流轉播權，結束 Fox Sports 長達十年的獨家英語轉播。報道指 Netflix 為兩屆賽事支付三十五億至四十億美元，Fox 為二零二六年世界盃支付四億八千五百萬美元。X 美國趨勢「World Cup」約 5.4 萬帖。Variety 報道，Netflix 出價高於 Fox Sports 和 Amazon。這是該串流平台在直播體育方面最大規模的投入。</p>
+<p class="media-credit">Engadget</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="c5">
+<img src="assets/c5.jpg" alt="Engadget" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Engadget</p>
+<h3><a href="https://www.engadget.com/2344099/meta-oversight-board-wades-into-creep-glasses-debate-after-creator-films-himself-harassing-others/" rel="noopener noreferrer" target="_blank">Meta 監察委員會介入智能眼鏡「偷拍」爭議</a></h3>
+<p class="summary">Meta 監察委員會宣布選取兩宗案件，涉及一名創作者佩戴 Meta 智能眼鏡，拍攝自己在街上騷擾他人的影片，相關帖文瀏覽量超過一百萬次。委員會將評估 Meta 的欺凌和騷擾政策，是否足以處理以可穿戴裝置製作、未經同意的社交媒體內容。X 美國趨勢亦見「AARON X META GLASSES」。委員會將藉這兩宗案件，檢視平台處理以智能眼鏡拍攝、未經當事人同意內容的做法是否足夠。</p>
+<p class="media-credit">Engadget</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="c6">
+<img src="assets/c6.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">BleepingComputer；並參《The Register》</p>
+<h3><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-windows-hello-issues-after-december-updates/" rel="noopener noreferrer" target="_blank">微軟確認十二月更新後部分 Windows 11 出現 Windows Hello 及藍牙通話問題</a></h3>
+<p class="summary">微軟表示，安裝十二月 KB5135566 安全更新後，部分由 Intune 管理並啟用相關政策的 Windows 11 裝置，無法以 Windows Hello 的臉部、指紋或 PIN 登入，公司正驗證臨時解決方法。The Register 另報，同一批十二月更新令部分 Windows 11 電腦的藍牙免提通話失效，包括 Phone Link，微軟稱將在未來更新修正。受影響的 Windows 11 版本包括 26H2、25H2 和 24H2；訊息和通知仍可正常使用。微軟稱 Phone Link 所需更新短期內推出。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="消費電子／平台熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">B</span><a href="#c1">c1 Discord 開始向 Nitro 用戶推送 Rust 重寫的 Phoenix 客戶端</a></li>
+<li><span class="idx">2</span><span class="heat">B</span><a href="#c2">c2 Logitech Harmony 雲端故障，萬能遙控器反應慢或無法使用</a></li>
+<li><span class="idx">3</span><span class="heat">B</span><a href="#c3">c3 Harley-Davidson 電動電單車分拆公司 LiveWire 申請破產</a></li>
+<li><span class="idx">4</span><span class="heat">B</span><a href="#c4">c4 Netflix 取得美國 2030 及 2034 年世界盃轉播權</a></li>
+<li><span class="idx">5</span><span class="heat">B</span><a href="#c5">c5 Meta 監察委員會介入智能眼鏡「偷拍」爭議</a></li>
+<li><span class="idx">6</span><span class="heat">B</span><a href="#c6">c6 微軟確認十二月更新後部分 Windows 11 出現 Windows Hello 及藍牙通話問題</a></li>
+</ol></aside>
+</div>
+<div id="chips" class="cat-block">
+<h3 class="cat-head">晶片／硬體／地緣</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="p1">
+<img src="assets/p1.jpg" alt="The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">《The Register》</p>
+<h3><a href="https://www.theregister.com/systems/2026/12/11/server-industry-revenue-nearly-doubles-as-ai-sucks-the-life-out-of-everything-else/5316095" rel="noopener noreferrer" target="_blank">IDC：第三季全球伺服器收入按年升 97.3%，創 2,276 億美元紀錄</a></h3>
+<p class="summary">IDC 數據顯示，二零二六年第三季全球伺服器新系統收入達 2,276 億美元，按年升百分之九十七點三，是歷來最高單季，高於第二季的 1,663 億美元。伺服器平均售價上升百分之五十一，出貨量按年增百分之三十點七。IDC 預期同期個人電腦和智能手機出貨量均下跌約百分之十四。</p>
+<p class="media-credit">The Register</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="p2">
+<img src="assets/p2.jpg" alt="RISC-V International" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">RISC-V International（經 Hacker News）</p>
+<h3><a href="https://riscv.org/blog/riscv-isa-iso-iec-26791-international-standard/" rel="noopener noreferrer" target="_blank">RISC-V 指令集手冊獲 ISO/IEC 批准為國際標準</a></h3>
+<p class="summary">ISO/IEC JTC 1 批准 RISC-V 指令集手冊第一卷（非特權架構）和第二卷（特權架構）為國際標準，將以 ISO/IEC 26791-1 和 26791-2 發布。兩項表決均以百分之百贊成、沒有意見通過。RISC-V International 稱，RISC-V 因此成為唯一獲批為國際標準的指令集架構。RISC-V International 二零二五年十月獲 ISO/IEC JTC 1 接納為認可提交者，之後才提交指令集手冊。董事會主席 Lu Dai 稱這是 RISC-V 和全球計算社群的里程碑。</p>
+<p class="media-credit">RISC-V International</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="p3">
+<img src="assets/p3.jpg" alt="The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">《The Register》</p>
+<h3><a href="https://www.theregister.com/networks/2026/12/11/newly-approved-p8023dj-standard-spins-ethernet-to-16-terabits-per-second/5316002" rel="noopener noreferrer" target="_blank">IEEE 批准 1.6 Tb 乙太網路標準 P802.3dj</a></h3>
+<p class="summary">IEEE 標準協會批准 IEEE P802.3dj，即 1.6 Tb 乙太網路標準。新標準在八條通道上以每通道 200 Gbps 傳輸，是 800 GbE 每通道 100 Gbps 的兩倍，針對大型語言模型訓練和代理式人工智能帶來的網絡流量。Cisco、Broadcom、Nvidia 和 Dell 已在標準批准前推出支援 1.6 Tb/s 的晶片或交換器。Cisco 澳洲及新西蘭技術總監稱，最終批准可驗證不同廠商之間的互操作性；分析機構 Futurum Group 則認為，由 800GbE 升級到 1.6TbE 並非簡單地把頻寬加倍。</p>
+<p class="media-credit">The Register</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="p4">
+<img src="assets/p4.jpg" alt="Karman Industries，經 TechCrunch" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">《TechCrunch》</p>
+<h3><a href="https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/" rel="noopener noreferrer" target="_blank">數據中心冷卻初創 Karman Industries 融資 3.2 億美元，估值 16 億美元</a></h3>
+<p class="summary">熱泵初創 Karman Industries 星期五宣布融資 3.2 億美元，投後估值 16 億美元，此前由工業供熱轉向數據中心冷卻。公司稱其熱處理單元可搬走 10 兆瓦熱量，取代五台傳統冷水機。TechCrunch 提到，Nvidia Rubin Ultra 機架明年推出時據報功耗達 600 千瓦，散熱成為數據中心難題。Karman 兩年多前以四百萬美元種子前輪融資起步，原意是用類似火箭引擎的渦輪機械製造大功率熱泵，取代工業用途的天然氣。</p>
+<p class="media-credit">Karman Industries，經 TechCrunch</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="p5">
+<img src="assets/p5.jpg" alt="同類相關圖，非該則新聞原圖。Getty Images，經 TechCrunch" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">《TechCrunch》</p>
+<h3><a href="https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/" rel="noopener noreferrer" target="_blank">SpaceX 擬在密西西比州發電廠周圍建 64 英尺高牆以減噪音</a></h3>
+<p class="summary">SpaceX 計劃在密西西比州 Southaven 為 Colossus 數據中心供電的發電廠周圍，興建一座六層樓高、64 英尺的牆。市長 Darren Musselwhite 稱牆的作用是減低噪音，預計一月底前投入運作。鄰居一年多來投訴噪音，並已提出訴訟，指控 SpaceX 令居民承受近乎持續的噪音。TechCrunch 指，SpaceX 在場地部分邊界已有一道較矮的牆，但似乎不高於燃氣渦輪機的排氣煙囪；鄰居的訴訟指噪音投訴已持續超過一年。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。Getty Images，經 TechCrunch</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="晶片／硬體／地緣熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">B</span><a href="#p1">p1 IDC：第三季全球伺服器收入按年升 97.3%，創 2,276 億美元紀錄</a></li>
+<li><span class="idx">2</span><span class="heat">B</span><a href="#p2">p2 RISC-V 指令集手冊獲 ISO/IEC 批准為國際標準</a></li>
+<li><span class="idx">3</span><span class="heat">C</span><a href="#p3">p3 IEEE 批准 1.6 Tb 乙太網路標準 P802.3dj</a></li>
+<li><span class="idx">4</span><span class="heat">C</span><a href="#p4">p4 數據中心冷卻初創 Karman Industries 融資 3.2 億美元，估值 16 億美元</a></li>
+<li><span class="idx">5</span><span class="heat">C</span><a href="#p5">p5 SpaceX 擬在密西西比州發電廠周圍建 64 英尺高牆以減噪音</a></li>
+</ol></aside>
+</div>
+<div id="policy" class="cat-block">
+<h3 class="cat-head">政策／監管</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="y1">
+<img src="assets/f1.jpg" alt="《南華早報》" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">Gottheimer 眾議員辦公室；並參《南華早報》</p>
+<h3><a href="https://gottheimer.house.gov/posts/release-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools" rel="noopener noreferrer" target="_blank">TRACE Act 草案：下載受涵蓋外國模型須實名登記，平台違規每次最高罰五萬美元</a></h3>
+<p class="summary">TRACE Act 草案要求受涵蓋平台在用戶上傳或下載受涵蓋模型前收集登記資料，下載者須提供姓名、國家、所屬和已驗證電郵電話；平台不得出售資料，執法機關憑手令、法院命令或傳票可取得。平台違規每次最高罰五萬美元。MiniMax 開源負責人 Ryan Lee 批評身份檢查主要令使用者更困難。《南華早報》指中國人工智能業界出現反彈。</p>
+<p class="media-credit">《南華早報》</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="y2">
+<img src="assets/f2.jpg" alt="The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">《The Register》</p>
+<h3><a href="https://www.theregister.com/public-sector/2026/12/11/nhs-spending-on-palantir-project-will-be-three-times-more-than-planned/5316071" rel="noopener noreferrer" target="_blank">英國審計署：NHS 聯邦數據平台預計花費約 5.7 億英鎊，為原估三倍半</a></h3>
+<p class="summary">英國國家審計署報告指，NHS England 預計到二零二九年三月，在由 Palantir 支援的聯邦數據平台合約上花費約五億七千萬英鎊，而當初業務個案估計同期為一億六千三百萬英鎊。NHS England 十一月宣布延長合約至二零二九年三月，並把增加開支歸因於採用比預期快。修訂估計不包括合約結束時 Palantir 協助交接的額外費用。</p>
+<p class="media-credit">The Register</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="y3">
+<img src="assets/y3.jpg" alt="The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">《The Register》</p>
+<h3><a href="https://www.theregister.com/networks/2026/12/11/internet-society-warns-us-ban-on-carrier-retn-threatens-the-open-internet/5315987" rel="noopener noreferrer" target="_blank">互聯網協會警告美國限制英國電訊商 RETN 威脅開放互聯網</a></h3>
+<p class="summary">美國商務部工業與安全局十一月底宣布限制與英國電訊商 RETN 的連接，美國電訊商及在美國營運的海外電訊商不得傳送 RETN 流量、提供對等互連或以 BGP 路由其流量。互聯網協會稱此舉樹立危險先例，可能危及開放、全球互聯的互聯網。網絡專家指，只經 RETN 連接的網絡可能從所有美國擁有的網絡和內容分發網絡中消失。</p>
+<p class="media-credit">The Register</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="y4">
+<img src="assets/y4.jpg" alt="Getty Images，經 Ars Technica" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">Ars Technica</p>
+<h3><a href="https://arstechnica.com/tech-policy/2026/12/trump-fcc-repeal-of-tv-ownership-cap-to-take-effect-as-court-denies-stay-request" rel="noopener noreferrer" target="_blank">上訴法院拒絕暫停 FCC 廢除電視台擁有權上限，新規定數週內生效</a></h3>
+<p class="summary">美國聯邦上訴法院拒絕在上訴期間暫停 FCC 廢除全國電視擁有權規則的決定，該規則禁止單一電視台擁有者覆蓋超過百分之三十九的美國電視家庭。FCC 主席 Brendan Carr 表示新做法將在未來數週生效，但個別合併仍須另行審批。法院尚未裁定廢除是否合法；挑戰方認為該上限由國會立法訂定，FCC 無權廢除。</p>
+<p class="media-credit">Getty Images，經 Ars Technica</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="y5">
+<img src="assets/y5.jpg" alt="myQ，經 Ars Technica" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Ars Technica；並參 Engadget</p>
+<h3><a href="https://arstechnica.com/gadgets/2026/12/myq-revises-terms-of-service-after-seeking-irrevocable-rights-to-users-footage" rel="noopener noreferrer" target="_blank">myQ 擬索取用戶影片「不可撤銷」權利，遭反彈後修改服務條款</a></h3>
+<p class="summary">智能車庫門和攝影機品牌 myQ 本月初提出新服務條款，原定一月六日起，用戶須授予母公司 Chamberlain Group 全球、永久、不可撤銷的權利，使用攝影機內容，包括用於訓練人工智能。用戶反彈後，公司修改條款，稱已收窄授權範圍，並說明用戶可選擇加入或退出。Ars Technica 指新條款只授權為維持服務而使用內容。</p>
+<p class="media-credit">myQ，經 Ars Technica</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="y6">
+<img src="assets/f4.jpg" alt="The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">《The Register》</p>
+<h3><a href="https://www.theregister.com/public-sector/2026/12/11/ellison-blames-hospital-differences-as-lawmakers-grill-oracle-over-17b-va-deal-hike/5316155" rel="noopener noreferrer" target="_blank">Oracle 退伍軍人病歷合約上限增至約 269 億美元，Ellison 接受國會質詢</a></h3>
+<p class="summary">Oracle 退伍軍人事務部電子病歷合約的上限八月增加約一百七十億美元，最高價值約二百六十九億四千萬美元。Larry Ellison 在眾議院退伍軍人事務委員會表示，公司花了兩年與退伍軍人事務部重新設計系統，並稱最初各醫院沒有標準。系統目前只在百分之十一的退伍軍人醫院上線。</p>
+<p class="media-credit">The Register</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="政策／監管熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#y1">y1 TRACE Act 草案：下載受涵蓋外國模型須實名登記，平台違規每次最高罰五萬美元</a></li>
+<li><span class="idx">2</span><span class="heat">B</span><a href="#y2">y2 英國審計署：NHS 聯邦數據平台預計花費約 5.7 億英鎊，為原估三倍半</a></li>
+<li><span class="idx">3</span><span class="heat">B</span><a href="#y3">y3 互聯網協會警告美國限制英國電訊商 RETN 威脅開放互聯網</a></li>
+<li><span class="idx">4</span><span class="heat">B</span><a href="#y5">y5 myQ 擬索取用戶影片「不可撤銷」權利，遭反彈後修改服務條款</a></li>
+<li><span class="idx">5</span><span class="heat">B</span><a href="#y6">y6 Oracle 退伍軍人病歷合約上限增至約 269 億美元，Ellison 接受國會質詢</a></li>
+<li><span class="idx">6</span><span class="heat">C</span><a href="#y4">y4 上訴法院拒絕暫停 FCC 廢除電視台擁有權上限，新規定數週內生效</a></li>
+</ol></aside>
+</div>
+<div id="opensource" class="cat-block">
+<h3 class="cat-head">開源／開發</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="o1">
+<img src="assets/o1.jpg" alt="Artem 的 Substack" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">Artem 的 Substack（經 Hacker News）；並參法案文本</p>
+<h3><a href="https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants" rel="noopener noreferrer" target="_blank">TRACE Act 把微調、蒸餾、量化都列為「衍生」，開源模型社群憂慮</a></h3>
+<p class="summary">Hacker News 頭版帖文引述 TRACE Act 草案，指「衍生」明確包括微調、蒸餾、合併和量化，因此把中國模型量化成 GGUF 本身不會切斷關聯；文章又列出捐款紀錄，指申報僱主為 Anthropic 的捐款人曾向兩名提案人的競選委員會捐款。草案把參數門檻交由商務部長訂定，目前仍是提案。文章又引述 Hugging Face 報告，指 Qwen 有超過十八萬個衍生版本，說明受影響範圍可能遠超黑客工具。</p>
+<p class="media-credit">Artem 的 Substack</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="o2">
+<img src="assets/o2.jpg" alt="OpenFace" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">OpenFace（經 Hacker News）</p>
+<h3><a href="https://openface.co/" rel="noopener noreferrer" target="_blank">OpenFace 推出開源人工智能模型永久存檔，以 BitTorrent 分散保存</a></h3>
+<p class="summary">OpenFace 自稱是開源人工智能的永久存檔，透過 BitTorrent v2 分享群、HTTP WebSeed 和可直接替換的 HF_ENDPOINT 鏡像，保存開放模型和數據集。項目採 MIT 授權、非商業，沒有中央儲存，任何人都可以鏡像。用戶可作為驗證下載客戶端、志願種子或獨立鏡像。消息登上 Hacker News 頭版，逾 800 分。網站列出已驗證、具 SHA-256 校驗的重點存檔，以及活躍副本最少、列為優先搶救的「瀕危」存檔，用戶可承諾以閒置磁碟空間協助保存。</p>
+<p class="media-credit">OpenFace</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="o3">
+<img src="assets/o3.jpg" alt="同類相關圖，非該則新聞原圖。The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">《The Register》</p>
+<h3><a href="https://www.theregister.com/saas/2026/12/11/github-deeply-sorry-after-billing-bug-slices-large-fees-from-one-time-donations-to-open-source-maintainers/5316149" rel="noopener noreferrer" target="_blank">GitHub 為贊助帳務錯誤道歉，近 2 萬美元捐款被手續費吞掉</a></h3>
+<p class="summary">開源地圖項目 OpenFreeMap 維護者 Zsolt Ero 投訴，GitHub Sponsors 對一筆一千美元捐款收取一千美元費用，一次性贊助幾乎被手續費吃光。GitHub 開發者倡議高級總監 Cassidy Williams 表示，少於二十名維護者受影響，總額略少於二萬美元，錯誤已修正，受影響維護者將收到贊助者原意捐出的金額，並向維護者和贊助者道歉。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。The Register</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="o4">
+<img src="assets/o4.jpg" alt="Getty Images，經 Ars Technica" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Ars Technica</p>
+<h3><a href="https://arstechnica.com/information-technology/2026/12/vmware-now-requires-entitlement-verified-logins-to-access-support-articles" rel="noopener noreferrer" target="_blank">Broadcom 要求登入並核實授權，才可查閱 VMware 知識庫文章</a></h3>
+<p class="summary">Broadcom 確認限制 VMware 知識庫文章的存取，要求以已驗證授權的帳戶登入，理由是加強平台安全、防止敏感技術文件被無限制存取，並稱符合企業軟件業的標準做法。部分用戶表示只能查看與其產品授權相關的文章，無法搜尋整個知識庫。批評者擔心這會令疑難排解更困難，亦令用戶更依賴官方支援。</p>
+<p class="media-credit">Getty Images，經 Ars Technica</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="o5">
+<img src="assets/c1.jpg" alt="Discord，經 Ars Technica" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">Ars Technica</p>
+<h3><a href="https://arstechnica.com/gadgets/2026/12/discord-is-ditching-electron-for-a-new-rust-based-client" rel="noopener noreferrer" target="_blank">Discord Phoenix 改用 Zed 團隊開發的開源介面框架 GPUI</a></h3>
+<p class="summary">Discord 新的 Phoenix 客戶端不再使用 Electron，改用 GPUI，即 Zed 編輯器開發者製作的開源 Rust GPU 加速介面框架，以減少內嵌 Chromium 引擎的負擔。Ars Technica 指 GPUI 仍未成熟，項目 GitHub 寫明 GPUI 尚未到 1.0，會隨 Zed 演進。Phoenix 目前只向 Nitro 訂戶開放早期測試。流動版以共享的 Rust 核心取代 React Native，並保留各自的原生流動介面；Notebookcheck 報道 Android 版記憶體用量減少百分之二十八。</p>
+<p class="media-credit">Discord，經 Ars Technica</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="開源／開發熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#o1">o1 TRACE Act 把微調、蒸餾、量化都列為「衍生」，開源模型社群憂慮</a></li>
+<li><span class="idx">2</span><span class="heat">B</span><a href="#o2">o2 OpenFace 推出開源人工智能模型永久存檔，以 BitTorrent 分散保存</a></li>
+<li><span class="idx">3</span><span class="heat">B</span><a href="#o3">o3 GitHub 為贊助帳務錯誤道歉，近 2 萬美元捐款被手續費吞掉</a></li>
+<li><span class="idx">4</span><span class="heat">B</span><a href="#o4">o4 Broadcom 要求登入並核實授權，才可查閱 VMware 知識庫文章</a></li>
+<li><span class="idx">5</span><span class="heat">C</span><a href="#o5">o5 Discord Phoenix 改用 Zed 團隊開發的開源介面框架 GPUI</a></li>
+</ol></aside>
+</div>
+</section>
+</div>
+<p class="site-foot">每日 IT 報 · 二零二六年十二月十二日　星期六　香港時間<br>資料視覺專題版。週六稿，涵蓋美國星期五十二月十一日至香港十二月十二日朝早。數字分源呈現，不合併。</p>
+</main>
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nodes = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    nodes.forEach(function (el) { el.classList.add('is-in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    nodes.forEach(function (el) { io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAI 推出 Skydive，用語音或文字高速操作 Mac 上的電腦；DeepSeek 稱新模型由 Nvidia GPU 與華為昇騰聯合訓練，Google 推出改版 Gemini Agent｜2026年12月15日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #F5F2E8;
+  --ink: #1B263B;
+  --ink-soft: #3A4558;
+  --muted: #6B7280;
+  --line: #D9D4C8;
+  --orange: #F06428;
+  --navy: #1B263B;
+  --gray: #A8ADB8;
+  --gray-light: #C8CDD6;
+  --card: #FFFCF5;
+  --max: 760px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans TC", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--ink); }
+a:hover { color: var(--orange); }
+.wrapper {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+.header { margin-bottom: 2.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+.kicker {
+  margin: 0 0 0.85rem;
+  color: var(--orange);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.header h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.85rem, 5vw, 2.55rem);
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.deck {
+  margin: 0 0 1.35rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+.topnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0;
+  align-items: center;
+  font-size: 0.82rem;
+}
+.topnav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  padding: 0.15rem 0.55rem;
+  border-right: 1px solid var(--line);
+}
+.topnav a:last-child { border-right: none; }
+.topnav a:hover { color: var(--orange); }
+
+section {
+  padding: 2.4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+section:last-of-type { border-bottom: none; }
+.section-head {
+  display: flex;
+  gap: 0.85rem;
+  align-items: baseline;
+  margin-bottom: 1.35rem;
+}
+.section-no {
+  color: var(--orange);
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+.section-head h2 {
+  margin: 0;
+  font-size: clamp(1.2rem, 3.2vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.35;
+}
+.intro {
+  margin: 0 0 1.25rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+/* Hero number block */
+.hero {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  margin: 0 0 1.5rem;
+  padding: 1.1rem 0;
+}
+.hero-number {
+  font-family: "Inter", sans-serif;
+  font-size: clamp(3.2rem, 10vw, 4.4rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+.hero-number small {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+.hero-number > span {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-left: 0.15rem;
+}
+.hero-copy {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.hero-copy small {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* Case cards */
+.cases {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+  margin: 1.25rem 0 1rem;
+}
+@media (max-width: 680px) {
+  .cases { grid-template-columns: 1fr; }
+  .hero { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+}
+.case {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.05rem 1.1rem;
+}
+.case .state {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+.case .place {
+  margin: 0.15rem 0 0.55rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+.case-num {
+  margin: 0 0 0.55rem;
+  font-family: "Inter", sans-serif;
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--orange);
+  line-height: 1;
+}
+.case-num small {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-right: 0.15rem;
+  color: var(--muted);
+}
+.case p:last-child {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.case strong { color: var(--ink); font-weight: 700; }
+.case-note {
+  margin: 0.55rem 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.case-note a { color: var(--ink-soft); text-underline-offset: 2px; }
+
+/* Charts */
+.two-charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 1.75rem;
+}
+@media (max-width: 640px) {
+  .two-charts { grid-template-columns: 1fr; }
+}
+.chart-title {
+  margin: 0 0 0.7rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.stack {
+  display: flex;
+  width: 100%;
+  height: 2.15rem;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--line);
+}
+.seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  min-width: 0;
+}
+.seg.orange { background: var(--orange); }
+.seg.dark { background: var(--navy); }
+.seg.gray { background: var(--gray); }
+.seg.muted-blue { background: #5C6B82; }
+.seg.pale { background: var(--gray-light); color: var(--ink-soft); }
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  margin-top: 0.65rem;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+.legend i {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 2px;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+}
+.legend i.orange { background: var(--orange); }
+.legend i.dark { background: var(--navy); }
+.legend i.gray { background: var(--gray); }
+.legend i.muted-blue { background: #5C6B82; }
+.legend i.pale { background: var(--gray-light); }
+
+.big-split {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  margin: 0 0 1.35rem;
+}
+.big-percent {
+  font-family: "Inter", sans-serif;
+  font-size: clamp(3rem, 9vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+.big-percent small {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.big-split > p {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+@media (max-width: 520px) {
+  .big-split { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+}
+
+.factor-labels {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+.factor-labels > div {
+  padding-right: 0.4rem;
+  border-right: 1px solid var(--line);
+}
+.factor-labels > div:last-child { border-right: none; }
+.factor-labels strong {
+  display: block;
+  font-family: "Inter", sans-serif;
+  font-size: 1.05rem;
+  color: var(--ink);
+  margin-bottom: 0.15rem;
+}
+@media (max-width: 520px) {
+  .factor-labels { grid-template-columns: 1fr 1fr; }
+  .factor-labels > div:nth-child(2) { border-right: none; }
+}
+
+/* Rank rows */
+.rank-list { margin: 1rem 0 0.5rem; }
+.rank-row {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 32%) 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.rank-row:last-child { border-bottom: none; }
+.rank-row.focus .rank-label { font-weight: 800; color: var(--ink); }
+.rank-row.focus .rank-track::after {
+  background: var(--orange);
+}
+.rank-label {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+.rank-track {
+  position: relative;
+  height: 6px;
+  background: #E6E1D4;
+  border-radius: 999px;
+}
+.rank-track::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--w, 0%);
+  background: var(--navy);
+  border-radius: 999px;
+}
+.rank-track .dot {
+  position: absolute;
+  top: 50%;
+  left: var(--w, 0%);
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--navy);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 1px rgba(27,38,59,0.15);
+}
+.rank-row.focus .dot { background: var(--orange); box-shadow: 0 0 0 1px rgba(240,100,40,0.25); }
+.rank-value {
+  font-family: "Inter", sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  min-width: 2.6rem;
+  text-align: right;
+}
+.scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.35rem;
+  font-size: 0.7rem;
+  color: var(--muted);
+  padding: 0 3.2rem 0 0;
+}
+@media (max-width: 520px) {
+  .rank-row {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .rank-label { grid-column: 1; }
+  .rank-value { grid-column: 2; grid-row: 1; }
+  .rank-track { grid-column: 1 / -1; }
+  .scale { padding-right: 0; }
+}
+
+.footnote {
+  margin: 0.85rem 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.callout {
+  margin: 1.25rem 0 0;
+  padding: 0.95rem 1.05rem;
+  background: var(--card);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+.callout strong { color: var(--ink); }
+
+.mobile-summary {
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+.mobile-summary p { margin: 0.35rem 0; }
+.mobile-summary b { font-family: "Inter", "Noto Sans TC", sans-serif; font-weight: 800; }
+
+details.expandable {
+  margin: 0.5rem 0 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  padding: 0.35rem 1rem 1rem;
+}
+details.expandable > summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 0.75rem 0;
+  list-style: none;
+}
+details.expandable > summary::-webkit-details-marker { display: none; }
+details.expandable > summary::before {
+  content: "▾ ";
+  color: var(--orange);
+}
+details.expandable:not([open]) > summary::before { content: "▸ "; }
+.group-title {
+  margin: 1.1rem 0 0.65rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.vote-key { margin-bottom: 0.85rem; }
+.vote-row {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 28%) 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+.row-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.row-label small {
+  display: block;
+  font-weight: 400;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 0.1rem;
+}
+@media (max-width: 520px) {
+  .vote-row { grid-template-columns: 1fr; gap: 0.3rem; }
+}
+
+
+.party-row {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 28%) 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+.party-row.focus .row-label { color: var(--ink); font-weight: 800; }
+.party-row.focus .stack { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 6px; }
+.sort-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.85rem;
+  margin: 0.35rem 0 1rem;
+}
+.sort-row label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+.sorts { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.sorts button {
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.sorts button[aria-pressed="true"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+@media (max-width: 520px) {
+  .party-row { grid-template-columns: 1fr; gap: 0.3rem; }
+}
+
+.pending-box {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: rgba(255,255,255,0.35);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.site-foot {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Scroll reveal — minimal */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+/* Section media */
+.section-media { margin: 0 0 1.35rem; }
+.section-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.section-media figcaption,
+.media-credit {
+  margin: 0.45rem 0 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.essay p {
+  margin: 0 0 1rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+.essay p:last-child { margin-bottom: 0; }
+
+/* Layout B — left image, right narrative */
+.layout-b {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: 1.35rem 1.2rem;
+  align-items: start;
+  margin: 0 0 1.25rem;
+}
+.layout-b .section-media {
+  margin: 0;
+  position: sticky;
+  top: 1rem;
+}
+.hero-aside {
+  margin: 0 0 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--line);
+}
+.hero-aside .hero-number { font-size: clamp(2.6rem, 8vw, 3.6rem); }
+.hero-aside .hero-copy { font-size: 0.95rem; font-weight: 600; margin: 0.55rem 0 0; }
+.hero-aside .hero-copy small {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.fact-rail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem 0.75rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fact-rail li {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.75rem 0.85rem;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.fact-rail .n {
+  display: block;
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--ink);
+  letter-spacing: -0.03em;
+  margin-bottom: 0.2rem;
+}
+
+/* Layout B wide — banner image above essay */
+.layout-b-wide .section-media { margin: 0 0 1.35rem; }
+.num-rail {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem 0.65rem;
+  margin: 0 0 1.25rem;
+  padding: 0.95rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.num-rail > div { padding-right: 0.4rem; }
+.num-rail strong {
+  display: block;
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-size: clamp(1.05rem, 3vw, 1.35rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  line-height: 1.15;
+  margin-bottom: 0.25rem;
+}
+.num-rail span {
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.term-list {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.term-list li {
+  margin: 0 0 0.55rem;
+  padding: 0.7rem 0.9rem 0.7rem 1rem;
+  background: var(--card);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+/* Layout C — quote well + horizontal collage */
+.quote-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1rem;
+  margin: 1.35rem 0 1.25rem;
+}
+.pull-quote {
+  margin: 0;
+  padding: 0.85rem 0 0.85rem 1rem;
+  border-left: 3px solid var(--orange);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.pull-quote.span-2 { grid-column: 1 / -1; }
+.pull-quote cite {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--muted);
+}
+.collage {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 0.85rem;
+  margin: 1.25rem 0 1rem;
+  align-items: stretch;
+}
+.collage-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.collage-card img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border: 0;
+  border-radius: 0;
+}
+.collage-card:nth-child(2) img { height: 190px; }
+.collage-card .pad { padding: 0.85rem 0.95rem 1rem; flex: 1; }
+.collage-card h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.collage-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+/* Layout C mosaic — uneven image cards */
+.mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 0.85rem;
+  margin: 1.25rem 0 1rem;
+  align-items: start;
+}
+.mosaic-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.mosaic-card.wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+}
+.mosaic-card img {
+  display: block;
+  width: 100%;
+  height: 148px;
+  object-fit: cover;
+}
+.mosaic-card:nth-child(even):not(.wide) img { height: 198px; }
+.mosaic-card:nth-child(5n):not(.wide) { margin-top: 1.35rem; }
+.mosaic-card.wide img {
+  height: 100%;
+  min-height: 220px;
+  object-fit: cover;
+}
+.mosaic-card .pad { padding: 0.8rem 0.9rem 1rem; }
+.mosaic-card h3 {
+  margin: 0.3rem 0 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.mosaic-card h3 a { text-decoration: none; }
+.mosaic-card h3 a:hover { color: var(--orange); }
+.mosaic-card .summary {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.mosaic-card .outlet {
+  margin: 0 0 0.15rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.heat {
+  display: inline-block;
+  font-family: "Inter", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.08rem 0.45rem;
+  vertical-align: middle;
+}
+
+@media (max-width: 680px) {
+  .layout-b,
+  .layout-b .section-media { position: static; }
+  .layout-b,
+  .mosaic-card.wide,
+  .collage,
+  .quote-row { grid-template-columns: 1fr; }
+  .mosaic { grid-template-columns: 1fr; }
+  .mosaic-card:nth-child(5n):not(.wide) { margin-top: 0; }
+  .mosaic-card.wide img,
+  .mosaic-card:nth-child(even):not(.wide) img { height: 180px; min-height: 0; }
+  .num-rail { grid-template-columns: 1fr 1fr; }
+  .fact-rail { grid-template-columns: 1fr; }
+  .pull-quote.span-2 { grid-column: auto; }
+}
+
+/* Edition additions: persona, category blocks, heat ranking, layout-c evidence strip */
+.section-head { align-items: flex-start; }
+.section-head .titles { min-width: 0; }
+.persona {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--orange);
+  letter-spacing: 0.02em;
+}
+.section-head .heat { margin-top: 0.4rem; margin-left: auto; flex-shrink: 0; }
+.cat-block {
+  margin: 2.1rem 0 0.4rem;
+  padding-top: 0.4rem;
+}
+.cat-block:first-of-type { margin-top: 0.35rem; }
+.cat-head {
+  margin: 0 0 1rem;
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.heat-rank {
+  margin: 0.85rem 0 0.25rem;
+  padding: 0.95rem 1.05rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.heat-rank h4 {
+  margin: 0 0 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+.heat-rank ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.heat-rank li {
+  display: grid;
+  grid-template-columns: 1.5rem auto 1fr;
+  gap: 0.55rem;
+  align-items: center;
+  padding: 0.48rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.heat-rank li:last-child { border-bottom: none; }
+.heat-rank .idx {
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-weight: 800;
+  color: var(--orange);
+  font-size: 0.85rem;
+}
+.heat-rank a { text-decoration: none; color: var(--ink); }
+.heat-rank a:hover { color: var(--orange); }
+.evidence-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 1.25rem 0 1rem;
+}
+.evidence-strip article {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.9rem 1rem 1rem;
+}
+.evidence-strip .label {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+.evidence-strip .n {
+  margin: 0.2rem 0 0.4rem;
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  line-height: 1;
+}
+.evidence-strip p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+@media (max-width: 680px) {
+  .evidence-strip { grid-template-columns: 1fr; }
+  .section-head .heat { margin-left: 0; }
+}
+
+</style>
+</head>
+<body>
+<main class="wrapper">
+<header class="header">
+<p class="kicker">2026年12月15日 · 星期二科技要聞</p>
+<h1>OpenAI 推出 Skydive，用語音或文字高速操作 Mac 上的電腦；<br>DeepSeek 稱新模型由 Nvidia GPU 與華為昇騰聯合訓練，Google 推出改版 Gemini Agent</h1>
+<p class="deck">OpenAI 十二月十四日在 ChatGPT macOS 桌面版推出 Skydive，用戶可用說話或打字讓模型操作電腦，OpenAI 稱速度比現有電腦操作能力快十倍以上。DeepSeek 發布開放權重模型 V4.1-Flash-1214，更新日誌寫明由英偉達 GPU 和昇騰 950DT 聯合訓練，但未披露比例。Google 推出改版 Gemini Agent，以持續對話對撼 Meta Muse。Microsoft 365 十二月十四日在西歐出現故障，微軟其後指與 Azure DNS 網絡問題有關。英國 CMA 頒布臨時措施，要求 Meta 讓競爭對手的 AI 代理繼續在 WhatsApp 運作。</p>
+<nav class="topnav" aria-label="章節導覽">
+<a href="#f1">讓渡決策</a>
+<a href="#f2">矽片對帳</a>
+<a href="#f3">監控供應鏈</a>
+<a href="#f4">代理抽屜</a>
+<a href="#briefs">其餘精選</a>
+</nav>
+</header>
+<div class="content">
+<section id="f1" class="layout-a">
+<div class="section-head"><span class="section-no">01</span><div class="titles"><h2>用說話接管電腦：Skydive 把操作交出去，人也把判斷交出去</h2><p class="persona">人物：Yuval Noah Harari</p></div><span class="heat">A</span></div>
+<div class="hero reveal"><div class="hero-number"><small>Skydive</small>快十倍以上</div><p class="hero-copy">OpenAI 稱它比 ChatGPT 現有的電腦操作能力快十倍以上，工程師在直播示範中說，最快模式下每分鐘可點擊三百次。<small>TechCrunch；並參 OpenAI、The Verge</small></p></div>
+<figure class="section-media reveal">
+<img src="assets/f1.jpg" alt="TechCrunch" loading="lazy" decoding="async">
+<figcaption>TechCrunch</figcaption>
+</figure>
+<div class="essay reveal">
+<p>人類把心智決策權交給演算法，從來不是一聲巨響，而是一次又一次「方便」的讓渡。十二月十四日，OpenAI 在 ChatGPT 桌面版推出 Skydive：用戶用說話或打字下指令，它就在螢幕上點擊、輸入、操作應用程式。OpenAI 稱它比 ChatGPT 現有的電腦操作能力快十倍以上，工程師在直播示範中說，最快模式下每分鐘可點擊三百次。權力轉移，往往先以服務的姿態出現。</p>
+<p>先看它接管的是甚麼。Skydive 不再靠一連串螢幕截圖理解桌面；The Verge 報道，GPT-6.1 Terra 能接收螢幕的即時影像，並直接處理用戶的語音。用戶可以看著它操作、中途打斷；發送訊息或永久刪除檔案前，它會先請用戶確認。表面上看，人仍然掌舵。但設計的方向很清楚：人負責說出意圖，機器負責執行。當執行的速度遠超人手，人能做的「確認」，就只剩在結果出現前按下停止鍵。</p>
+<p>再看資料。OpenAI 表示，Skydive 擷取的影像、影片和音訊「never stored or retained」。但 The Verge 指出，若內建防護機制標記了可能不安全的動作，OpenAI 可能保存互動的文字紀錄、螢幕內容的文字摘要，或 Skydive 動作的紀錄。人把操作交出去的同時，也把「甚麼算異常」的判斷交了出去。</p>
+<p>第三，代價。TechCrunch 引述 OpenAI 工程師稱 Skydive「bit compute-intensive to run」：每月一百美元的方案，每週可用五小時；每月五百美元的方案，每週可用二十五小時。這是一項只給付費高端用戶的能力。新工具往往先屬於少數人，再變成所有人的預設。</p>
+<p>同一天，Google 推出 Gemini Agent，定位是持續對話、主動通知用戶的助理。Wired 報道，經用戶許可，它可以利用 Google Password Manager 登入網站，也可以透過 Google Pay 代用戶購物。Wired 引述 Google 副總裁 Josh Woodward 說，主動通知必須值得那次打斷。這句話透露了新的權力關係：由代理決定何時打斷你、甚麼值得你注意。</p>
+<p>今天是代你點擊，明天是代你選擇；每一次只省下幾秒，累積起來卻是把日常決定從人手中移走。Skydive 的官方口號是「Use your computer at the speed of thought」。問題不在速度，而在誰在思考。當機器比人更快完成任務，人類最容易放棄的，正是理解任務本身的能力。文明的危機不會以征服的形式出現，而會以服務的形式出現。</p>
+</div>
+<div class="cases reveal">
+<article class="case"><p class="state">每分鐘可點擊三百次</p><p class="place">OpenAI；The Verge</p><p class="case-num">操作速度</p><p>OpenAI 稱它比 ChatGPT 現有的電腦操作能力快十倍以上，工程師在直播示範中說，最快模式下每分鐘可點擊三百次。</p></article>
+<article class="case"><p class="state">可能保存文字紀錄</p><p class="place">The Verge</p><p class="case-num">資料</p><p>OpenAI 表示，Skydive 擷取的影像、影片和音訊「never stored or retained」。但 The Verge 指出，若內建防護機制標記了可能不安全的動作，OpenAI 可能保存互動的文字紀錄、螢幕內容的文字摘要，或 Skydive 動作的紀錄。</p></article>
+<article class="case"><p class="state">每週可用五小時</p><p class="place">TechCrunch</p><p class="case-num">使用額度</p><p>TechCrunch 引述 OpenAI 工程師稱 Skydive「bit compute-intensive to run」：每月一百美元的方案，每週可用五小時；每月五百美元的方案，每週可用二十五小時。</p></article>
+</div>
+<p class="case-note">來源：<a href="https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/" rel="noopener noreferrer" target="_blank">TechCrunch</a>；<a href="https://openai.com/index/meet-skydive/" rel="noopener noreferrer" target="_blank">openai.com</a>；<a href="https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use" rel="noopener noreferrer" target="_blank">The Verge</a>；<a href="https://www.wired.com/story/google-takes-on-metas-muse-with-gemini-agent/" rel="noopener noreferrer" target="_blank">Wired</a>。圖源：TechCrunch</p>
+</section>
+<section id="f2" class="layout-b-section">
+<div class="section-head"><span class="section-no">02</span><div class="titles"><h2>「聯合訓練」要交代比例：DeepSeek 說用了華為晶片，但沒說用了多少</h2><p class="persona">人物：Elon Musk</p></div><span class="heat">A</span></div>
+<div class="layout-b">
+<figure class="section-media reveal">
+<img src="assets/f2.jpg" alt="南華早報" loading="lazy" decoding="async">
+<figcaption>南華早報</figcaption>
+</figure>
+<div>
+<div class="essay reveal">
+<p>業界最愛講「自主可控」，但晶片不會聽口號。DeepSeek 十二月十四日推出 DeepSeek-V4.1-Flash-1214，並在中文更新日誌寫明：DeepSeek V4.1 Flash 通過英偉達 GPU 和昇騰 950DT 聯合訓練。這句話比任何基準分數都重要。所謂擺脫依賴，最後還是要交代模型到底跑在誰的矽片上。</p>
+<p>先看它說了甚麼、沒說甚麼。南華早報報道，DeepSeek 沒有說明兩種晶片在訓練中的比例，也沒有說明各自用於哪一個訓練階段，更沒有透露用的是哪一代 Nvidia 晶片。The Register 指出，DeepSeek 可以把 Nvidia GPU 用於最初的訓練，再把華為 NPU 用於後訓練或強化學習；外界無從得知華為到底取代了多少 Nvidia。一句「聯合訓練」，可以是華為扛起大部分工作，也可以只是參與其中一段。沒有數字，就只是公關。</p>
+<p>再看硬件本身。The Register 指，昇騰 950DT 的 FP4 算力最高達 2 petaFLOPS，配備 144 GB 記憶體，頻寬 4 TB/s，明顯強過 Nvidia 專供中國的 H20，但慢過 H200；華為 950 系列支援最多 8,192 顆加速器的超級節點。這是真實的工程進步，但它是物理問題：算力、記憶體、互聯、功耗，一樣都省不掉。軟件團隊可以寫出漂亮的模型，訓練仍然要靠電和晶圓。</p>
+<p>第三，模型本身。DeepSeek 自報新版本在 Terminal Bench 4.1、OSWorld V2.1 等基準上有明顯提升，並稱整體表現與體積大幾倍的開源模型相若，但仍落後領先的閉源模型。南華早報亦指，DeepSeek 首次披露正朝自我改進的 AI 邁進，並測試模型能否自主編寫針對昇騰 950DT 優化的 kernel。這是公司自己的說法。模型以 MIT 授權開放權重，價格不變。開放是好事，但開放權重不等於擺脫硬件約束。</p>
+<p>真正的問題是供應。美國出口管制禁止把 Nvidia 最先進的晶片出口到中國；The Register 提到，較新的 Blackwell GPU 據報可經黑市走私取得。當合法渠道受限，訓練算力就變成供應鏈問題，而不是演算法問題。靠走私補缺口，不是戰略，是碰運氣。</p>
+<p>所以判斷很簡單：看 DeepSeek 能否說清楚華為晶片承擔了多少訓練，看昇騰能否在大規模叢集上穩定訓練前沿模型，看供應鏈能否不靠灰色渠道。做不到這三點，「聯合訓練」就只是過渡期的說法。物理不會因為新聞稿而改變，晶片也不會。</p>
+</div>
+<ul class="fact-rail reveal">
+<li><span class="n">未披露比例</span>南華早報報道，DeepSeek 沒有說明兩種晶片在訓練中的比例，也沒有說明各自用於哪一個訓練階段，更沒有透露用的是哪一代 Nvidia 晶片。</li>
+<li><span class="n">2 petaFLOPS</span>The Register 指，昇騰 950DT 的 FP4 算力最高達 2 petaFLOPS，配備 144 GB 記憶體，頻寬 4 TB/s，明顯強過 Nvidia 專供中國的 H20，但慢過 H200。</li>
+<li><span class="n">8,192 顆</span>華為 950 系列支援最多 8,192 顆加速器的超級節點。這是真實的工程進步，但它是物理問題：算力、記憶體、互聯、功耗，一樣都省不掉。</li>
+<li><span class="n">公司自報</span>DeepSeek 自報新版本在 Terminal Bench 4.1、OSWorld V2.1 等基準上有明顯提升，並稱整體表現與體積大幾倍的開源模型相若，但仍落後領先的閉源模型。這是公司自己的說法。</li>
+</ul>
+</div>
+</div>
+<p class="case-note">來源：<a href="https://www.scmp.com/tech/big-tech/article/3378051/deepseek-reveals-new-ai-model-trained-both-huawei-and-nvidia-chips" rel="noopener noreferrer" target="_blank">scmp.com</a>；<a href="https://www.theregister.com/ai-and-ml/2026/12/14/deepseek-hasnt-kicked-its-nvidia-habit-yet-but-its-spreading-the-wealth-to-huawei-npus/5316510" rel="noopener noreferrer" target="_blank">The Register</a>；<a href="https://api-docs.deepseek.com/zh-cn/updates/" rel="noopener noreferrer" target="_blank">api-docs.deepseek.com</a>。圖源：南華早報</p>
+</section>
+<section id="f3" class="layout-a">
+<div class="section-head"><span class="section-no">03</span><div class="titles"><h2>每一環都只管自己那一段：調查指美國公司向 Predator 供應零日漏洞</h2><p class="persona">人物：Edward Snowden</p></div><span class="heat">B</span></div>
+<div class="hero reveal"><div class="hero-number"><small>Hidden Exploits 調查</small>五個機構</div><p class="hero-copy">十二月十四日，一個由五個機構參與的「Hidden Exploits」調查指出，美國網絡安全公司 Kryptos Logic 是向 Intellexa 提供 iOS 和 Android 零日漏洞利用的主要供應商之一。這是研究人員的結論，不是法院判決。<small>《The Register》；並參 Lighthouse Reports</small></p></div>
+<figure class="section-media reveal">
+<img src="assets/f3.jpg" alt="The Register" loading="lazy" decoding="async">
+<figcaption>The Register</figcaption>
+</figure>
+<div class="essay reveal">
+<p>監控產業最擅長的，是把責任切斷：賣工具的說自己不選目標，用工具的說自己只是執法。十二月十四日，一個由五個機構參與的「Hidden Exploits」調查指出，美國網絡安全公司 Kryptos Logic 是向 Intellexa 提供 iOS 和 Android 零日漏洞利用的主要供應商之一；Intellexa 是 Predator 間諜軟件背後的公司。The Register 引述報道分析，Kryptos Logic 似乎一直向該公司供應至最少 2024 年。</p>
+<p>先看證據鏈。Lighthouse Reports 刊出的調查指，研究人員找到一份 2020 年的協議；在埃及截獲的一條攻擊鏈中，Intellexa 的建置系統把標籤留在編譯後的程式碼裡。標籤、以毒品俚語命名的方式、編號框架和那份協議，令研究團隊把 2021 至 2024 年間 Intellexa 使用的攻擊鏈歸因於 Kryptos Logic，並表示有高度把握。這是研究人員的結論，不是法院判決。</p>
+<p>再看受害者。調查列出的已確認感染個案，包括希臘財經記者 Thanasis Koukakis，以及埃及反對派政治人物 Ahmed Eltantawy。記者、政治人物，正是這類工具最常指向的人。美國商務部 2023 年已制裁 Intellexa 及 Predator 原開發商 Cytrox，令美國公司不得與它們交易。</p>
+<p>第三，回應。Kryptos Logic 沒有回覆 The Register 的提問，但向刊出聯合調查的 Lighthouse Reports 表示，在得知 Intellexa 於 2024 年被美國財政部列入制裁名單後，已終止與對方的關係。它並質疑調查把 Intellexa 客戶及其後行為的責任歸於自己的事實基礎。換言之，公司沒有承認研究人員的歸因。這種回應方式本身就說明問題：在監控供應鏈裡，每一方都只承認自己那一小段。</p>
+<p>同一週，另一件事說明資料如何被綁定到身份。The Hacker News 報道，印度通訊部要求 WhatsApp、Telegram、Signal 等通訊應用，由 2027 年 1 月 1 日起只可在綁定 SIM 卡的情況下建立新帳戶，並須自動檢查現有帳戶是否裝有註冊號碼的 SIM 卡。政府稱目的是打擊利用被盜 SIM 卡進行的詐騙。但結果是：通訊帳戶與實體 SIM 卡、與登記身份綁得更緊。以打擊犯罪為名，把匿名使用的空間再收窄一點。</p>
+<p>監控不是單一政府的行為，而是一條由漏洞供應商、間諜軟件公司、執法機構和平台規則組成的鏈。每一環都說自己只是其中一段。要保護普通人，就要讓每一環都接受公開審視：誰賣出漏洞、賣給誰、用在誰身上。只要供應鏈仍然可以躲在分工背後，今天被入侵的記者，明天就可能是任何一個普通人。</p>
+</div>
+<div class="cases reveal">
+<article class="case"><p class="state">主要供應商之一</p><p class="place">Hidden Exploits</p><p class="case-num">調查</p><p>一個由五個機構參與的「Hidden Exploits」調查指出，美國網絡安全公司 Kryptos Logic 是向 Intellexa 提供 iOS 和 Android 零日漏洞利用的主要供應商之一。這是研究人員的結論，不是法院判決。</p></article>
+<article class="case"><p class="state">沒有承認歸因</p><p class="place">Kryptos Logic</p><p class="case-num">回應</p><p>Kryptos Logic 沒有回覆 The Register 的提問，但向 Lighthouse Reports 表示，在得知 Intellexa 於 2024 年被美國財政部列入制裁名單後，已終止與對方的關係。它並質疑調查把 Intellexa 客戶及其後行為的責任歸於自己的事實基礎。</p></article>
+<article class="case"><p class="state">2027 年 1 月 1 日</p><p class="place">The Hacker News</p><p class="case-num">印度 SIM</p><p>印度通訊部要求 WhatsApp、Telegram、Signal 等通訊應用，由 2027 年 1 月 1 日起只可在綁定 SIM 卡的情況下建立新帳戶，並須自動檢查現有帳戶是否裝有註冊號碼的 SIM 卡。</p></article>
+</div>
+<p class="case-note">來源：<a href="https://www.theregister.com/security/2026/12/14/without-them-predator-was-useless-researchers-finger-us-vendor-as-spyware-strains-0-day-source/5316424" rel="noopener noreferrer" target="_blank">The Register</a>；<a href="https://www.lighthousereports.com/investigation/hidden-exploits/" rel="noopener noreferrer" target="_blank">lighthousereports.com</a>；<a href="https://thehackernews.com/2026/12/india-orders-whatsapp-telegram-and.html" rel="noopener noreferrer" target="_blank">thehackernews.com</a>。圖源：The Register</p>
+</section>
+<section id="f4" class="layout-b-section">
+<div class="section-head"><span class="section-no">04</span><div class="titles"><h2>代理愈多，入口愈亂：Google 的 Gemini Agent 借來了 Muse 的樣子</h2><p class="persona">人物：Steve Jobs</p></div><span class="heat">A</span></div>
+<div class="layout-b">
+<figure class="section-media reveal">
+<img src="assets/f4.jpg" alt="TechCrunch" loading="lazy" decoding="async">
+<figcaption>TechCrunch</figcaption>
+</figure>
+<div>
+<div class="essay reveal">
+<p>This is junk. Google 十二月十四日推出改版的 Gemini Agent，把它放進新的「Agent」分頁，用一條持續的對話串處理任務。問題不在功能多少，而在 Google 自己已經不知道自己有多少個代理。</p>
+<p>先數一數。TechCrunch 指出，Google 早前已為企業推出名為 Gemini agent 的產品；本月較早時推出 Minis，即擁有電郵地址、仍由 Gemini 驅動的虛擬形象；另外還有 Gemini 內用於工作自動化的 Tasks，前身叫 Sparks。The Verge 補充，Spark 最近改名為「Tasks」並改為免費。同一個公司，同一個品牌，幾個代理功能重疊，用戶很難知道哪個代理在哪裡、能幫甚麼。產品線變成一堆抽屜，每個抽屜都貼著差不多的標籤。缺乏品味，是從命名開始的。</p>
+<p>再看設計本身。The Verge 形容，改版後的 Gemini Agent 可以在一條持續對話中交流；就像 Muse 的虛擬形象坐在對話頂部，Google 在對話頂部放上 Gemini 的閃爍圖示，當代理使用不同 Google 應用時，圖示會變成 Docs 或 Gmail 的圖示。這是借來的形式。模仿對手的外觀，不等於理解對手為何受歡迎。好的產品應該讓人一眼知道自己在跟誰說話、它正在做甚麼；把圖示變來變去，只是裝飾。</p>
+<p>第三，能力清單。TechCrunch 報道，Gemini Agent 可以連接 Calendar、Gmail、Drive，替用戶研究產品、監察商品、透過 Universal Commerce Protocol 下單；它可以代用戶致電商戶查詢存貨、索取服務報價、預約，並在用戶鎖上手機後繼續工作。功能很多，但多不等於好。把所有事情塞進一個分頁，再加一個會主動傳訊息給你的代理，結果往往是用戶要先學會管理代理，才能開始做事。</p>
+<p>對照同一天的另一個產品。OpenAI 推出 Skydive，讓用戶用語音或文字控制 Mac 上的電腦。The Verge 報道，它可以在螢幕上用文字、圖畫和標註指出細節，例如圈出用戶應該點擊的位置；用戶可以隨時按停止鍵或連按兩下 escape 鍵關閉。無論速度如何，這種設計至少嘗試回答一個問題：人怎樣知道機器正在做甚麼。</p>
+<p>Gemini Agent 缺少的正是這種清晰。它先在美國、加拿大、澳洲和韓國推出，明年計劃擴展到更多國家。Google 有最好的數據和最大的用戶基礎，卻用一堆名字相近的代理把入口變得混亂。產品的品味，是刪去不必要的東西，直到只剩下用戶真正需要的那一個。Google 現在做的，是不斷加上去。</p>
+</div>
+<ul class="fact-rail reveal">
+<li><span class="n">Agent 分頁</span>Google 十二月十四日推出改版的 Gemini Agent，把它放進新的「Agent」分頁，用一條持續的對話串處理任務。</li>
+<li><span class="n">Minis 與 Tasks</span>TechCrunch 指出，Google 早前已為企業推出名為 Gemini agent 的產品；本月較早時推出 Minis，即擁有電郵地址、仍由 Gemini 驅動的虛擬形象；另外還有 Gemini 內用於工作自動化的 Tasks，前身叫 Sparks。</li>
+<li><span class="n">四個地區</span>它先在美國、加拿大、澳洲和韓國推出，明年計劃擴展到更多國家。</li>
+<li><span class="n">停止鍵</span>OpenAI 推出 Skydive，讓用戶用語音或文字控制 Mac 上的電腦。The Verge 報道，用戶可以隨時按停止鍵或連按兩下 escape 鍵關閉。</li>
+</ul>
+</div>
+</div>
+<p class="case-note">來源：<a href="https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/" rel="noopener noreferrer" target="_blank">TechCrunch</a>；<a href="https://www.theverge.com/tech/1055733/google-gemini-ai-agent" rel="noopener noreferrer" target="_blank">The Verge</a>；<a href="https://www.wired.com/story/google-takes-on-metas-muse-with-gemini-agent/" rel="noopener noreferrer" target="_blank">Wired</a>；<a href="https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use" rel="noopener noreferrer" target="_blank">The Verge</a>。圖源：TechCrunch</p>
+</section>
+<section id="briefs" class="layout-c-mosaic">
+<div class="section-head">
+<span class="section-no">05</span>
+<div class="titles">
+<h2>其餘精選：三十五則，按欄排列</h2>
+</div>
+</div>
+<p class="intro">星期二稿，分類精選三十五則，含專題在所屬欄重出的短項。本期涵蓋香港星期一十二月十四日朝早約 7:30 至香港星期二十二月十五日朝早約 7:30。各欄底部為該欄熱度排行；同級熱度依原序。圖源註寫在各卡內文區。</p>
+<div class="quote-row reveal">
+<blockquote class="pull-quote">文明的危機不會以征服的形式出現，而會以服務的形式出現。
+      <cite>人物：Yuval Noah Harari</cite>
+</blockquote>
+<blockquote class="pull-quote">物理不會因為新聞稿而改變，晶片也不會。
+      <cite>人物：Elon Musk</cite>
+</blockquote>
+<blockquote class="pull-quote">只要供應鏈仍然可以躲在分工背後，今天被入侵的記者，明天就可能是任何一個普通人。
+      <cite>人物：Edward Snowden</cite>
+</blockquote>
+<blockquote class="pull-quote">產品的品味，是刪去不必要的東西，直到只剩下用戶真正需要的那一個。
+      <cite>人物：Steve Jobs</cite>
+</blockquote>
+</div>
+<div id="hot" class="cat-block">
+<h3 class="cat-head">熱門話題</h3>
+<div class="mosaic">
+<article class="mosaic-card wide reveal" id="h1">
+<img src="assets/f1.jpg" alt="TechCrunch" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">TechCrunch；並參 OpenAI、The Verge</p>
+<h3><a href="https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/" rel="noopener noreferrer" target="_blank">OpenAI 推出 Skydive，用語音或文字高速操作 Mac 上的電腦</a></h3>
+<p class="summary">OpenAI 十二月十四日在 ChatGPT macOS 桌面版推出 Skydive，用戶可用說話或打字下指令，由模型在螢幕上點擊、輸入和操作應用程式。OpenAI 稱它比現有電腦操作能力快十倍以上，工程師表示最快模式每分鐘可點擊三百次。The Verge 引述 OpenAI 指擷取的影像、影片和音訊不會保存，但若防護機制標記可疑動作，可能保存文字紀錄。首階段供歐洲經濟區、瑞士、英國以外的 Pro 用戶及全球 Business Premium 用戶使用。</p>
+<p class="media-credit">TechCrunch</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h2">
+<img src="assets/f2.jpg" alt="南華早報" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">南華早報；並參 The Register、DeepSeek 更新日誌</p>
+<h3><a href="https://www.scmp.com/tech/big-tech/article/3378051/deepseek-reveals-new-ai-model-trained-both-huawei-and-nvidia-chips" rel="noopener noreferrer" target="_blank">DeepSeek 推出 V4.1-Flash-1214，稱由 Nvidia GPU 與華為昇騰 950DT 聯合訓練</a></h3>
+<p class="summary">DeepSeek 十二月十四日發布開放權重模型 DeepSeek-V4.1-Flash-1214，中文更新日誌寫明 DeepSeek V4.1 Flash 通過英偉達 GPU 和昇騰 950DT 聯合訓練。南華早報指公司未說明兩種晶片的比例、各自用於哪個訓練階段，也未透露 Nvidia 晶片世代。公司自報新版本在多項基準上明顯提升，整體表現與體積大幾倍的開源模型相若，但仍落後領先的閉源模型；並首次披露正朝自我改進的 AI 邁進。模型以 MIT 授權發布。Hacker News 相關帖文逾 1,700 分。</p>
+<p class="media-credit">南華早報</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h3">
+<img src="assets/f4.jpg" alt="TechCrunch" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">TechCrunch；並參 The Verge、Wired</p>
+<h3><a href="https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/" rel="noopener noreferrer" target="_blank">Google 推出改版 Gemini Agent，以持續對話對撼 Meta Muse</a></h3>
+<p class="summary">Google 十二月十四日推出改版的 Gemini Agent，放在新的「Agent」分頁，以一條持續對話處理任務，可連接 Gmail、Calendar、Drive，代用戶研究及監察商品、下單，並致電商戶查詢存貨、索取報價或預約。Wired 報道，經用戶許可，它可用 Google Password Manager 登入網站，並透過 Google Pay 代為購物。服務免費，先在美國、加拿大、澳洲和韓國推出。TechCrunch 指出 Google 已有多個功能重疊的代理產品，用戶不易分辨。</p>
+<p class="media-credit">TechCrunch</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h4">
+<img src="assets/h4.jpg" alt="TechCrunch" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">TechCrunch；並參 Azure 狀態紀錄</p>
+<h3><a href="https://techcrunch.com/2026/12/14/microsoft-is-investigating-a-new-outage-affecting-microsoft-365-services-including-teams/" rel="noopener noreferrer" target="_blank">Microsoft 365 西歐故障：Teams、SharePoint 等受影響，微軟其後指與 Azure DNS 網絡問題有關</a></h3>
+<p class="summary">微軟十二月十四日表示正調查影響多項 Microsoft 365 服務的問題，包括 Teams、SharePoint Online、OneDrive for Business、Office 網頁版等，初期報告多來自歐洲。微軟先指問題涉及西歐的 Azure Front Door 路由層，其後的結束通知改稱與西歐 Azure DNS 網絡問題有關。Azure 狀態紀錄顯示，西歐 DNS 解析服務部分後端節點在達到運作門檻後變得不健康，影響由 10:55 UTC 持續至 16:00 UTC（香港時間 18:55 至翌日 00:00）。這與昨日報道的 Azure Storage 故障屬不同事件。</p>
+<p class="media-credit">TechCrunch</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h5">
+<img src="assets/h5.jpg" alt="同類相關圖，非該則新聞原圖。Wired" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">英國競爭及市場管理局（CMA）；並參 The Verge</p>
+<h3><a href="https://www.gov.uk/government/news/cma-orders-meta-to-allow-rival-ai-agents-access-to-whatsapp" rel="noopener noreferrer" target="_blank">後續：英國 CMA 頒布臨時措施，要求 Meta 讓競爭對手的 AI 代理繼續在 WhatsApp 運作</a></h3>
+<p class="summary">英國競爭及市場管理局十二月十四日對 Meta 頒布臨時措施，要求 Meta 讓其他 AI 代理按 CMA 展開調查前的相同條件在 WhatsApp 運作，以防止競爭對手的代理在調查期間被移除。CMA 十二月九日已就 Meta 涉嫌阻止第三方 AI 代理經 WhatsApp 接觸用戶展開調查，當時本報已報道。新進展是臨時措施正式頒布；CMA 表明措施不預斷調查結果，目前不應假設 Meta 已違反競爭法。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。Wired</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h6">
+<img src="assets/h6.jpg" alt="The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">《The Register》；並參 Engadget</p>
+<h3><a href="https://www.theregister.com/ai-and-ml/2026/12/14/meta-is-ripping-books-apart-to-scan-them-in-a-desperate-bid-to-catch-up-with-ai-competitors/5316523" rel="noopener noreferrer" target="_blank">法院文件披露 Meta 拆解實體書掃描作 AI 訓練，以追趕競爭對手</a></h3>
+<p class="summary">The Register 報道，作者 Sarah Silverman 等人 2023 年控告 Meta 的案件中，十一月提交的法院文件顯示，Meta 在早前裁決批評其以盜版電子書訓練後，轉向大規模掃描實體書。內部文件指 Meta 認為自己的數據比競爭對手少，計劃「Project Vellum」加快掃描，目標十月底前掃瞄三百萬本書。Meta 內部簡報提到 Anthropic 案的結果，認為購買書籍、切去書脊再掃描「fine」。Meta 回應指法院已認定此做法屬合理使用。這些是訴訟中的文件，案件仍在進行。</p>
+<p class="media-credit">The Register</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h7">
+<img src="assets/f3.jpg" alt="The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">《The Register》；並參 Lighthouse Reports、The Hacker News</p>
+<h3><a href="https://www.theregister.com/security/2026/12/14/without-them-predator-was-useless-researchers-finger-us-vendor-as-spyware-strains-0-day-source/5316424" rel="noopener noreferrer" target="_blank">調查指美國公司 Kryptos Logic 是 Predator 間諜軟件零日漏洞的主要供應商之一</a></h3>
+<p class="summary">由五個機構參與的「Hidden Exploits」調查十二月十四日發布，指美國網絡安全公司 Kryptos Logic 是向 Intellexa 提供 iOS 和 Android 零日漏洞利用的主要供應商之一；Intellexa 是 Predator 間諜軟件背後的公司。研究人員以 2020 年協議、攻擊鏈中的標籤和命名方式作歸因，表示有高度把握。Kryptos Logic 確認曾與 Intellexa 有業務關係，但稱在得知對方被美國財政部列入制裁名單後已停止合作，並質疑歸因的事實基礎。這是調查結論，並非法院判決。</p>
+<p class="media-credit">The Register</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h8">
+<img src="assets/h8.jpg" alt="Wired" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">CyberScoop；並參 Wired</p>
+<h3><a href="https://cyberscoop.com/house-rules-committee-advances-ndaa-fisa-section-702-reauthorization/" rel="noopener noreferrer" target="_blank">後續：眾議院規則委員會 8 比 3 推進含 STOP CSAM 的國防授權法案</a></h3>
+<p class="summary">昨日報道密碼學研究者指 STOP CSAM 法案被併入 2027 財政年度國防授權法案（NDAA）。新進展是：CyberScoop 報道，眾議院規則委員會十二月十四日在民主黨反對下推進 NDAA 及 FISA 第 702 條續期，為全體表決鋪路；據眾議院規則委員會頁面，新的封閉規則以 8 比 3 通過。Wired 指法案容許法庭把公司使用加密作為對其不利的證據。法案仍在審議，尚未成為法律。</p>
+<p class="media-credit">Wired</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="熱門話題熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#h1">h1 OpenAI 推出 Skydive，用語音或文字高速操作 Mac 上的電腦</a></li>
+<li><span class="idx">2</span><span class="heat">A</span><a href="#h2">h2 DeepSeek 推出 V4.1-Flash-1214，稱由 Nvidia GPU 與華為昇騰 950DT 聯合訓練</a></li>
+<li><span class="idx">3</span><span class="heat">A</span><a href="#h3">h3 Google 推出改版 Gemini Agent，以持續對話對撼 Meta Muse</a></li>
+<li><span class="idx">4</span><span class="heat">A</span><a href="#h4">h4 Microsoft 365 西歐故障：Teams、SharePoint 等受影響，微軟其後指與 Azure DNS 網絡問題有關</a></li>
+<li><span class="idx">5</span><span class="heat">B</span><a href="#h5">h5 後續：英國 CMA 頒布臨時措施，要求 Meta 讓競爭對手的 AI 代理繼續在 WhatsApp 運作</a></li>
+<li><span class="idx">6</span><span class="heat">B</span><a href="#h6">h6 法院文件披露 Meta 拆解實體書掃描作 AI 訓練，以追趕競爭對手</a></li>
+<li><span class="idx">7</span><span class="heat">B</span><a href="#h7">h7 調查指美國公司 Kryptos Logic 是 Predator 間諜軟件零日漏洞的主要供應商之一</a></li>
+<li><span class="idx">8</span><span class="heat">B</span><a href="#h8">h8 後續：眾議院規則委員會 8 比 3 推進含 STOP CSAM 的國防授權法案</a></li>
+</ol></aside>
+</div>
+<div id="ai" class="cat-block">
+<h3 class="cat-head">AI 與模型</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="a1">
+<img src="assets/a1.jpg" alt="The Verge" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">《The Verge》；並參 OpenAI</p>
+<h3><a href="https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use" rel="noopener noreferrer" target="_blank">Skydive 接收螢幕即時影像與語音，OSWorld 2.1 測試任務約兩分鐘完成</a></h3>
+<p class="summary">The Verge 報道，Skydive 不再依賴一連串桌面截圖，而是讓 GPT-6.1 Terra 接收螢幕的即時影像並直接處理語音。在量度桌面軟件任務表現的 OSWorld 2.1 基準中，Skydive 完成一項任務約需兩分鐘，舊系統約需十一分鐘。它可在螢幕上以文字、圖畫和標註指出細節，用戶可按停止鍵或連按兩下 escape 鍵關閉。OpenAI 表示仍須等待應用程式和網站回應，並計劃支援 Windows。</p>
+<p class="media-credit">The Verge</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a2">
+<img src="assets/a2.jpg" alt="The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">《The Register》；並參 DeepSeek 更新日誌、南華早報</p>
+<h3><a href="https://www.theregister.com/ai-and-ml/2026/12/14/deepseek-hasnt-kicked-its-nvidia-habit-yet-but-its-spreading-the-wealth-to-huawei-npus/5316510" rel="noopener noreferrer" target="_blank">DeepSeek 稱新模型強化長程電腦操作，並測試自主編寫昇騰優化 kernel</a></h3>
+<p class="summary">DeepSeek 更新日誌指，V4.1-Flash-1214 重點強化自主使用電腦執行長程複雜任務的能力，可在 DeepSeek Harness、Codex、Claude Code 等框架中調用，並藉並行工具調用縮短端到端任務時間。The Register 指新版本相對九月原版在 Terminal Bench 4.1、OSWorld V2.1 等基準有明顯提升。南華早報報道，DeepSeek 正測試模型能否自主編寫針對昇騰 950DT 優化的 kernel，作為自我改進研究的一部分。基準分數為公司自報。</p>
+<p class="media-credit">The Register</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a3">
+<img src="assets/h6.jpg" alt="The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">《The Register》</p>
+<h3><a href="https://www.theregister.com/ai-and-ml/2026/12/14/meta-is-ripping-books-apart-to-scan-them-in-a-desperate-bid-to-catch-up-with-ai-competitors/5316523" rel="noopener noreferrer" target="_blank">Meta 內部文件稱失去盜版電子書數據會令各主要基準退步</a></h3>
+<p class="summary">The Register 報道，Meta 訴訟中的一份新證物詳述公司在實驗中移除盜版電子書內容後觀察到的表現影響。Meta 在文件中寫道，失去這些數據會令所有主要 STEM 和推理基準退步，並預期在摘要和長上下文連貫性等較難量度的方面也會退步。文件亦提到掃描計劃曾擔心無法採購足夠的切紙機和掃描器。這些是訴訟證物中的內部說法。</p>
+<p class="media-credit">The Register</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a4">
+<img src="assets/a4.jpg" alt="BBC" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">BBC；並參 Tom&#x27;s Hardware</p>
+<h3><a href="https://www.bbc.co.uk/news/articles/cr0qjxl5dkwdo" rel="noopener noreferrer" target="_blank">Anthropic 行政總裁 Amodei：我們不知道 AI 模型如何運作</a></h3>
+<p class="summary">BBC 報道，Anthropic 行政總裁 Dario Amodei 在十二月十三日播出的 CBS《60 Minutes》訪問中表示，大量數據投入 AI 模型後，模型以自我組織的方式學習，「we don&#x27;t know how they work」，並形容這比較像種植植物，而非設計橋樑。他說 AI 消滅人類的風險「much lower」於今年較早時 Anthropic 研究員提到的百分之十。Tom&#x27;s Hardware 引述他呼籲為 AI 發展設「speed limit」，讓人類看得清發生甚麼事。</p>
+<p class="media-credit">BBC</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a5">
+<img src="assets/a5.jpg" alt="TechCrunch" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">TechCrunch</p>
+<h3><a href="https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/" rel="noopener noreferrer" target="_blank">Perplexity 行政總裁稱公司以 350 億美元估值完成融資，Nvidia 大力參與</a></h3>
+<p class="summary">TechCrunch 報道，Perplexity 行政總裁 Aravind Srinivas 十二月十四日在 LinkedIn 發帖，稱公司最近以 350 億美元估值完成一輪融資，並有「substantial backing from Nvidia」，但沒有披露融資金額。Perplexity 此前於 2025 年 9 月以 200 億美元估值融資 2 億美元。Srinivas 稱企業業務佔收入百分之四十八，包括 52 家《財富》100 強企業；今年處理的 token 超過一千兆，其中百分之七十四屬 Computer 或 Teammates 的代理任務。</p>
+<p class="media-credit">TechCrunch</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="AI 與模型熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#a1">a1 Skydive 接收螢幕即時影像與語音，OSWorld 2.1 測試任務約兩分鐘完成</a></li>
+<li><span class="idx">2</span><span class="heat">A</span><a href="#a2">a2 DeepSeek 稱新模型強化長程電腦操作，並測試自主編寫昇騰優化 kernel</a></li>
+<li><span class="idx">3</span><span class="heat">B</span><a href="#a3">a3 Meta 內部文件稱失去盜版電子書數據會令各主要基準退步</a></li>
+<li><span class="idx">4</span><span class="heat">B</span><a href="#a4">a4 Anthropic 行政總裁 Amodei：我們不知道 AI 模型如何運作</a></li>
+<li><span class="idx">5</span><span class="heat">B</span><a href="#a5">a5 Perplexity 行政總裁稱公司以 350 億美元估值完成融資，Nvidia 大力參與</a></li>
+</ol></aside>
+</div>
+<div id="security" class="cat-block">
+<h3 class="cat-head">資安與基礎設施</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="s1">
+<img src="assets/h4.jpg" alt="TechCrunch" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">TechCrunch；並參 Azure 狀態紀錄</p>
+<h3><a href="https://techcrunch.com/2026/12/14/microsoft-is-investigating-a-new-outage-affecting-microsoft-365-services-including-teams/" rel="noopener noreferrer" target="_blank">Microsoft 365 西歐故障已解決，Azure 指 DNS 解析基礎設施部分節點不健康</a></h3>
+<p class="summary">十二月十四日的 Microsoft 365 故障影響 Teams、SharePoint Online、OneDrive for Business、Microsoft Graph 等服務。Azure 狀態紀錄指，相關事故中，服務西歐的 DNS 解析基礎設施部分後端節點在達到運作門檻後間歇不可用；工程師其後把不健康的 DNS 基礎設施隔離，並把解析流量轉往鄰近區域，16:00 UTC（香港時間翌日 00:00）客戶影響得到緩解。微軟表示仍在調查其他促成因素。</p>
+<p class="media-credit">TechCrunch</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s2">
+<img src="assets/s2.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">BleepingComputer；並參 The Hacker News</p>
+<h3><a href="https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/" rel="noopener noreferrer" target="_blank">「Operation Dystopia」：多國執法機關瓦解 Akira 勒索軟件逾 300 個伺服器和網域</a></h3>
+<p class="summary">BleepingComputer 報道，針對 Akira 勒索軟件集團的國際行動「Operation Dystopia」於十二月九日進行，由 Europol 和 Eurojust 協調，十三國執法機關參與，在羅馬尼亞拘捕一名疑似成員。行動扣押或瓦解逾 300 個伺服器和網域，製作逾 750 個伺服器映像，並扣押逾 300 萬歐元加密貨幣和法定貨幣。執法機關指 Akira 自 2023 年 3 月以來勒索所得估計達 3.55 億歐元。集團仍然運作，其洩密勒索網站仍然在線。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s3">
+<img src="assets/s3.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">BleepingComputer</p>
+<h3><a href="https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/" rel="noopener noreferrer" target="_blank">Popup Maker 外掛通知 feed 遭投毒，向 WordPress 網站植入後門</a></h3>
+<p class="summary">BleepingComputer 引述 Wordfence 研究指，攻擊者在 Popup Maker 外掛的官方通知 feed 放入惡意全域通知，管理員打開顯示該通知的 WordPress 後台頁面時會執行惡意 JavaScript，繼而安裝偽裝成「WP Uploads Manager」的外掛，竊取憑證並加入隱藏管理員帳戶。受影響版本為 1.17.1 至 1.24.0；1.25.0 已移除取得遠端通知的機制。該外掛約有 60 萬個安裝，Wordfence 指約一半用戶仍使用 1.25 以下版本。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s4">
+<img src="assets/s4.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">BleepingComputer</p>
+<h3><a href="https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/" rel="noopener noreferrer" target="_blank">Mailbird 官方 Windows 安裝程式及更新遭植入惡意程式</a></h3>
+<p class="summary">BleepingComputer 報道，電郵客戶端 Mailbird 的官方 Windows x64 安裝程式和更新套件，在 Mailbird Next 4.38.2 版本中遭修改以包含惡意程式。行政總裁表示，原始和被修改的套件版本號相同，因此並非所有 4.38.2 安裝都受影響；直接下載和應用程式內更新都可能受影響。公司稱這是廣泛存取型惡意程式，但未能確認存取是否被濫用。公司建議升級至 4.39.1、全面掃描，並更改密碼和啟用多重驗證。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s5">
+<img src="assets/s5.jpg" alt="The Hacker News" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">The Hacker News</p>
+<h3><a href="https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html" rel="noopener noreferrer" target="_blank">Zotero MCP 伺服器官方版本遭劫持，向 Windows 和 macOS 派送惡意程式</a></h3>
+<p class="summary">The Hacker News 報道，連接 AI 助理與文獻管理工具 Zotero 的 Python 套件「zotero-mcp-server」十二月十日遭入侵，攻擊者利用維護者被盜的憑證，經項目合法的 GitHub 發布流程推出含隱藏下載器的 0.18.1 版。該套件在 PyPI 每週下載逾一萬次。下載器只在 MCP 客戶端執行合法子命令時觸發，安裝本身不會執行。惡意版本已在 PyPI 隔離，最新安全版本為 0.18.0。</p>
+<p class="media-credit">The Hacker News</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s6">
+<img src="assets/s6.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">BleepingComputer；並參 The Hacker News</p>
+<h3><a href="https://www.bleepingcomputer.com/news/security/microsoft-365-flaw-let-hackers-spoof-100-plus-brands-in-phishing-emails/" rel="noopener noreferrer" target="_blank">Microsoft 365 漏洞曾讓攻擊者冒充逾 100 個品牌並通過電郵驗證</a></h3>
+<p class="summary">BleepingComputer 報道，Guardio 研究人員發現一個被稱為 SoftSeal 的 Microsoft 365 漏洞，攻擊者可冒充 101 個知名品牌發送釣魚郵件，並通過 SPF、DMARC 和 ARC 驗證，直接進入收件匣。Guardio 觀察到五萬封針對其客戶的釣魚郵件，推算整個行動約一千萬封，並稱這是保守估計。微軟十二月六日部署修復，十二月十日發布公告；Guardio 確認修補後惡意活動停止。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s7">
+<img src="assets/s7.jpg" alt="The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">《The Register》；並參 TechCrunch</p>
+<h3><a href="https://www.theregister.com/cyber-crime/2026/12/14/chinese-speaking-cyberattackers-targeted-nasa-doe-other-agencies-using-artex-kit-and-nemesiis-flaw/5316528" rel="noopener noreferrer" target="_blank">資安公司：講中文的攻擊者用 ARTEX 代理框架和 NemesIIS 漏洞入侵美國政府網站</a></h3>
+<p class="summary">The Register 報道，多家資安公司指講中文的攻擊者利用代理式 AI 框架 ARTEX，攻擊微軟 .NET Framework 的嚴重漏洞 NemesIIS（CVE-2026-142748），目標包括 NASA、美國能源部、國家實驗室等。Infrawatch 稱至少 80 個面向互聯網的美國政府網站在不足十三小時內被入侵。Hudson Rock 表示在攻擊者紀錄中找到與能源部、橡樹嶺國家實驗室等相關的歷史存取紀錄，但未能確定入侵深度。部分數字來自攻擊者自身紀錄，未經獨立核實。</p>
+<p class="media-credit">The Register</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s8">
+<img src="assets/s8.jpg" alt="Lighthouse Reports" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Lighthouse Reports；並參《The Register》</p>
+<h3><a href="https://www.lighthousereports.com/investigation/hidden-exploits/" rel="noopener noreferrer" target="_blank">Kryptos Logic 回應調查：得知財政部制裁後已停止與 Intellexa 合作</a></h3>
+<p class="summary">Lighthouse Reports 刊出的聯合調查指，Kryptos Logic 在聲明中確認曾與 Intellexa 有業務關係，但表示在得知美國財政部的制裁後已「stopped working with」該公司。調查指出，Intellexa 的內部紀錄以及 Google 和國際特赦組織的技術分析顯示，在美國商務部首次把 Intellexa 列入實體清單後，該公司仍在使用 Kryptos 供應的漏洞利用檔案。研究人員列出的已確認感染個案包括希臘記者 Thanasis Koukakis 和埃及政治人物 Ahmed Eltantawy。</p>
+<p class="media-credit">Lighthouse Reports</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="資安與基礎設施熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#s1">s1 Microsoft 365 西歐故障已解決，Azure 指 DNS 解析基礎設施部分節點不健康</a></li>
+<li><span class="idx">2</span><span class="heat">B</span><a href="#s2">s2 「Operation Dystopia」：多國執法機關瓦解 Akira 勒索軟件逾 300 個伺服器和網域</a></li>
+<li><span class="idx">3</span><span class="heat">B</span><a href="#s3">s3 Popup Maker 外掛通知 feed 遭投毒，向 WordPress 網站植入後門</a></li>
+<li><span class="idx">4</span><span class="heat">B</span><a href="#s4">s4 Mailbird 官方 Windows 安裝程式及更新遭植入惡意程式</a></li>
+<li><span class="idx">5</span><span class="heat">B</span><a href="#s5">s5 Zotero MCP 伺服器官方版本遭劫持，向 Windows 和 macOS 派送惡意程式</a></li>
+<li><span class="idx">6</span><span class="heat">B</span><a href="#s6">s6 Microsoft 365 漏洞曾讓攻擊者冒充逾 100 個品牌並通過電郵驗證</a></li>
+<li><span class="idx">7</span><span class="heat">B</span><a href="#s7">s7 資安公司：講中文的攻擊者用 ARTEX 代理框架和 NemesIIS 漏洞入侵美國政府網站</a></li>
+<li><span class="idx">8</span><span class="heat">B</span><a href="#s8">s8 Kryptos Logic 回應調查：得知財政部制裁後已停止與 Intellexa 合作</a></li>
+</ol></aside>
+</div>
+<div id="consumer" class="cat-block">
+<h3 class="cat-head">消費電子／平台</h3>
+<div class="mosaic">
+<article class="mosaic-card wide reveal" id="c1">
+<img src="assets/c1.jpg" alt="TechCrunch" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">TechCrunch；並參《The Verge》</p>
+<h3><a href="https://techcrunch.com/2026/12/14/apple-says-siri-recap-and-live-rewind-wont-ship-with-its-latest-software-update/" rel="noopener noreferrer" target="_blank">Apple 延遲推出 Siri Recap 和 Live Rewind，iOS 27.3 擴展 Siri AI</a></h3>
+<p class="summary">Apple 十二月十四日表示，將延遲公開推出 Siri Recap 和 Live Rewind，以繼續改進並回應客戶和外界意見；兩項功能會留在開發者和公開測試版。同日推出的 27.3 更新為 Siri AI 新增四種語言，包括繁體中文，並讓用戶以自然語言在日曆、訊息、郵件、相片、健康等 Apple 自家應用中執行動作。健康應用亦重新設計，加入 Insights 和 Longevity 分頁。Google Trends 香港有「ios 27.3」200+ 搜尋熱度。</p>
+<p class="media-credit">TechCrunch</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="c3">
+<img src="assets/c3.jpg" alt="BBC" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">BBC</p>
+<h3><a href="https://www.bbc.co.uk/news/articles/ckedq7xpxql7o" rel="noopener noreferrer" target="_blank">Meta 旗下 Instagram、Facebook、WhatsApp 一度故障，其後恢復</a></h3>
+<p class="summary">BBC 報道，Meta 旗下 Instagram、Facebook 和 WhatsApp 十二月十四日清晨一度故障，其後恢復。Downdetector 在格林威治時間 05:00 後不久收到逾三萬宗故障報告，美國、印度等地均有用戶報告問題。Meta 發言人表示已盡快解決問題並向用戶致歉，但沒有說明原因；BBC 了解事件與內部系統的技術問題有關。部分用戶亦表示難以使用 Meta AI 和 AI 代理 Muse。</p>
+<p class="media-credit">BBC</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="c4">
+<img src="assets/c4.jpg" alt="The Verge" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">《The Verge》；並參 Android Authority</p>
+<h3><a href="https://www.theverge.com/policy/1055178/fcc-id-required-online-marketplaces-amazon-ebay-aliexpress-temu-etsy-tiktok" rel="noopener noreferrer" target="_blank">FCC 新規要求亞馬遜等網上平台展示無線產品的 FCC ID</a></h3>
+<p class="summary">The Verge 報道，美國聯邦通訊委員會（FCC）新規要求網上平台在銷售點展示配備無線電裝置的 FCC ID，讓消費者和政府了解產品是否獲合法授權。Android Authority 指，平台對自己擁有或實際經手的產品，須在 2027 年 3 月 1 日前展示；對不經手的第三方產品，期限為六月一日。二手裝置、較小的第三方賣家和部分現有商品頁獲豁免。新規亦表明平台即使不知情，也可能要為第三方銷售的違規產品負責。</p>
+<p class="media-credit">The Verge</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="c5">
+<img src="assets/c5.jpg" alt="TechCrunch" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">TechCrunch；並參《The Verge》</p>
+<h3><a href="https://techcrunch.com/2026/12/14/kodiak-ai-makes-the-leap-to-commercial-driverless-trucking-on-public-highways/" rel="noopener noreferrer" target="_blank">Kodiak AI 開始在德州公路提供商業無人駕駛貨運，每日為 IKEA 運貨</a></h3>
+<p class="summary">TechCrunch 報道，自動駕駛貨車初創 Kodiak AI 十二月十四日表示，其一輛無人駕駛貨車正在德州達拉斯與侯斯頓之間的 45 號州際公路，每日在沒有人類安全員的情況下為 IKEA 運貨。公司計劃 2026 年底前在公路上運行五輛無人駕駛貨車。Kodiak 與 IKEA 合作四年，期間運送近 1,400 批貨物、行駛逾 80 萬英里，十二月五日前車上一直有人類安全員。</p>
+<p class="media-credit">TechCrunch</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="消費電子／平台熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">B</span><a href="#c1">c1 Apple 延遲推出 Siri Recap 和 Live Rewind，iOS 27.3 擴展 Siri AI</a></li>
+<li><span class="idx">2</span><span class="heat">B</span><a href="#c3">c3 Meta 旗下 Instagram、Facebook、WhatsApp 一度故障，其後恢復</a></li>
+<li><span class="idx">3</span><span class="heat">B</span><a href="#c5">c5 Kodiak AI 開始在德州公路提供商業無人駕駛貨運，每日為 IKEA 運貨</a></li>
+<li><span class="idx">4</span><span class="heat">C</span><a href="#c4">c4 FCC 新規要求亞馬遜等網上平台展示無線產品的 FCC ID</a></li>
+</ol></aside>
+</div>
+<div id="chips" class="cat-block">
+<h3 class="cat-head">晶片／硬體／地緣</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="p1">
+<img src="assets/a2.jpg" alt="The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">《The Register》；並參南華早報</p>
+<h3><a href="https://www.theregister.com/ai-and-ml/2026/12/14/deepseek-hasnt-kicked-its-nvidia-habit-yet-but-its-spreading-the-wealth-to-huawei-npus/5316510" rel="noopener noreferrer" target="_blank">DeepSeek 披露華為昇騰參與訓練，但未說明兩種晶片的分工</a></h3>
+<p class="summary">The Register 報道，在北京要求減少依賴西方 GPU 的壓力下，DeepSeek 披露其最新模型由 Nvidia GPU 和華為昇騰 NPU 共同訓練；DeepSeek 更新日誌寫明 V4.1-Flash「was jointly trained on NVIDIA and Ascend 950DT GPUs」，但沒有點名所用的 Nvidia GPU。報道指 DeepSeek 可能用 Nvidia GPU 做最初訓練，再用華為 NPU 做後訓練或強化學習，外界難以判斷華為取代了多少 Nvidia。昇騰 950DT 的 FP4 算力最高 2 petaFLOPS，配備 144 GB 記憶體，報道指其明顯強過 Nvidia 的中國特供版 H20，但慢過 H200。</p>
+<p class="media-credit">The Register</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="p2">
+<img src="assets/p2.jpg" alt="Tom&#x27;s Hardware" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Tom&#x27;s Hardware</p>
+<h3><a href="https://www.tomshardware.com/tech-industry/semiconductors/u-s-imposes-worldwide-export-curbs-on-backside-power-delivery-eda-tools-and-process-node-recipes-rules-hit-intels-overseas-fabs-and-tsmc-a16-customers" rel="noopener noreferrer" target="_blank">美國對背面供電相關 EDA 軟件和製程配方實施全球出口管制，十二月十五日生效</a></h3>
+<p class="summary">Tom&#x27;s Hardware 報道，美國商務部工業與安全局（BIS）十二月十一日宣布，對用於設計和生產背面供電網絡（BSPDN）晶片的軟件和技術實施全球出口管制，新增 3D007 和 3E005 兩個出口管制分類，新規十二月十五日生效。限制不只針對中國，也影響在美國及其盟國以外開發或生產相關晶片的企業。報道指 Intel 可能需要許可證，才能把自家背面供電製程配方轉移到海外晶圓廠；台積電 A16 製程的客戶也可能受影響。</p>
+<p class="media-credit">Tom&#x27;s Hardware</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="p3">
+<img src="assets/p3.jpg" alt="The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">《The Register》；並參 Tom&#x27;s Hardware</p>
+<h3><a href="https://www.theregister.com/on-prem/2026/12/14/ai-tripled-our-hardware-bills-in-a-year-wails-wikimedia-foundation/5316307" rel="noopener noreferrer" target="_blank">Wikimedia 基金會稱硬件開支一年內增加兩倍，AI 爬蟲推高成本</a></h3>
+<p class="summary">The Register 報道，營運維基百科的 Wikimedia 基金會表示，過去一年硬件開支增加兩倍，而且短期內未見緩和。基金會指部分開支用於應付 AI 機械人和爬蟲流量，即使加強過濾，仍會出現自動化流量高峰。基金會已預先購買設備以鎖定價格、改用供應較充裕的替代部件，並研究延長部分設備的使用年期。基金會亦表示正開發自供的大型語言模型，供受信任的社群開發者使用。</p>
+<p class="media-credit">The Register</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="p4">
+<img src="assets/p4.jpg" alt="Cloudflare" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Cloudflare 新聞稿；並參 Bloomberg</p>
+<h3><a href="https://www.cloudflare.com/press/press-releases/2026/cloudflare-announces-86-billion-agreement-with-leading-ai-company/" rel="noopener noreferrer" target="_blank">Cloudflare 簽下逾 86 億美元七年期運算協議，首次為單一 AI 客戶預留硬件</a></h3>
+<p class="summary">Cloudflare 十二月十四日宣布，與一家領先的美國 AI 公司簽訂七年期、價值逾 86 億美元的協議，包括 79 億美元的 CPU 運算基礎設施合約，以及逾 7.5 億美元的雲端服務承諾。公司稱這是首次為單一客戶預留硬件容量，但沒有公開客戶名稱。Cloudflare 預計 2027 財政年度第二季末交付約百分之四十五的 CPU 容量，同年年底前全面部署；額外資本開支估計約 23 億美元。</p>
+<p class="media-credit">Cloudflare</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="晶片／硬體／地緣熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#p1">p1 DeepSeek 披露華為昇騰參與訓練，但未說明兩種晶片的分工</a></li>
+<li><span class="idx">2</span><span class="heat">B</span><a href="#p2">p2 美國對背面供電相關 EDA 軟件和製程配方實施全球出口管制，十二月十五日生效</a></li>
+<li><span class="idx">3</span><span class="heat">B</span><a href="#p3">p3 Wikimedia 基金會稱硬件開支一年內增加兩倍，AI 爬蟲推高成本</a></li>
+<li><span class="idx">4</span><span class="heat">B</span><a href="#p4">p4 Cloudflare 簽下逾 86 億美元七年期運算協議，首次為單一 AI 客戶預留硬件</a></li>
+</ol></aside>
+</div>
+<div id="policy" class="cat-block">
+<h3 class="cat-head">政策／監管</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="y1">
+<img src="assets/h5.jpg" alt="同類相關圖，非該則新聞原圖。Wired" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">英國競爭及市場管理局（CMA）</p>
+<h3><a href="https://www.gov.uk/government/news/cma-orders-meta-to-allow-rival-ai-agents-access-to-whatsapp" rel="noopener noreferrer" target="_blank">後續：英國 CMA 臨時措施要求 Meta 按調查前條件讓競爭 AI 代理在 WhatsApp 運作</a></h3>
+<p class="summary">CMA 十二月十四日表示，臨時措施要求 Meta 讓其他 AI 代理按 CMA 展開調查前的相同條件在 WhatsApp 運作，並在調查期間防止競爭對手的代理被移除。CMA 關注 Meta 可能濫用支配地位，阻止第三方 AI 代理經 WhatsApp 接觸用戶，同時讓自家 AI 代理 Muse 易於使用並置於顯眼位置。CMA 行政總裁 Sarah Cardell 表示，當局迅速行動，是因為 Meta 即將移除競爭對手代理的威脅迫在眉睫。調查仍在進行。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。Wired</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="y2">
+<img src="assets/h8.jpg" alt="Wired" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Wired；並參 CyberScoop</p>
+<h3><a href="https://www.wired.com/story/a-child-safety-bill-would-make-using-encryption-a-liability-for-companies/" rel="noopener noreferrer" target="_blank">後續：眾議院規則委員會推進 NDAA，Wired 指 STOP CSAM 或懲罰使用加密的公司</a></h3>
+<p class="summary">Wired 十二月十四日報道，STOP CSAM 法案附於國防授權法案，容許兒童性虐待倖存者就平台「魯莽」寄存或宣傳虐待內容提出訴訟，並禁止公司以第 230 條申請駁回。法案文本有一節名為「Encryption Technologies」，容許法庭把公司使用加密作為證據。Wired 指眾議院規則委員會十二月十四日再嘗試推進法案；CyberScoop 報道委員會當日推進 NDAA。法案仍在審議，尚未成為法律。</p>
+<p class="media-credit">Wired</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="y3">
+<img src="assets/y3.jpg" alt="The Hacker News" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">The Hacker News</p>
+<h3><a href="https://thehackernews.com/2026/12/india-orders-whatsapp-telegram-and.html" rel="noopener noreferrer" target="_blank">印度要求 WhatsApp、Telegram、Signal 由 2027 年 1 月起把帳戶綁定 SIM 卡</a></h3>
+<p class="summary">The Hacker News 報道，印度通訊部要求 WhatsApp、Telegram、Signal 等即時通訊應用，由 2027 年 1 月 1 日起只可在綁定 SIM 卡的情況下建立新帳戶，並須以自動方式檢查 2026 年 12 月 31 日已存在帳戶的裝置是否裝有註冊號碼的 SIM 卡。計劃最早於 2025 年 11 月提出，目的是打擊利用被盜 SIM 卡進行的詐騙。通訊部要求應用採取分級、非侵入的方式，包括提示、分階段限制，最後才登出不合規帳戶。</p>
+<p class="media-credit">The Hacker News</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="政策／監管熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">B</span><a href="#y1">y1 後續：英國 CMA 臨時措施要求 Meta 按調查前條件讓競爭 AI 代理在 WhatsApp 運作</a></li>
+<li><span class="idx">2</span><span class="heat">B</span><a href="#y2">y2 後續：眾議院規則委員會推進 NDAA，Wired 指 STOP CSAM 或懲罰使用加密的公司</a></li>
+<li><span class="idx">3</span><span class="heat">B</span><a href="#y3">y3 印度要求 WhatsApp、Telegram、Signal 由 2027 年 1 月起把帳戶綁定 SIM 卡</a></li>
+</ol></aside>
+</div>
+<div id="opensource" class="cat-block">
+<h3 class="cat-head">開源／開發</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="o1">
+<img src="assets/o1.jpg" alt="DeepSeek" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">DeepSeek API 文件；並參南華早報</p>
+<h3><a href="https://api-docs.deepseek.com/zh-cn/updates/" rel="noopener noreferrer" target="_blank">DeepSeek 以 MIT 授權開放 V4.1-Flash-1214 權重，API 價格不變</a></h3>
+<p class="summary">DeepSeek 更新日誌顯示，DeepSeek-V4.1-Flash-1214 已同步至官方網頁版、應用程式和 API，API 調用方式和價格不變，仍以 deepseek-flash 調用。日誌又指 DeepSeek API 已原生支援 OpenAI Responses API 格式，並針對 Codex 作出適配。南華早報報道，模型以限制最少的 MIT 授權開放，同期部分中國公司因安全考慮延遲開放旗艦模型；DeepSeek 本月較早時曾發布並撤回一份提及未來模型可能閉源的安全政策。</p>
+<p class="media-credit">DeepSeek</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="o2">
+<img src="assets/s5.jpg" alt="The Hacker News" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">The Hacker News</p>
+<h3><a href="https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html" rel="noopener noreferrer" target="_blank">Zotero MCP 套件受感染版本已隔離，用戶應避免使用 0.18.1</a></h3>
+<p class="summary">The Hacker News 引述研究指，受感染的 zotero-mcp-server 0.18.1 在項目自身測試運行時不會執行載荷，只在用戶設定好工具的機器上運行，因而能避開大部分自動化沙箱。macOS 版本的下載器會安裝一個程式，從遠端網域取得 AppleScript 並執行，令控制該網域的攻擊者可在啟動此 MCP 伺服器的 Mac 上執行任意 AppleScript。項目發布流程曾嘗試上傳 0.18.2，但被 PyPI 拒絕。</p>
+<p class="media-credit">The Hacker News</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="o3">
+<img src="assets/o3.jpg" alt="GitHub" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">GitHub（ds-kimi/keytremor）</p>
+<h3><a href="https://github.com/ds-kimi/keytremor" rel="noopener noreferrer" target="_blank">keytremor：研究顯示 MacBook 內置動作感應器可在毋須授權下讀出打字內容</a></h3>
+<p class="summary">GitHub 上的開放項目 keytremor 展示，Apple Silicon MacBook 內置的加速度計和陀螺儀在 macOS 26 上可由任何應用程式讀取，毋須 root 權限或彈出授權提示。項目以小型神經網絡學習每次按鍵引起的機身震動，再推斷打出的字元。作者表示數據來自一部 MacBook Air M5、一名打字者，其他型號和較新系統可能不同；項目亦實作了觸覺干擾防禦，但尚未量度效果。Hacker News 相關帖文逾 120 分。</p>
+<p class="media-credit">GitHub</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="開源／開發熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#o1">o1 DeepSeek 以 MIT 授權開放 V4.1-Flash-1214 權重，API 價格不變</a></li>
+<li><span class="idx">2</span><span class="heat">B</span><a href="#o2">o2 Zotero MCP 套件受感染版本已隔離，用戶應避免使用 0.18.1</a></li>
+<li><span class="idx">3</span><span class="heat">B</span><a href="#o3">o3 keytremor：研究顯示 MacBook 內置動作感應器可在毋須授權下讀出打字內容</a></li>
+</ol></aside>
+</div>
+</section>
+</div>
+<p class="site-foot">每日 IT 報 · 二零二六年十二月十五日　星期二　香港時間<br>資料視覺專題版。星期二稿，涵蓋香港星期一十二月十四日朝早約 7:30 至香港星期二十二月十五日朝早約 7:30。數字分源呈現，不合併。</p>
+</main>
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nodes = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    nodes.forEach(function (el) { el.classList.add('is-in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    nodes.forEach(function (el) { io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>

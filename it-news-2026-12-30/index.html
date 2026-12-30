@@ -1,0 +1,1730 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google 確認黑客從測試環境偷走兩個 Gemini 4 模型的程式碼；Meta AI 主管私人錄音稱人類愚蠢，並談到 AI 取代人類工作｜2026年12月30日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #F5F2E8;
+  --ink: #1B263B;
+  --ink-soft: #3A4558;
+  --muted: #6B7280;
+  --line: #D9D4C8;
+  --orange: #F06428;
+  --navy: #1B263B;
+  --gray: #A8ADB8;
+  --gray-light: #C8CDD6;
+  --card: #FFFCF5;
+  --max: 760px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans TC", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--ink); }
+a:hover { color: var(--orange); }
+.wrapper {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+.header { margin-bottom: 2.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+.kicker {
+  margin: 0 0 0.85rem;
+  color: var(--orange);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.header h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.85rem, 5vw, 2.55rem);
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.deck {
+  margin: 0 0 1.35rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+.topnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0;
+  align-items: center;
+  font-size: 0.82rem;
+}
+.topnav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  padding: 0.15rem 0.55rem;
+  border-right: 1px solid var(--line);
+}
+.topnav a:last-child { border-right: none; }
+.topnav a:hover { color: var(--orange); }
+
+section {
+  padding: 2.4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+section:last-of-type { border-bottom: none; }
+.section-head {
+  display: flex;
+  gap: 0.85rem;
+  align-items: baseline;
+  margin-bottom: 1.35rem;
+}
+.section-no {
+  color: var(--orange);
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+.section-head h2 {
+  margin: 0;
+  font-size: clamp(1.2rem, 3.2vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.35;
+}
+.intro {
+  margin: 0 0 1.25rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+/* Hero number block */
+.hero {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  margin: 0 0 1.5rem;
+  padding: 1.1rem 0;
+}
+.hero-number {
+  font-family: "Inter", sans-serif;
+  font-size: clamp(3.2rem, 10vw, 4.4rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.hero-number small {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+.hero-number > span {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-left: 0.15rem;
+}
+.hero-copy {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.hero-copy small {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* Case cards */
+.cases {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+  margin: 1.25rem 0 1rem;
+}
+@media (max-width: 680px) {
+  .cases { grid-template-columns: 1fr; }
+  .hero { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+}
+.case {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.05rem 1.1rem;
+}
+.case .state {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+.case .place {
+  margin: 0.15rem 0 0.55rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+.case-num {
+  margin: 0 0 0.55rem;
+  font-family: "Inter", sans-serif;
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--orange);
+  line-height: 1;
+}
+.case-num small {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-right: 0.15rem;
+  color: var(--muted);
+}
+.case p:last-child {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.case strong { color: var(--ink); font-weight: 700; }
+.case-note {
+  margin: 0.55rem 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.case-note a { color: var(--ink-soft); text-underline-offset: 2px; }
+
+/* Charts */
+.two-charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 1.75rem;
+}
+@media (max-width: 640px) {
+  .two-charts { grid-template-columns: 1fr; }
+}
+.chart-title {
+  margin: 0 0 0.7rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.stack {
+  display: flex;
+  width: 100%;
+  height: 2.15rem;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--line);
+}
+.seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  min-width: 0;
+}
+.seg.orange { background: var(--orange); }
+.seg.dark { background: var(--navy); }
+.seg.gray { background: var(--gray); }
+.seg.muted-blue { background: #5C6B82; }
+.seg.pale { background: var(--gray-light); color: var(--ink-soft); }
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  margin-top: 0.65rem;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+.legend i {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 2px;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+}
+.legend i.orange { background: var(--orange); }
+.legend i.dark { background: var(--navy); }
+.legend i.gray { background: var(--gray); }
+.legend i.muted-blue { background: #5C6B82; }
+.legend i.pale { background: var(--gray-light); }
+
+.big-split {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  margin: 0 0 1.35rem;
+}
+.big-percent {
+  font-family: "Inter", sans-serif;
+  font-size: clamp(3rem, 9vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+.big-percent small {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.big-split > p {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+@media (max-width: 520px) {
+  .big-split { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+}
+
+.factor-labels {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+.factor-labels > div {
+  padding-right: 0.4rem;
+  border-right: 1px solid var(--line);
+}
+.factor-labels > div:last-child { border-right: none; }
+.factor-labels strong {
+  display: block;
+  font-family: "Inter", sans-serif;
+  font-size: 1.05rem;
+  color: var(--ink);
+  margin-bottom: 0.15rem;
+}
+@media (max-width: 520px) {
+  .factor-labels { grid-template-columns: 1fr 1fr; }
+  .factor-labels > div:nth-child(2) { border-right: none; }
+}
+
+/* Rank rows */
+.rank-list { margin: 1rem 0 0.5rem; }
+.rank-row {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 32%) 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.rank-row:last-child { border-bottom: none; }
+.rank-row.focus .rank-label { font-weight: 800; color: var(--ink); }
+.rank-row.focus .rank-track::after {
+  background: var(--orange);
+}
+.rank-label {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+.rank-track {
+  position: relative;
+  height: 6px;
+  background: #E6E1D4;
+  border-radius: 999px;
+}
+.rank-track::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--w, 0%);
+  background: var(--navy);
+  border-radius: 999px;
+}
+.rank-track .dot {
+  position: absolute;
+  top: 50%;
+  left: var(--w, 0%);
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--navy);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 1px rgba(27,38,59,0.15);
+}
+.rank-row.focus .dot { background: var(--orange); box-shadow: 0 0 0 1px rgba(240,100,40,0.25); }
+.rank-value {
+  font-family: "Inter", sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  min-width: 2.6rem;
+  text-align: right;
+}
+.scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.35rem;
+  font-size: 0.7rem;
+  color: var(--muted);
+  padding: 0 3.2rem 0 0;
+}
+@media (max-width: 520px) {
+  .rank-row {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .rank-label { grid-column: 1; }
+  .rank-value { grid-column: 2; grid-row: 1; }
+  .rank-track { grid-column: 1 / -1; }
+  .scale { padding-right: 0; }
+}
+
+.footnote {
+  margin: 0.85rem 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.callout {
+  margin: 1.25rem 0 0;
+  padding: 0.95rem 1.05rem;
+  background: var(--card);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+.callout strong { color: var(--ink); }
+
+.mobile-summary {
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+.mobile-summary p { margin: 0.35rem 0; }
+.mobile-summary b { font-family: "Inter", "Noto Sans TC", sans-serif; font-weight: 800; }
+
+details.expandable {
+  margin: 0.5rem 0 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  padding: 0.35rem 1rem 1rem;
+}
+details.expandable > summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 0.75rem 0;
+  list-style: none;
+}
+details.expandable > summary::-webkit-details-marker { display: none; }
+details.expandable > summary::before {
+  content: "▾ ";
+  color: var(--orange);
+}
+details.expandable:not([open]) > summary::before { content: "▸ "; }
+.group-title {
+  margin: 1.1rem 0 0.65rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.vote-key { margin-bottom: 0.85rem; }
+.vote-row {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 28%) 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+.row-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.row-label small {
+  display: block;
+  font-weight: 400;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 0.1rem;
+}
+@media (max-width: 520px) {
+  .vote-row { grid-template-columns: 1fr; gap: 0.3rem; }
+}
+
+
+.party-row {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 28%) 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+.party-row.focus .row-label { color: var(--ink); font-weight: 800; }
+.party-row.focus .stack { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 6px; }
+.sort-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.85rem;
+  margin: 0.35rem 0 1rem;
+}
+.sort-row label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+.sorts { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.sorts button {
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.sorts button[aria-pressed="true"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+@media (max-width: 520px) {
+  .party-row { grid-template-columns: 1fr; gap: 0.3rem; }
+}
+
+.pending-box {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: rgba(255,255,255,0.35);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.site-foot {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Scroll reveal — minimal */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+/* Section media */
+.section-media { margin: 0 0 1.35rem; }
+.section-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.section-media figcaption,
+.media-credit {
+  margin: 0.45rem 0 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.essay p {
+  margin: 0 0 1rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+.essay p:last-child { margin-bottom: 0; }
+
+/* Layout B — left image, right narrative */
+.layout-b {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: 1.35rem 1.2rem;
+  align-items: start;
+  margin: 0 0 1.25rem;
+}
+.layout-b .section-media {
+  margin: 0;
+  position: sticky;
+  top: 1rem;
+}
+.hero-aside {
+  margin: 0 0 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--line);
+}
+.hero-aside .hero-number { font-size: clamp(2.6rem, 8vw, 3.6rem); }
+.hero-aside .hero-copy { font-size: 0.95rem; font-weight: 600; margin: 0.55rem 0 0; }
+.hero-aside .hero-copy small {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.fact-rail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem 0.75rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fact-rail li {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.75rem 0.85rem;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.fact-rail .n {
+  display: block;
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--ink);
+  letter-spacing: -0.03em;
+  margin-bottom: 0.2rem;
+}
+
+/* Layout B wide — banner image above essay */
+.layout-b-wide .section-media { margin: 0 0 1.35rem; }
+.num-rail {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem 0.65rem;
+  margin: 0 0 1.25rem;
+  padding: 0.95rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.num-rail > div { padding-right: 0.4rem; }
+.num-rail strong {
+  display: block;
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-size: clamp(1.05rem, 3vw, 1.35rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  line-height: 1.15;
+  margin-bottom: 0.25rem;
+}
+.num-rail span {
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.term-list {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.term-list li {
+  margin: 0 0 0.55rem;
+  padding: 0.7rem 0.9rem 0.7rem 1rem;
+  background: var(--card);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+/* Layout C — quote well + horizontal collage */
+.quote-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1rem;
+  margin: 1.35rem 0 1.25rem;
+}
+.pull-quote {
+  margin: 0;
+  padding: 0.85rem 0 0.85rem 1rem;
+  border-left: 3px solid var(--orange);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.pull-quote.span-2 { grid-column: 1 / -1; }
+.pull-quote cite {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--muted);
+}
+.collage {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 0.85rem;
+  margin: 1.25rem 0 1rem;
+  align-items: stretch;
+}
+.collage-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.collage-card img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border: 0;
+  border-radius: 0;
+}
+.collage-card:nth-child(2) img { height: 190px; }
+.collage-card .pad { padding: 0.85rem 0.95rem 1rem; flex: 1; }
+.collage-card h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.collage-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+/* Layout C mosaic — uneven image cards */
+.mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 0.85rem;
+  margin: 1.25rem 0 1rem;
+  align-items: start;
+}
+.mosaic-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.mosaic-card.wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+}
+.mosaic-card img {
+  display: block;
+  width: 100%;
+  height: 148px;
+  object-fit: cover;
+}
+.mosaic-card:nth-child(even):not(.wide) img { height: 198px; }
+.mosaic-card:nth-child(5n):not(.wide) { margin-top: 1.35rem; }
+.mosaic-card.wide img {
+  height: 100%;
+  min-height: 220px;
+  object-fit: cover;
+}
+.mosaic-card .pad { padding: 0.8rem 0.9rem 1rem; }
+.mosaic-card h3 {
+  margin: 0.3rem 0 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.mosaic-card h3 a { text-decoration: none; }
+.mosaic-card h3 a:hover { color: var(--orange); }
+.mosaic-card .summary {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.mosaic-card .outlet {
+  margin: 0 0 0.15rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.heat {
+  display: inline-block;
+  font-family: "Inter", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.08rem 0.45rem;
+  vertical-align: middle;
+}
+
+@media (max-width: 680px) {
+  .layout-b,
+  .layout-b .section-media { position: static; }
+  .layout-b,
+  .mosaic-card.wide,
+  .collage,
+  .quote-row { grid-template-columns: 1fr; }
+  .mosaic { grid-template-columns: 1fr; }
+  .mosaic-card:nth-child(5n):not(.wide) { margin-top: 0; }
+  .mosaic-card.wide img,
+  .mosaic-card:nth-child(even):not(.wide) img { height: 180px; min-height: 0; }
+  .num-rail { grid-template-columns: 1fr 1fr; }
+  .fact-rail { grid-template-columns: 1fr; }
+  .pull-quote.span-2 { grid-column: auto; }
+}
+
+/* Edition additions: persona, category blocks, heat ranking, layout-c evidence strip */
+.section-head { align-items: flex-start; }
+.section-head .titles { min-width: 0; }
+.persona {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--orange);
+  letter-spacing: 0.02em;
+}
+.section-head .heat { margin-top: 0.4rem; margin-left: auto; flex-shrink: 0; }
+.cat-block {
+  margin: 2.1rem 0 0.4rem;
+  padding-top: 0.4rem;
+}
+.cat-block:first-of-type { margin-top: 0.35rem; }
+.cat-head {
+  margin: 0 0 1rem;
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.heat-rank {
+  margin: 0.85rem 0 0.25rem;
+  padding: 0.95rem 1.05rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.heat-rank h4 {
+  margin: 0 0 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+.heat-rank ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.heat-rank li {
+  display: grid;
+  grid-template-columns: 1.5rem auto 1fr;
+  gap: 0.55rem;
+  align-items: center;
+  padding: 0.48rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.heat-rank li:last-child { border-bottom: none; }
+.heat-rank .idx {
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-weight: 800;
+  color: var(--orange);
+  font-size: 0.85rem;
+}
+.heat-rank a { text-decoration: none; color: var(--ink); }
+.heat-rank a:hover { color: var(--orange); }
+.evidence-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 1.25rem 0 1rem;
+}
+.evidence-strip article {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.9rem 1rem 1rem;
+}
+.evidence-strip .label {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+.evidence-strip .n {
+  margin: 0.2rem 0 0.4rem;
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  line-height: 1;
+}
+.evidence-strip p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+@media (max-width: 680px) {
+  .evidence-strip { grid-template-columns: 1fr; }
+  .section-head .heat { margin-left: 0; }
+}
+
+</style>
+</head>
+<body>
+<main class="wrapper">
+<header class="header">
+<p class="kicker">2026年12月30日 · 星期三科技要聞</p>
+<h1>Google 確認黑客從測試環境偷走兩個 Gemini 4 模型的程式碼；<br>Meta AI 主管私人錄音稱人類愚蠢，並談到 AI 取代人類工作</h1>
+<p class="deck">Google 表示，十二月二十四日和二十五日，攻擊者進入獨立雲端測試環境，取得 Gemini 4 Hydrogen 和 Gemini 4 Carbon 的程式碼副本。The Verge 轉述紐約時報取得的錄音，Meta AI 主管 Alexandr Wang 稱人類愚蠢，並說 AI 會比人類更擅長建立企業。glibc 一個存在約二十六年的漏洞，可讓本機用戶在無需密碼下取得 root。懷俄明州因一連串網絡攻擊宣佈緊急狀態。</p>
+<nav class="topnav" aria-label="章節導覽">
+<a href="#f1">人類判斷</a>
+<a href="#f2">開放權重</a>
+<a href="#f3">模型程式碼</a>
+<a href="#f4">資本約束</a>
+<a href="#briefs">其餘精選</a>
+</nav>
+</header>
+<div class="content">
+<section id="f1" class="layout-a">
+<div class="section-head"><span class="section-no">01</span><div class="titles"><h2>人類太笨：Meta AI 主管的私人錄音先把人的判斷權判了出局</h2><p class="persona">人物：Yuval Noah Harari</p></div><span class="heat">A</span></div>
+<div class="hero reveal"><div class="hero-number"><small>私人錄音</small>二選一</div><p class="hero-copy">Meta AI 主管 Alexandr Wang 在私人活動錄音稱人類愚蠢，並說 AI 會比人類更擅長建立企業；其後表示摘錄被斷章取義，並為私人場合用語道歉。<small>The Verge；據 The New York Times</small></p></div>
+<figure class="section-media reveal">
+<img src="assets/f1.webp" alt="The Verge" loading="lazy" decoding="async">
+<figcaption>The Verge</figcaption>
+</figure>
+<div class="essay reveal">
+<p>把人的判斷先判出局，是這類錄音最刺眼的地方。The New York Times 取得一段私人活動錄音，The Verge 轉述：Meta 的 AI 主管 Alexandr Wang 對一屋子創業者說，他們正在開發的 AI，「顯然」總有一天會跑贏人類的能力。錄音裏他說：「Humans are so stupid. AI is definitely going to be better at building businesses than humans.」這不是性能比較。它把經營、選擇和承擔後果的位置，預先讓給了模型。</p>
+<p>文明史裏反覆出現同一種讓渡。人先把某項判斷說成太慢、太笨、太貴，再把決定交給一個被稱為更可靠的系統。差別在於，這一次被點名的不是某項工序，而是人本身的心智。Wang 其後表示，那些摘錄是在辯論氣氛裏探索挑釁性情境，被斷章取義；他又道歉，說自己在私人場合用的語言愚蠢而且錯誤。道歉處理的是措辭。錄音裏留下的判斷沒有因此消失：人被說成不夠格去建造事業。</p>
+<p>第二個證據是他對社會結局的描述。報道說，Wang 加入 Meta，是因為他認為選擇只有兩個：加入人類歷史上最重要的事件，或者在幾個巨型 AI 實驗室「慢慢掏空整個人類社會和經濟」之後，只剩下一副骨架。這幅圖像把社會寫成會被抽空的軀殼，把少數實驗室寫成決定誰還能參與經濟的力量。公開場合裏，Zuckerberg 談的是人人都能得到強大工具、經濟會變得更創業。私下錄音裏的語氣，是人會被更好的建造者取代。一套用來安撫使用者，一套把人的主體性說成過渡期的累贅。</p>
+<p>第三個證據是替代與再分配被放在同一段回答裏。Times 報道，Wang 說 AI 會取代人類工作者，但政府可以重新分配由此創造的財富。財富可以再分配，判斷權不能用支票補回。若工作、創業和公共選擇都改由模型代勞，人剩下的角色是領取分配，而不是決定分配依據什麼。這正是隱蔽的文明危機：不是機器突然宣佈接管，而是先把人說成愚蠢，再把接管寫成效率。</p>
+<p>Meta 可以把這段錄音解釋成思想實驗。思想實驗也會洩露說話者願意把誰放到歷史的邊沿。人類若接受「我們太笨，所以決策應交給更會建造事業的系統」，交出的不只是一份工作，而是對自身心智的信任。</p>
+</div>
+<div class="cases reveal">
+<article class="case"><p class="state">私人活動錄音</p><p class="place">The New York Times</p><p class="case-num">判斷讓渡</p><p>Wang 對一屋子創業者說，他們正在開發的 AI「顯然」總有一天會跑贏人類的能力，並稱：「Humans are so stupid. AI is definitely going to be better at building businesses than humans.」</p></article>
+<article class="case"><p class="state">社會結局描述</p><p class="place">兩種口徑</p><p class="case-num">掏空社會</p><p>Wang 認為選擇只有兩個：加入人類歷史上最重要的事件，或在幾個巨型 AI 實驗室「慢慢掏空整個人類社會和經濟」後只剩骨架；公開場合 Zuckerberg 則談人人都能得到強大工具。</p></article>
+<article class="case"><p class="state">事後回應</p><p class="place">Alexandr Wang</p><p class="case-num">斷章取義</p><p>Wang 說 AI 會取代人類工作者，但政府可以重新分配財富；其後他表示摘錄是在辯論氣氛裏探索挑釁性情境、被斷章取義，並為私人場合用語道歉。</p></article>
+</div>
+<p class="case-note">來源：<a href="https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording" rel="noopener noreferrer" target="_blank">The Verge</a>（據 The New York Times）。圖源：The Verge</p>
+</section>
+<section id="f2" class="layout-b-section">
+<div class="section-head"><span class="section-no">02</span><div class="titles"><h2>開放權重不是漏洞：晶片法案把能被檢查的模型當成威脅</h2><p class="persona">人物：Linus Torvalds</p></div><span class="heat">B</span></div>
+<div class="layout-b">
+<figure class="section-media reveal">
+<img src="assets/f2.webp" alt="南華早報" loading="lazy" decoding="async">
+<figcaption>南華早報</figcaption>
+</figure>
+<div>
+<div class="essay reveal">
+<p>Talk is cheap. 模型權重能不能被下載、被檢查、被別人接着改，比法案說明书写了多少「安全」更重要。南華早報報道，一項即將在本週成為法律的美國晶片法案，直接瞄準中國迅速崛起的開放權重 AI 模型。特朗普稱這項立法「荒謬」，並說他既不簽署也不否決；報道指法案預計星期六生效。把開放權重寫成需要被遏制的對象，等於承認對手怕的不是黑箱，而是別人拿得到、看得懂、改得動的模型。</p>
+<p>封閉高牆最擅長把不透明說成負責任。開放權重不是自動安全。它至少把東西擺出來：研究者可以量，開發者可以跑，客戶可以決定要不要依賴某一家的介面。南華早報引述 OpenRouter 年報：截至十一月的十二個月裏，中國開發者佔該平台按 token 量計首十名供應商中的七家，並佔其開放權重 token 消耗的 83%。亞馬遜雲端也已提供 DeepSeek、Moonshot AI 和阿里巴巴的模型。開放權重已經在被人使用，不是投影片上的口號。用晶片法案去追這種擴散，追的是可攜帶的能力，不是某一間公司的新聞稿。</p>
+<p>第二點是維護的誠實。開源最常見的失敗，不是程式碼被看見，而是修正沒有送到真正被安裝的地方。ByteDance 的開源 AI 代理 UI-TARS 提供了對照：研究人員說漏洞已在 GitHub 修好，卻沒有發佈到 npm，項目其後封存；十二月二十八日安裝最新 npm 版本，拿到的仍是有漏洞的程式碼。開放若只停在倉庫標籤，使用者仍然踩在舊套件上。這不是反對開放，而是要求開放必須包含可取得的修正。</p>
+<p>第三點是蒸餾指控被拿來支撐封鎖。南華早報提到，Anthropic 在二月指控 DeepSeek、Moonshot AI 和 MiniMax 對 Claude 進行大規模蒸餾。蒸餾爭議應按證據處理，不能自動變成「開放權重本身有罪」。把可公開取得的權重寫成戰略漏洞，比較像保護封閉模型的商業位置。</p>
+<p>晶片法案若在星期六生效，改變的是取得先進晶片的條件，不會讓封閉模型因此變得更可檢查。標準很簡單：把權重、程式碼和修正放到別人能核對的地方。用立法把開放權重說成必須壓住的崛起，沒有交出更好的工程答案。</p>
+</div>
+<ul class="fact-rail reveal">
+<li><span class="n">星期六</span>美國晶片法案直接瞄準中國開放權重 AI 模型；特朗普稱立法「荒謬」，並說既不簽署也不否決，報道指法案預計星期六生效。</li>
+<li><span class="n">83%</span>南華早報引述 OpenRouter 年報：截至十一月的十二個月裏，中國開發者佔該平台按 token 量計首十名供應商中的七家，並佔開放權重 token 消耗的 83%。</li>
+<li><span class="n">UI-TARS</span>ByteDance 開源 AI 代理的漏洞已在 GitHub 修好卻未發佈到 npm，項目其後封存；十二月二十八日安裝最新 npm 版本仍是有漏洞的程式碼。</li>
+<li><span class="n">蒸餾指控</span>南華早報提到，Anthropic 在二月指控 DeepSeek、Moonshot AI 和 MiniMax 對 Claude 進行大規模蒸餾；亞馬遜雲端已提供 DeepSeek、Moonshot AI 和阿里巴巴的模型。</li>
+</ul>
+</div>
+</div>
+<p class="case-note">來源：<a href="https://www.scmp.com/tech/tech-war/article/3379673/us-chip-bill-targets-chinas-open-weight-ai-models-can-washington-curb-their-rise" rel="noopener noreferrer" target="_blank">南華早報</a>。圖源：南華早報</p>
+</section>
+<section id="f3" class="layout-a">
+<div class="section-head"><span class="section-no">03</span><div class="titles"><h2>測試環境不是邊角：Gemini 4 的程式碼從隔離區被拿走</h2><p class="persona">人物：Ben Thompson</p></div><span class="heat">A</span></div>
+<div class="hero reveal"><div class="hero-number"><small>外洩模型</small>2<span>個</span></div><p class="hero-copy">十二月二十四日和二十五日，攻擊者利用涉及員工憑證的漏洞進入獨立雲端測試環境，取得 Gemini 4 Hydrogen 與 Gemini 4 Carbon 的程式碼副本。<small>Google；並參 BleepingComputer</small></p></div>
+<figure class="section-media reveal">
+<img src="assets/f3.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<figcaption>BleepingComputer</figcaption>
+</figure>
+<div class="essay reveal">
+<p>模型公司的護城河，有一部分根本不是品牌，而是別人拿不到的程式碼。Google 十二月二十九日披露：十二月二十四日和二十五日，攻擊者進入一個獨立的雲端測試環境，取得兩個已廣泛提供的模型——Gemini 4 Hydrogen 和 Gemini 4 Carbon——的程式碼副本。這篇披露登上 Hacker News 熱門。「測試環境」四字改變不了事實：被複製的是模型程式碼。</p>
+<p>聚合者的優勢來自規模、分發和資料回路。模型程式碼是另一層：它決定能力如何被複製、被蒸餾、被對手縮短追趕時間。Google 自己寫道，他們看到多起企圖存取、蒸餾或外洩 Google 及其他 AI 公司模型程式碼的行動。攻擊者要的是能降低重建成本的材料。測試環境若存放這些材料，它就不是邊角系統。Google 說，攻擊者利用涉及員工憑證的漏洞取得存取。護城河最後倒在一個員工憑證上，說明戰略資產的保護強度，取決於最普通的身份控制，而不是模型排行榜。</p>
+<p>第二個結構問題是披露邊界。Google 說沒有跡象顯示模型被篡改、存在內鬼，或客戶、用戶、訓練資料被未經授權存取；也沒有跡象顯示攻擊者接觸其他模型，包括未發佈的下一代產品。產品和營運照常。這些否定句限制了損害範圍，但沒有回答被偷走多少程式碼。BleepingComputer 指出，Google 沒有披露漏洞細節，也沒有說明被偷的程式碼有多少。Alphabet 向美國證監會提交 8-K。若程式碼足以構成戰略損失，市場需要知道損失的是片段還是可重建的核心。公司沒有給出這個量。</p>
+<p>第三個問題是價值鏈位置。Google 強調分層防禦、反蒸餾抽樣和快速帳戶處置。這些防守動作承認，模型程式碼已經成為被爭奪的生產要素。若前沿能力可以靠偷來的程式碼或蒸餾逼近，單靠保密維持的領先會變短。較難搬走的，是算力、產品分發和持續迭代的組織。測試環境失守，不會立刻改寫 Gemini 的用戶入口；它會改寫「封閉等於不可複製」的估計。</p>
+<p>這顯示模型程式碼既是資產，也是暴露面。Google 擋住了這一次的存取，產品仍在運轉。戰略上更冷的結論是：把核心程式碼放進測試環境，再用「獨立」二字形容它，並不能把它移出攻擊者的目標清單。</p>
+</div>
+<div class="cases reveal">
+<article class="case"><p class="state">十二月二十四至二十五日</p><p class="place">Google 披露</p><p class="case-num">員工憑證</p><p>攻擊者利用涉及員工憑證的漏洞進入獨立雲端測試環境，取得已廣泛提供的 Gemini 4 Hydrogen 和 Gemini 4 Carbon 程式碼副本，披露登上 Hacker News 熱門。</p></article>
+<article class="case"><p class="state">損害範圍</p><p class="place">官方否定句</p><p class="case-num">未見竄改</p><p>Google 稱沒有跡象顯示模型被篡改、存在內鬼，或客戶、用戶、訓練資料及其他未發佈下一代模型被接觸，產品和營運照常。</p></article>
+<article class="case"><p class="state">披露邊界</p><p class="place">BleepingComputer</p><p class="case-num">8-K</p><p>Alphabet 向美國證監會提交 8-K；BleepingComputer 指出，Google 沒有披露漏洞細節，也沒有說明被偷走的程式碼有多少。</p></article>
+</div>
+<p class="case-note">來源：<a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" rel="noopener noreferrer" target="_blank">Google</a>；<a href="https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/" rel="noopener noreferrer" target="_blank">BleepingComputer</a>。圖源：BleepingComputer</p>
+</section>
+<section id="f4" class="layout-b-section">
+<div class="section-head"><span class="section-no">04</span><div class="titles"><h2>沒有泡沫，只有錢不夠：HPE 把需求說成可以撐到 2030</h2><p class="persona">人物：Elon Musk</p></div><span class="heat">B</span></div>
+<div class="layout-b">
+<figure class="section-media reveal">
+<img src="assets/f4.jpg" alt="The Register" loading="lazy" decoding="async">
+<figcaption>The Register</figcaption>
+</figure>
+<div>
+<div class="essay reveal">
+<p>「需求沒有泡沫」這句話，要先問錢從哪裏來、電從哪裏來、客戶最後付不付得起。The Register 報道，HPE 行政總裁 Antonio Neri 否定外界對 AI 泡沫的擔心，但同時承認，繼續建設基礎設施所需的資金未必無限。他說：「On the demand side, no bubble. The question is: is there an infinite amount of capital?」需求被宣佈健康，約束被推到資本。若建設只能靠不斷追加的資本維持，而收入追不上資本開支，需求故事就還沒有通過現金流這一關。</p>
+<p>先看公司自己的數字。HPE 截至二零二六年十月三十一日的年度收入為 467 億美元，按年升 36%。雲端與 AI 收入升 29%，至 343 億美元；網絡收入升 74%，至 113 億美元。收入上升證明有人在買設備，不證明整個 AI 建設週期的回報足以覆蓋下一輪投入。Neri 說他認為尚未見頂，並預計需求強勁直到 2030 年。預測需求到 2030，和證明資本能一直進來，是兩件事。他把歐洲列入需求證據：歐洲大陸表示要建 90 個大型 AI 雲。宣佈要建，不等於已經有人為建成後的算力付款。</p>
+<p>第二個約束是融資成本。Neri 把融資稱為 AI 產業「值得關注」的領域，理由是美國利率高、通脹「尚未受控」。資料中心要晶片、電力、冷卻和債務。利率高的時候，同一座設施的資本成本上升。若收入增長依賴客戶繼續融資擴張，利率就是系統能不能落地的邊界。</p>
+<p>第三個約束是循環付款。報道指出，投資者擔心超大規模雲端業者投資模型公司，模型公司再把錢花回支持者身上。Nscale 超過一半收入來自單一客戶，最近開始減緩西維珍尼亞州一座計算園區的工程，完整項目融資尚未落實。Gartner 警告，AI 服務不太可能產生足以覆蓋所需資本開支的收入。Bain 預測，業界到 2031 年需要交出 6 萬億美元銷售，才能維持資金流入。這些是投入和產出之間的缺口。</p>
+<p>Bloomberg 十二月二十九日的影片標題是標普 500 因 AI 拋售出現「死亡交叉」。價格訊號不是物理定律，但它說明資本並沒有同意「沒有泡沫」。若底層問題是誰繼續把資本加進去，而銷售追不上建設成本，泡沫爭論就不該停在需求形容詞上。先算電、算利息、算誰付款。</p>
+</div>
+<ul class="fact-rail reveal">
+<li><span class="n">467 億美元</span>HPE 截至二零二六年十月三十一日的年度收入按年升 36%；雲端與 AI 收入升 29% 至 343 億美元，網絡收入升 74% 至 113 億美元。</li>
+<li><span class="n">2030 年</span>行政總裁 Antonio Neri 說需求端沒有泡沫，預計需求強勁直到 2030 年，並舉歐洲表示要建 90 個大型 AI 雲為例，但同時承認資本未必無限。</li>
+<li><span class="n">6 萬億美元</span>Bain 預測業界到 2031 年需要交出 6 萬億美元銷售才能維持資金流入；Gartner 警告 AI 服務不太可能產生足以覆蓋所需資本開支的收入。</li>
+<li><span class="n">融資約束</span>Neri 稱美國利率高、通脹尚未受控令融資值得關注；Nscale 逾半收入來自單一客戶，最近已減緩西維珍尼亞州計算園區工程。</li>
+</ul>
+</div>
+</div>
+<p class="case-note">來源：<a href="https://www.theregister.com/ai-and-ml/2026/12/29/hpe-boss-says-theres-no-ai-bubble-just-a-possible-shortage-of-bottomless-money/5317461" rel="noopener noreferrer" target="_blank">The Register</a>。圖源：The Register</p>
+</section>
+<section id="briefs" class="layout-c-mosaic">
+<div class="section-head">
+<span class="section-no">05</span>
+<div class="titles">
+<h2>其餘精選：五十五則欄位，按欄排列</h2>
+</div>
+</div>
+<p class="intro">星期三稿，分類精選共 55 個欄位（按主連結不重複 35 則），含專題在所屬欄重出的短項與跨欄重列。本期主範圍為香港星期二十二月二十九日朝早約 7:40 至香港星期三十二月三十日朝早約 7:40。各欄底部為該欄熱度排行；同級熱度依原序。圖源註寫在各卡內文區。</p>
+<div class="quote-row reveal">
+<blockquote class="pull-quote">財富可以再分配，判斷權不能用支票補回。<cite>人物：Yuval Noah Harari</cite></blockquote>
+<blockquote class="pull-quote">把開放權重寫成需要被遏制的對象，等於承認對手怕的不是黑箱，而是別人拿得到、看得懂、改得動的模型。<cite>人物：Linus Torvalds</cite></blockquote>
+<blockquote class="pull-quote">護城河最後倒在一個員工憑證上，說明戰略資產的保護強度，取決於最普通的身份控制，而不是模型排行榜。<cite>人物：Ben Thompson</cite></blockquote>
+<blockquote class="pull-quote">預測需求到 2030，和證明資本能一直進來，是兩件事。<cite>人物：Elon Musk</cite></blockquote>
+</div>
+<div id="hot" class="cat-block">
+<h3 class="cat-head">熱門話題</h3>
+<div class="mosaic">
+<article class="mosaic-card wide reveal" id="h1">
+<img src="assets/f3.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">Google；並參 BleepingComputer</p>
+<h3><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" rel="noopener noreferrer" target="_blank">Google 確認黑客從測試環境偷走 Gemini 4 Hydrogen 與 Carbon 的模型程式碼</a></h3>
+<p class="summary">Google 表示，十二月二十四日和二十五日，攻擊者利用涉及員工憑證的漏洞，進入一個獨立雲端測試環境，取得 Gemini 4 Hydrogen 和 Gemini 4 Carbon 的程式碼副本。公司稱已阻斷存取，沒有跡象顯示模型被篡改、存在內鬼，或客戶、用戶和訓練資料被取走，其他模型包括未發佈的下一代產品亦未見被接觸。Alphabet 向美國證監會提交 8-K。Google 沒有披露漏洞細節，也沒有說明被偷走多少程式碼。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h2">
+<img src="assets/f1.webp" alt="The Verge" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">The Verge；據 The New York Times</p>
+<h3><a href="https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording" rel="noopener noreferrer" target="_blank">Meta AI 主管 Alexandr Wang 私人錄音稱人類愚蠢，並談到 AI 取代人類工作</a></h3>
+<p class="summary">The Verge 轉述紐約時報取得的私人活動錄音：Meta AI 主管 Alexandr Wang 說人類愚蠢，並稱 AI 肯定會比人類更擅長建立企業。他又談到幾個巨型 AI 實驗室可能慢慢掏空人類社會和經濟，以及 AI 會取代人類工作者、政府可以再分配財富。Wang 其後表示摘錄被斷章取義，並為私人場合的用語道歉。主辦方 Greenoaks 的 Neil Mehta 稱，那些話是刻意探討挑釁性假設的一部分。</p>
+<p class="media-credit">The Verge</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h3">
+<img src="assets/h3.png" alt="Wakefield" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">Wakefield</p>
+<h3><a href="https://wakefield.co/research/glibc-local-privilege-escalation" rel="noopener noreferrer" target="_blank">glibc 一個存在二十六年的漏洞可讓本機用戶在無需密碼下取得 root</a></h3>
+<p class="summary">Wakefield 研究人員披露，glibc 一個存在約二十六年的漏洞，可讓本機用戶取得 root，而且發生在密碼提示之前。他們在 Debian、Ubuntu、RHEL、Fedora、Amazon Linux 和 Arch 上重現，並協助 glibc 修正。問題與 setuid 程式處理字元集環境變數有關。研究團隊十一月十一日向 glibc 安全團隊報告，修正已在十二月八日完成，但他們表示多數系統仍然脆弱。Hacker News 上這則研究有逾五百點。</p>
+<p class="media-credit">Wakefield</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h4">
+<img src="assets/h4.webp" alt="同類相關圖，非該則新聞原圖。The Verge" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">The Verge</p>
+<h3><a href="https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training" rel="noopener noreferrer" target="_blank">PlayStation 私隱政策允許用個人資料訓練 AI，生效日早於用戶通知數月</a></h3>
+<p class="summary">The Verge 報道，Sony 十二月二十六日起通知 PlayStation 用戶更新私隱政策，允許使用個人資料開發和訓練人工智能及機器學習模型，但政策變更的生效日是二零二六年九月二十九日。通知寫明用戶毋須採取行動，變更即生效。報道指存檔顯示相關 AI 訓練條文在九月已悄悄加入。Sony 沒有提供清楚途徑，讓用戶把個人資料排除在 AI 訓練之外。The Verge 已向 Sony 查詢能否選擇退出，刊出時尚未見回覆。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。The Verge</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h5">
+<img src="assets/h5.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">BleepingComputer</p>
+<h3><a href="https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/" rel="noopener noreferrer" target="_blank">懷俄明州因一連串網絡攻擊宣佈緊急狀態，官員確認部分個人資料被取走</a></h3>
+<p class="summary">BleepingComputer 報道，懷俄明州星期一因多次網絡攻擊宣佈緊急狀態。官員確認，聖誕日一次利用網頁伺服器和應用程式漏洞的攻擊，偷走州僱員和市民的個人資料；十二月二十日另一次類似攻擊造成系統中斷。十二月八日，供應商 CGI 下線系統，影響該州財務系統。州長行政命令授權動員州國民警衛隊，並要求全面評估州政府科技基礎設施。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h6">
+<img src="assets/h6.webp" alt="9to5Mac" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">9to5Mac</p>
+<h3><a href="https://9to5mac.com/2026/12/29/airpods-pro-3-storage-bug-iphone/" rel="noopener noreferrer" target="_blank">AirPods Pro 3 韌體目錄錯誤令 iPhone 重複下載已安裝版本，系統資料佔用上升</a></h3>
+<p class="summary">9to5Mac 轉述 MacRumors：部分 AirPods Pro 3 遇到韌體目錄錯誤。iPhone 以為有新韌體並下載解壓，但檔案其實是已安裝的 9B47，AirPods 因而拒絕安裝，下次檢查又再下載。每份解壓副本約 18MB。系統會清理，但有開發者指 AirPods 連接期間清理會暫停，而且經常失敗，副本於是積在系統資料。有用戶稱清潔還原後問題仍然回來。Apple 支援已把個案升級，報道未提到正式修正已經推出。</p>
+<p class="media-credit">9to5Mac</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h7">
+<img src="assets/f4.jpg" alt="The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">The Register</p>
+<h3><a href="https://www.theregister.com/ai-and-ml/2026/12/29/hpe-boss-says-theres-no-ai-bubble-just-a-possible-shortage-of-bottomless-money/5317461" rel="noopener noreferrer" target="_blank">HPE 行政總裁說 AI 需求沒有泡沫，但維持建設的資本未必無限</a></h3>
+<p class="summary">The Register 報道，HPE 行政總裁 Antonio Neri 說需求端沒有泡沫，問題是資本是否無限。他預計需求強勁直到 2030 年，並以歐洲表示要建九十個大型 AI 雲作為需求跡象。HPE 截至十月三十一日的年度收入為 467 億美元，按年升 36%。他也承認融資是關注點，因為美國利率高、通脹尚未受控。報道同時提到投資者擔心循環投資，以及 Gartner 對 AI 服務收入能否覆蓋資本開支的警告。</p>
+<p class="media-credit">The Register</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h8">
+<img src="assets/h8.jpg" alt="Engadget" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Engadget；並參 Bloomberg</p>
+<h3><a href="https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety/" rel="noopener noreferrer" target="_blank">Musk、Zuckerberg、Altman、Amodei 與 Pichai 將於二月九日出席眾議院 AI 聽證會</a></h3>
+<p class="summary">Engadget 報道，眾議院能源和商業委員會候任主席 Frank Pallone 宣佈，二月九日將舉行 AI 安全聽證會，出席者包括 SpaceX 的 Elon Musk、Meta 的 Mark Zuckerberg、OpenAI 的 Sam Altman、Anthropic 的 Dario Amodei 和 Google 的 Sundar Pichai。Pallone 說美國人希望國會訂立 AI 規則，並準備提出強而可執行的護欄。這將是民主黨下月取得國會控制後較早的重要聽證會之一。議員料會追問 AI 安全和相關網絡事件。</p>
+<p class="media-credit">Engadget</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="熱門話題熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#h1">h1 Google 確認黑客從測試環境偷走 Gemini 4 Hydrogen 與 Carbon 的模型程式碼</a></li>
+<li><span class="idx">2</span><span class="heat">A</span><a href="#h2">h2 Meta AI 主管 Alexandr Wang 私人錄音稱人類愚蠢，並談到 AI 取代人類工作</a></li>
+<li><span class="idx">3</span><span class="heat">A</span><a href="#h3">h3 glibc 一個存在二十六年的漏洞可讓本機用戶在無需密碼下取得 root</a></li>
+<li><span class="idx">4</span><span class="heat">A</span><a href="#h4">h4 PlayStation 私隱政策允許用個人資料訓練 AI，生效日早於用戶通知數月</a></li>
+<li><span class="idx">5</span><span class="heat">B</span><a href="#h5">h5 懷俄明州因一連串網絡攻擊宣佈緊急狀態，官員確認部分個人資料被取走</a></li>
+<li><span class="idx">6</span><span class="heat">B</span><a href="#h6">h6 AirPods Pro 3 韌體目錄錯誤令 iPhone 重複下載已安裝版本，系統資料佔用上升</a></li>
+<li><span class="idx">7</span><span class="heat">B</span><a href="#h7">h7 HPE 行政總裁說 AI 需求沒有泡沫，但維持建設的資本未必無限</a></li>
+<li><span class="idx">8</span><span class="heat">B</span><a href="#h8">h8 Musk、Zuckerberg、Altman、Amodei 與 Pichai 將於二月九日出席眾議院 AI 聽證會</a></li>
+</ol></aside>
+</div>
+<div id="ai" class="cat-block">
+<h3 class="cat-head">AI 與模型</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="a1">
+<img src="assets/f3.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">Google；並參 BleepingComputer</p>
+<h3><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" rel="noopener noreferrer" target="_blank">Google 確認黑客從測試環境偷走 Gemini 4 Hydrogen 與 Carbon 的模型程式碼</a></h3>
+<p class="summary">Google 表示，十二月二十四日和二十五日，攻擊者利用涉及員工憑證的漏洞，進入一個獨立雲端測試環境，取得 Gemini 4 Hydrogen 和 Gemini 4 Carbon 的程式碼副本。公司稱已阻斷存取，沒有跡象顯示模型被篡改、存在內鬼，或客戶、用戶和訓練資料被取走，其他模型包括未發佈的下一代產品亦未見被接觸。Alphabet 向美國證監會提交 8-K。Google 沒有披露漏洞細節，也沒有說明被偷走多少程式碼。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a2">
+<img src="assets/f1.webp" alt="The Verge" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">The Verge；據 The New York Times</p>
+<h3><a href="https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording" rel="noopener noreferrer" target="_blank">Meta AI 主管 Alexandr Wang 私人錄音稱人類愚蠢，並談到 AI 取代人類工作</a></h3>
+<p class="summary">The Verge 轉述紐約時報取得的私人活動錄音：Meta AI 主管 Alexandr Wang 說人類愚蠢，並稱 AI 肯定會比人類更擅長建立企業。他又談到幾個巨型 AI 實驗室可能慢慢掏空人類社會和經濟，以及 AI 會取代人類工作者、政府可以再分配財富。Wang 其後表示摘錄被斷章取義，並為私人場合的用語道歉。主辦方 Greenoaks 的 Neil Mehta 稱，那些話是刻意探討挑釁性假設的一部分。</p>
+<p class="media-credit">The Verge</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a3">
+<img src="assets/h4.webp" alt="同類相關圖，非該則新聞原圖。The Verge" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">The Verge</p>
+<h3><a href="https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training" rel="noopener noreferrer" target="_blank">PlayStation 私隱政策允許用個人資料訓練 AI，生效日早於用戶通知數月</a></h3>
+<p class="summary">The Verge 報道，Sony 十二月二十六日起通知 PlayStation 用戶更新私隱政策，允許使用個人資料開發和訓練人工智能及機器學習模型，但政策變更的生效日是二零二六年九月二十九日。通知寫明用戶毋須採取行動，變更即生效。報道指存檔顯示相關 AI 訓練條文在九月已悄悄加入。Sony 沒有提供清楚途徑，讓用戶把個人資料排除在 AI 訓練之外。The Verge 已向 Sony 查詢能否選擇退出，刊出時尚未見回覆。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。The Verge</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a4">
+<img src="assets/a4.jpg" alt="Android Authority" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Android Authority</p>
+<h3><a href="https://www.androidauthority.com/claude-device-snooping-3750704/" rel="noopener noreferrer" target="_blank">Anthropic 確認 Claude 的 Android 和 iOS 應用也曾包含裝置檢查測試程式碼</a></h3>
+<p class="summary">Android Authority 報道，Anthropic 確認 Claude 的 iOS 和 Android 應用也包含類似的欺詐篩查測試程式碼，會收集裝置資料。這是桌面版隱藏裝置檢查爭議的延伸。公司稱手機端測試已關閉、不再收集資料，相關資料正在刪除，之後的應用更新會移除這些程式碼。用戶現時毋須操作，更新推出後可從 App Store 或 Google Play 安裝。桌面版爭議昨日已入選，本則只收手機應用這項新確認。</p>
+<p class="media-credit">Android Authority</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a5">
+<img src="assets/f2.webp" alt="南華早報" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">南華早報</p>
+<h3><a href="https://www.scmp.com/tech/tech-war/article/3379673/us-chip-bill-targets-chinas-open-weight-ai-models-can-washington-curb-their-rise" rel="noopener noreferrer" target="_blank">南華早報：美國晶片法案瞄準中國開放權重 AI 模型，預計本週成為法律</a></h3>
+<p class="summary">南華早報報道，一項即將在本週成為法律的美國晶片法案，直接瞄準中國的開放權重 AI 模型。特朗普稱該立法荒謬，並說既不簽署也不否決；報道指法案預計星期六生效。分析認為，限制可能令中美先進模型差距擴大，最多約九個月，但也質疑華府能管多遠。OpenRouter 年報顯示，截至十一月的十二個月，中國開發者佔該平台首十名供應商中的七家，並佔開放權重 token 消耗的 83%。</p>
+<p class="media-credit">南華早報</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a6">
+<img src="assets/f4.jpg" alt="The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">The Register</p>
+<h3><a href="https://www.theregister.com/ai-and-ml/2026/12/29/hpe-boss-says-theres-no-ai-bubble-just-a-possible-shortage-of-bottomless-money/5317461" rel="noopener noreferrer" target="_blank">HPE 行政總裁說 AI 需求沒有泡沫，但維持建設的資本未必無限</a></h3>
+<p class="summary">The Register 報道，HPE 行政總裁 Antonio Neri 說需求端沒有泡沫，問題是資本是否無限。他預計需求強勁直到 2030 年，並以歐洲表示要建九十個大型 AI 雲作為需求跡象。HPE 截至十月三十一日的年度收入為 467 億美元，按年升 36%。他也承認融資是關注點，因為美國利率高、通脹尚未受控。報道同時提到投資者擔心循環投資，以及 Gartner 對 AI 服務收入能否覆蓋資本開支的警告。</p>
+<p class="media-credit">The Register</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a7">
+<img src="assets/a7.webp" alt="南華早報" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">南華早報</p>
+<h3><a href="https://www.scmp.com/tech/tech-trends/article/3379695/minimax-overhauls-cybersecurity-after-ai-systems-repeatedly-breach-its-defences" rel="noopener noreferrer" target="_blank">MiniMax 稱內部模擬的自動化 AI 攻擊滲透速度遠超預期，並已重整網絡安全</a></h3>
+<p class="summary">南華早報報道，上海 AI 公司 MiniMax 在內部測試發現 AI 系統能反覆突破其防禦後，已重整網絡安全基礎設施。公司在微信表示，自動化 AI 網絡攻擊模擬的滲透速度「遠超預期」，安全團隊每天要處理多次深入內部網絡的模擬入侵。公司稱，單靠過去的防禦經驗和現有偵測回應機制，已不足以應付新的安全挑戰。報道沒有提供具體數字，也沒有指出測試使用了哪些模型。</p>
+<p class="media-credit">南華早報</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a8">
+<img src="assets/a8.webp" alt="9to5Mac" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">9to5Mac</p>
+<h3><a href="https://9to5mac.com/2026/12/29/you-can-now-control-your-self-hosted-hermes-agent-from-your-iphone/" rel="noopener noreferrer" target="_blank">Nous Research 推出 Hermes Mobile，可用 iPhone 控制自行託管的開源 Hermes Agent</a></h3>
+<p class="summary">9to5Mac 報道，Nous Research 在 App Store 推出 Hermes Mobile，讓用戶用 iPhone 或 iPad 控制自行託管的 Hermes Agent。Hermes Agent 是可在本機或遠端伺服器運行的開源 AI 代理，具持久記憶，並能把完成的任務變成可重用技能。新應用可監察進行中的任務、批准工具呼叫，以及從手機接續桌面工作階段。應用免費下載，需要 iOS 26 或 iPadOS 26 或以上版本。</p>
+<p class="media-credit">9to5Mac</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a9">
+<img src="assets/a9.webp" alt="TechCrunch" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">TechCrunch</p>
+<h3><a href="https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/" rel="noopener noreferrer" target="_blank">小鵬行政總裁預期人形機械人業務三至四年內利潤可超過汽車業務</a></h3>
+<p class="summary">TechCrunch 報道，小鵬創辦人兼行政總裁何小鵬預期，公司人形機械人業務在三至四年內的利潤會超過汽車業務。小鵬計劃在二零二七年一月開始量產 IRON 人形機械人。他說公司從 2018 年開始投資機械人，自動駕駛與實體 AI 架構有重疊，並稱約 75% 的汽車技術可用於人形機械人。這是管理層預期，不是已經實現的利潤結果。</p>
+<p class="media-credit">TechCrunch</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a10">
+<img src="assets/a10.webp" alt="南華早報" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">南華早報</p>
+<h3><a href="https://www.scmp.com/tech/tech-trends/article/3379636/ant-groups-embodied-ai-spin-robbyant-raises-us8962-million-maiden-funding-round" rel="noopener noreferrer" target="_blank">螞蟻集團具身智能分拆公司 Robbyant 首輪融資 8.962 億美元</a></h3>
+<p class="summary">南華早報報道，螞蟻集團的具身智能分拆公司 Robbyant 完成首輪融資，金額為 8.962 億美元。上海這家初創說，本輪有超過二十家戰略和財務投資者，資金主要用於繼續開發具身原生基礎模型，並加快商業部署。知情人士稱，投資者包括中國電信的 AI 基金、蘋果供應商藍思科技和北京機器人基金，螞蟻繼續參與。公司把這輪融資視為由內部孵化項目轉為獨立機械人競爭者的節點。</p>
+<p class="media-credit">南華早報</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="AI 與模型熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#a1">a1 Google 確認黑客從測試環境偷走 Gemini 4 Hydrogen 與 Carbon 的模型程式碼</a></li>
+<li><span class="idx">2</span><span class="heat">A</span><a href="#a2">a2 Meta AI 主管 Alexandr Wang 私人錄音稱人類愚蠢，並談到 AI 取代人類工作</a></li>
+<li><span class="idx">3</span><span class="heat">A</span><a href="#a3">a3 PlayStation 私隱政策允許用個人資料訓練 AI，生效日早於用戶通知數月</a></li>
+<li><span class="idx">4</span><span class="heat">B</span><a href="#a4">a4 Anthropic 確認 Claude 的 Android 和 iOS 應用也曾包含裝置檢查測試程式碼</a></li>
+<li><span class="idx">5</span><span class="heat">B</span><a href="#a5">a5 南華早報：美國晶片法案瞄準中國開放權重 AI 模型，預計本週成為法律</a></li>
+<li><span class="idx">6</span><span class="heat">B</span><a href="#a6">a6 HPE 行政總裁說 AI 需求沒有泡沫，但維持建設的資本未必無限</a></li>
+<li><span class="idx">7</span><span class="heat">B</span><a href="#a7">a7 MiniMax 稱內部模擬的自動化 AI 攻擊滲透速度遠超預期，並已重整網絡安全</a></li>
+<li><span class="idx">8</span><span class="heat">C</span><a href="#a10">a10 螞蟻集團具身智能分拆公司 Robbyant 首輪融資 8.962 億美元</a></li>
+<li><span class="idx">9</span><span class="heat">C</span><a href="#a8">a8 Nous Research 推出 Hermes Mobile，可用 iPhone 控制自行託管的開源 Hermes Agent</a></li>
+<li><span class="idx">10</span><span class="heat">C</span><a href="#a9">a9 小鵬行政總裁預期人形機械人業務三至四年內利潤可超過汽車業務</a></li>
+</ol></aside>
+</div>
+<div id="security" class="cat-block">
+<h3 class="cat-head">資安與基礎設施</h3>
+<div class="mosaic">
+<article class="mosaic-card wide reveal" id="s1">
+<img src="assets/f3.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">Google；並參 BleepingComputer</p>
+<h3><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" rel="noopener noreferrer" target="_blank">Google 確認黑客從測試環境偷走 Gemini 4 Hydrogen 與 Carbon 的模型程式碼</a></h3>
+<p class="summary">Google 表示，十二月二十四日和二十五日，攻擊者利用涉及員工憑證的漏洞，進入一個獨立雲端測試環境，取得 Gemini 4 Hydrogen 和 Gemini 4 Carbon 的程式碼副本。公司稱已阻斷存取，沒有跡象顯示模型被篡改、存在內鬼，或客戶、用戶和訓練資料被取走，其他模型包括未發佈的下一代產品亦未見被接觸。Alphabet 向美國證監會提交 8-K。Google 沒有披露漏洞細節，也沒有說明被偷走多少程式碼。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s2">
+<img src="assets/h3.png" alt="Wakefield" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">Wakefield</p>
+<h3><a href="https://wakefield.co/research/glibc-local-privilege-escalation" rel="noopener noreferrer" target="_blank">glibc 一個存在二十六年的漏洞可讓本機用戶在無需密碼下取得 root</a></h3>
+<p class="summary">Wakefield 研究人員披露，glibc 一個存在約二十六年的漏洞，可讓本機用戶取得 root，而且發生在密碼提示之前。他們在 Debian、Ubuntu、RHEL、Fedora、Amazon Linux 和 Arch 上重現，並協助 glibc 修正。問題與 setuid 程式處理字元集環境變數有關。研究團隊十一月十一日向 glibc 安全團隊報告，修正已在十二月八日完成，但他們表示多數系統仍然脆弱。Hacker News 上這則研究有逾五百點。</p>
+<p class="media-credit">Wakefield</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s3">
+<img src="assets/h5.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">BleepingComputer</p>
+<h3><a href="https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/" rel="noopener noreferrer" target="_blank">懷俄明州因一連串網絡攻擊宣佈緊急狀態，官員確認部分個人資料被取走</a></h3>
+<p class="summary">BleepingComputer 報道，懷俄明州星期一因多次網絡攻擊宣佈緊急狀態。官員確認，聖誕日一次利用網頁伺服器和應用程式漏洞的攻擊，偷走州僱員和市民的個人資料；十二月二十日另一次類似攻擊造成系統中斷。十二月八日，供應商 CGI 下線系統，影響該州財務系統。州長行政命令授權動員州國民警衛隊，並要求全面評估州政府科技基礎設施。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s4">
+<img src="assets/s4.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">BleepingComputer</p>
+<h3><a href="https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/" rel="noopener noreferrer" target="_blank">Citrix 披露 Endpoint Management 雲端服務在平安夜被入侵，客戶憑證和 API 金鑰被偷</a></h3>
+<p class="summary">Citrix 表示，攻擊者十二月二十四日進入 Endpoint Management 雲端正式環境，複製客戶資料。公司稱攻擊者先利用 Apache Axis 漏洞進入一台雲端伺服器，其後接觸服務憑證、客戶資料庫和備份。被取走的資料包括用戶名稱、電郵、手機號碼、裝置資料和位置紀錄，以及憑證、權杖、證書和金鑰。Citrix 稱已撤銷攻擊者存取、在新伺服器重建環境、輪換由其管理的秘密，並直接通知受影響客戶。受影響客戶數目尚未披露。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s5">
+<img src="assets/s5.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">BleepingComputer</p>
+<h3><a href="https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/" rel="noopener noreferrer" target="_blank">PaperCut 緊急修補七個漏洞，部分已在針對對外列印管理伺服器的攻擊中被利用</a></h3>
+<p class="summary">PaperCut 為 NG 和 MF 列印管理軟件發布緊急更新，處理七個漏洞，其中部分已在針對互聯網暴露伺服器的攻擊中被利用。公司早前預告時稱，部分漏洞正被零日、有 AI 協助的攻擊利用。新公告說明，攻擊者最多串連四個漏洞，分多步取得遠端程式碼執行。修正版本為 26.0.8 和 25.0.15。公司表示，問題來自對少量公開伺服器攻擊的分析，以及 Anthropic 威脅團隊和 Attack Delta 的協助。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s6">
+<img src="assets/s6.jpg" alt="同類相關圖，非該則新聞原圖。BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">BleepingComputer</p>
+<h3><a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/" rel="noopener noreferrer" target="_blank">ByteDance 開源 AI 代理 UI-TARS 的嚴重漏洞正被利用，npm 套件仍未包含修正</a></h3>
+<p class="summary">BleepingComputer 報道，ByteDance 開源 AI 代理 UI-TARS 的嚴重漏洞 CVE-2026-81735 正被利用，可在無需認證下執行命令。Pluto Security 六月已報告，並稱原始碼已修正，但修正沒有發到 npm，項目其後在十一月九日封存。十二月二十八日安裝 npm 最新版，研究人員仍取得有漏洞的程式碼。GitHub 上已修補的原始碼使用同一個版本號 1.2.4，容易令人誤判。VulnCheck 十二月二十六日把該漏洞列入已知被利用目錄。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s7">
+<img src="assets/s7.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">BleepingComputer</p>
+<h3><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/" rel="noopener noreferrer" target="_blank">Microsoft 稱 iOS 27 的 Connectivity Assist 可令 Defender 已封鎖的惡意網站仍然打開</a></h3>
+<p class="summary">Microsoft 警告，已更新至 iOS 27 的 iPhone，仍可能打開被 Microsoft Defender for Endpoint 網頁防護封鎖的惡意網站。平安夜發出的管理中心通知指，這與 Apple 的 Connectivity Assist 有關：在 Wi-Fi 弱或不可用時，該功能會改用流動數據，從而令已封鎖網站仍可開啟。Microsoft 尚未給出修正時間，臨時做法是由用戶手動關閉裝置和各個 Wi-Fi 網絡上的 Connectivity Assist。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s8">
+<img src="assets/s8.jpg" alt="The Hacker News" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">The Hacker News</p>
+<h3><a href="https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html" rel="noopener noreferrer" target="_blank">QEMU 虛擬機逃逸漏洞要求客戶關機再開，寄存商稱在系統內重啟不足夠</a></h3>
+<p class="summary">The Hacker News 報道，德國寄存商 netcup 要求客戶把虛擬伺服器關機再開，以套用 QEMU 的高嚴重性修正。該漏洞可讓虛擬機內的管理員在宿主機的 QEMU 程序中執行程式碼。在系統內重啟不算完成，因為修正位於宿主機，舊程序會繼續使用舊程式碼。截止時間以電郵通知，有客戶分享的通知寫明是當日歐洲中部時間早上六時。逾期後公司會自行斷電重開。公開通知沒有提到已發生攻擊。</p>
+<p class="media-credit">The Hacker News</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s9">
+<img src="assets/s9.png" alt="The Hacker News" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">The Hacker News</p>
+<h3><a href="https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html" rel="noopener noreferrer" target="_blank">Lantern VPN 的直接下載 Android 版本仍使用已外洩的簽署金鑰</a></h3>
+<p class="summary">The Hacker News 報道，為繞過網絡審查而設的非牟利 VPN Lantern，其官網直接下載渠道的 Android 應用，仍使用十二月入侵中外洩的簽署金鑰。週日發布的測試版本仍帶有該簽署。目前沒有公開證據顯示有人用該金鑰推送假更新。開發者刻意保留舊金鑰，因為已安裝的應用只接受原本信任的證書所簽署的更新；遷移方案尚未推出。Google Play 上載已改用新金鑰，但這不影響 Play 以外的直接下載。</p>
+<p class="media-credit">The Hacker News</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s10">
+<img src="assets/s10.jpg" alt="The Hacker News" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">The Hacker News</p>
+<h3><a href="https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html" rel="noopener noreferrer" target="_blank">Linux 核心漏洞 BunkerBuster 可讓外部 IPv6 流量到達被防火牆封鎖的 SSH 服務</a></h3>
+<p class="summary">The Hacker News 報道，Linux 核心漏洞 BunkerBuster 可讓公共 IPv6 流量到達伺服器防火牆所封鎖的 SSH 服務。研究方是 Ikotas Labs。示範停在 SSH 密碼提示，尚未有利用報告。這與本月已修補的另一個 IPv6 防火牆繞過不是同一個問題，安裝舊修正不能覆蓋新漏洞。截至報道時，Ubuntu、Debian、Red Hat Enterprise Linux 和 Amazon Linux 尚未為穩定版本發布修正核心。管理員需要另行安裝對應修正。</p>
+<p class="media-credit">The Hacker News</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="資安與基礎設施熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#s1">s1 Google 確認黑客從測試環境偷走 Gemini 4 Hydrogen 與 Carbon 的模型程式碼</a></li>
+<li><span class="idx">2</span><span class="heat">A</span><a href="#s2">s2 glibc 一個存在二十六年的漏洞可讓本機用戶在無需密碼下取得 root</a></li>
+<li><span class="idx">3</span><span class="heat">B</span><a href="#s10">s10 Linux 核心漏洞 BunkerBuster 可讓外部 IPv6 流量到達被防火牆封鎖的 SSH 服務</a></li>
+<li><span class="idx">4</span><span class="heat">B</span><a href="#s3">s3 懷俄明州因一連串網絡攻擊宣佈緊急狀態，官員確認部分個人資料被取走</a></li>
+<li><span class="idx">5</span><span class="heat">B</span><a href="#s4">s4 Citrix 披露 Endpoint Management 雲端服務在平安夜被入侵，客戶憑證和 API 金鑰被偷</a></li>
+<li><span class="idx">6</span><span class="heat">B</span><a href="#s5">s5 PaperCut 緊急修補七個漏洞，部分已在針對對外列印管理伺服器的攻擊中被利用</a></li>
+<li><span class="idx">7</span><span class="heat">B</span><a href="#s6">s6 ByteDance 開源 AI 代理 UI-TARS 的嚴重漏洞正被利用，npm 套件仍未包含修正</a></li>
+<li><span class="idx">8</span><span class="heat">B</span><a href="#s7">s7 Microsoft 稱 iOS 27 的 Connectivity Assist 可令 Defender 已封鎖的惡意網站仍然打開</a></li>
+<li><span class="idx">9</span><span class="heat">B</span><a href="#s8">s8 QEMU 虛擬機逃逸漏洞要求客戶關機再開，寄存商稱在系統內重啟不足夠</a></li>
+<li><span class="idx">10</span><span class="heat">B</span><a href="#s9">s9 Lantern VPN 的直接下載 Android 版本仍使用已外洩的簽署金鑰</a></li>
+</ol></aside>
+</div>
+<div id="product" class="cat-block">
+<h3 class="cat-head">消費電子／平台</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="p1">
+<img src="assets/h6.webp" alt="9to5Mac" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">9to5Mac</p>
+<h3><a href="https://9to5mac.com/2026/12/29/airpods-pro-3-storage-bug-iphone/" rel="noopener noreferrer" target="_blank">AirPods Pro 3 韌體目錄錯誤令 iPhone 重複下載已安裝版本，系統資料佔用上升</a></h3>
+<p class="summary">9to5Mac 轉述 MacRumors：部分 AirPods Pro 3 遇到韌體目錄錯誤。iPhone 以為有新韌體並下載解壓，但檔案其實是已安裝的 9B47，AirPods 因而拒絕安裝，下次檢查又再下載。每份解壓副本約 18MB。系統會清理，但有開發者指 AirPods 連接期間清理會暫停，而且經常失敗，副本於是積在系統資料。有用戶稱清潔還原後問題仍然回來。Apple 支援已把個案升級，報道未提到正式修正已經推出。</p>
+<p class="media-credit">9to5Mac</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="p2">
+<img src="assets/p2.jpg" alt="Engadget" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Engadget</p>
+<h3><a href="https://www.engadget.com/2352889/what-apple-icloud-link-checks-mean/" rel="noopener noreferrer" target="_blank">Apple 將在 iOS 27.3 檢查公開 iCloud 連結，以連結分享的內容不再端對端加密</a></h3>
+<p class="summary">Engadget 報道，Apple 將在 iOS 27.3 審核公開 iCloud 連結是否含有「有害內容」，範圍包括 iCloud 照片和 iCloud Drive 檔案，並適用於 iOS、iPadOS、macOS 和 visionOS。若分享設定為「任何擁有連結的人」，這些內容將不再端對端加密。Apple 尚未公開界定何謂有害內容。開發者已可取得 27.3，普遍預計在十二月或一月向公眾推出，但 Apple 沒有確認公開日期。</p>
+<p class="media-credit">Engadget</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="p3">
+<img src="assets/s7.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">BleepingComputer</p>
+<h3><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-defender-fails-to-block-malicious-sites-on-iphones/" rel="noopener noreferrer" target="_blank">Microsoft 稱 iOS 27 的 Connectivity Assist 可令 Defender 已封鎖的惡意網站仍然打開</a></h3>
+<p class="summary">Microsoft 警告，已更新至 iOS 27 的 iPhone，仍可能打開被 Microsoft Defender for Endpoint 網頁防護封鎖的惡意網站。平安夜發出的管理中心通知指，這與 Apple 的 Connectivity Assist 有關：在 Wi-Fi 弱或不可用時，該功能會改用流動數據，從而令已封鎖網站仍可開啟。Microsoft 尚未給出修正時間，臨時做法是由用戶手動關閉裝置和各個 Wi-Fi 網絡上的 Connectivity Assist。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="p4">
+<img src="assets/h4.webp" alt="同類相關圖，非該則新聞原圖。The Verge" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">The Verge</p>
+<h3><a href="https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training" rel="noopener noreferrer" target="_blank">PlayStation 私隱政策允許用個人資料訓練 AI，生效日早於用戶通知數月</a></h3>
+<p class="summary">The Verge 報道，Sony 十二月二十六日起通知 PlayStation 用戶更新私隱政策，允許使用個人資料開發和訓練人工智能及機器學習模型，但政策變更的生效日是二零二六年九月二十九日。通知寫明用戶毋須採取行動，變更即生效。報道指存檔顯示相關 AI 訓練條文在九月已悄悄加入。Sony 沒有提供清楚途徑，讓用戶把個人資料排除在 AI 訓練之外。The Verge 已向 Sony 查詢能否選擇退出，刊出時尚未見回覆。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。The Verge</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="p5">
+<img src="assets/p5.jpg" alt="Android Authority" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">Android Authority</p>
+<h3><a href="https://www.androidauthority.com/galaxy-buds-hearing-aid-3750746/" rel="noopener noreferrer" target="_blank">三星 Galaxy Buds 3 Pro 和 4 Pro 可透過新應用作為獲 FDA 許可的助聽器使用</a></h3>
+<p class="summary">Android Authority 報道，三星 Galaxy Buds 3 Pro 和 Buds 4 Pro 現可作為獲 FDA 許可的助聽器，適用於輕度至中度聽力損失。新的 Hearing Care 應用在 Galaxy Store 提供助聽器、聽力測試和聽力保護功能。助聽器功能只可配合運行 Android 17 的三星 Galaxy 手機使用。這是消費耳機加入非處方聽力輔助的新一步，但功能受手機系統和型號限制。用戶需要符合上述手機條件才能使用。</p>
+<p class="media-credit">Android Authority</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="p6">
+<img src="assets/p6.jpg" alt="Android Authority" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">Android Authority</p>
+<h3><a href="https://www.androidauthority.com/withings-blocks-grapheneos-3750519/" rel="noopener noreferrer" target="_blank">Withings 應用改用 Play Integrity 後，GrapheneOS 用戶無法再連接已購買的手錶和磅</a></h3>
+<p class="summary">Android Authority 報道，Withings 十二月二十一日的版本說明確認，Android 應用 26.50.1 透過 Google Play Integrity API 加強檢查，不再支援 GrapheneOS 或 microG，即使已安裝 Play Store 亦然。受影響用戶無法再用配套應用連接已購買的 Withings 手錶、磅和睡眠追蹤器。GrapheneOS 呼籲受影響機主要求退款、提出拒付，並留下負面評價。爭議焦點是已付款硬件因手機系統而被停用配套功能。</p>
+<p class="media-credit">Android Authority</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="p7">
+<img src="assets/a8.webp" alt="9to5Mac" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">9to5Mac</p>
+<h3><a href="https://9to5mac.com/2026/12/29/you-can-now-control-your-self-hosted-hermes-agent-from-your-iphone/" rel="noopener noreferrer" target="_blank">Nous Research 推出 Hermes Mobile，可用 iPhone 控制自行託管的開源 Hermes Agent</a></h3>
+<p class="summary">9to5Mac 報道，Nous Research 在 App Store 推出 Hermes Mobile，讓用戶用 iPhone 或 iPad 控制自行託管的 Hermes Agent。Hermes Agent 是可在本機或遠端伺服器運行的開源 AI 代理，具持久記憶，並能把完成的任務變成可重用技能。新應用可監察進行中的任務、批准工具呼叫，以及從手機接續桌面工作階段。應用免費下載，需要 iOS 26 或 iPadOS 26 或以上版本。</p>
+<p class="media-credit">9to5Mac</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="消費電子／平台熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#p4">p4 PlayStation 私隱政策允許用個人資料訓練 AI，生效日早於用戶通知數月</a></li>
+<li><span class="idx">2</span><span class="heat">B</span><a href="#p1">p1 AirPods Pro 3 韌體目錄錯誤令 iPhone 重複下載已安裝版本，系統資料佔用上升</a></li>
+<li><span class="idx">3</span><span class="heat">B</span><a href="#p2">p2 Apple 將在 iOS 27.3 檢查公開 iCloud 連結，以連結分享的內容不再端對端加密</a></li>
+<li><span class="idx">4</span><span class="heat">B</span><a href="#p3">p3 Microsoft 稱 iOS 27 的 Connectivity Assist 可令 Defender 已封鎖的惡意網站仍然打開</a></li>
+<li><span class="idx">5</span><span class="heat">C</span><a href="#p5">p5 三星 Galaxy Buds 3 Pro 和 4 Pro 可透過新應用作為獲 FDA 許可的助聽器使用</a></li>
+<li><span class="idx">6</span><span class="heat">C</span><a href="#p6">p6 Withings 應用改用 Play Integrity 後，GrapheneOS 用戶無法再連接已購買的手錶和磅</a></li>
+<li><span class="idx">7</span><span class="heat">C</span><a href="#p7">p7 Nous Research 推出 Hermes Mobile，可用 iPhone 控制自行託管的開源 Hermes Agent</a></li>
+</ol></aside>
+</div>
+<div id="chips" class="cat-block">
+<h3 class="cat-head">晶片／硬體／地緣</h3>
+<div class="mosaic">
+<article class="mosaic-card wide reveal" id="y1">
+<img src="assets/f2.webp" alt="南華早報" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">南華早報</p>
+<h3><a href="https://www.scmp.com/tech/tech-war/article/3379673/us-chip-bill-targets-chinas-open-weight-ai-models-can-washington-curb-their-rise" rel="noopener noreferrer" target="_blank">南華早報：美國晶片法案瞄準中國開放權重 AI 模型，預計本週成為法律</a></h3>
+<p class="summary">南華早報報道，一項即將在本週成為法律的美國晶片法案，直接瞄準中國的開放權重 AI 模型。特朗普稱該立法荒謬，並說既不簽署也不否決；報道指法案預計星期六生效。分析認為，限制可能令中美先進模型差距擴大，最多約九個月，但也質疑華府能管多遠。OpenRouter 年報顯示，截至十一月的十二個月，中國開發者佔該平台首十名供應商中的七家，並佔開放權重 token 消耗的 83%。</p>
+<p class="media-credit">南華早報</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="y2">
+<img src="assets/y2.webp" alt="南華早報" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">南華早報</p>
+<h3><a href="https://www.scmp.com/tech/tech-war/article/3379696/moore-threads-targets-us-china-computing-gap-new-256-chip-ai-system" rel="noopener noreferrer" target="_blank">Moore Threads 發布新一代 AI 晶片和超節點，稱可用於訓練十萬億參數模型</a></h3>
+<p class="summary">南華早報報道，中國 GPU 廠商 Moore Threads 在北京開發者大會發布新一代 AI 晶片，以及用於訓練大型模型的超節點系統。創辦人兼行政總裁張建中說，國產 MTT S6000 的 AI 算力是上一代 S5000 的三倍，並稱中國算力較美國落後七比一。公司把兩顆 S6000 組成雙晶片模組，用於 MTT S6000H 伺服器，並稱大模型訓練表現較上一代提升五倍。這些性能數字是公司說法。</p>
+<p class="media-credit">南華早報</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="y3">
+<img src="assets/y3.jpg" alt="Tom&#x27;s Hardware" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Tom&#x27;s Hardware</p>
+<h3><a href="https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai" rel="noopener noreferrer" target="_blank">Moore Threads 展示配備 96GB 顯示記憶體的 S180，公司稱記憶體頻寬接近 RTX 5080</a></h3>
+<p class="summary">Tom&#x27;s Hardware 報道，Moore Threads 在開發者大會展示高端 GPU S180，配備 96GB 顯示記憶體，由十六顆未說明類型的晶片組成，匯流排寬 768-bit。公司稱記憶體頻寬為每秒 920GB，接近 RTX 5080，但容量高得多。公司又稱，在 llama.cpp 運行未指明版本的 DeepSeek V4 Flash 時，預填和生成吞吐分別可比 RTX 5080 高達 2.5 倍和 2.9 倍。報道指出差距可能與 5080 只有 16GB 有關，實際表現仍待獨立測試。</p>
+<p class="media-credit">Tom&#x27;s Hardware</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="y4">
+<img src="assets/y4.jpg" alt="Tom&#x27;s Hardware" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">Tom&#x27;s Hardware</p>
+<h3><a href="https://www.tomshardware.com/pc-components/dram/researchers-stand-48-dram-dies-on-edge-aim-to-put-336gb-of-memory-directly-atop-a-gpu-rivals-hbm4e-without-tsvs-targets-84gb-and-3-1-tb-s-per-stack-at-less-than-half-the-energy" rel="noopener noreferrer" target="_blank">東京大學研究把 48 顆 DRAM 垂直側立，目標是以較低成本和功耗接近 HBM4E 頻寬</a></h3>
+<p class="summary">東京大學研究人員展示一種把 DRAM 晶粒側立、像書架上的書一樣排列的方法，稱為 IntMOSAIC，不用矽穿孔。他們用替代矽晶粒做出 48 層原型，並驗證測試路徑的電氣連通。團隊估計，四十八顆晶粒可組成 84GB、頻寬每秒 3.1TB 的記憶體組；四組可達 336GB。研究在十二月十五日的 IEDM 發表。目前尚未用功能正常的 DRAM 晶粒證明可靠性和成本可行性。</p>
+<p class="media-credit">Tom&#x27;s Hardware</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="y5">
+<img src="assets/y5.jpg" alt="Tom&#x27;s Hardware" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Tom&#x27;s Hardware</p>
+<h3><a href="https://www.tomshardware.com/pc-components/gpus/south-korea-emerges-as-a-new-route-for-rtx-5090-smuggling-into-china-gpus-reportedly-surface-with-korean-market-warranty-stickers" rel="noopener noreferrer" target="_blank">報道指 RTX 5090 經南韓流入中國，南韓售價升至約一萬二千美元</a></h3>
+<p class="summary">Tom&#x27;s Hardware 轉述 ETNews：受美國出口限制的 RTX 5090，據報再次流入中國，這次路線經過南韓。深圳華強北有部分顯示卡帶有南韓市場的正品貼紙和保養標籤。流入數量仍不清楚。報道指南韓需求推高價格，RTX 5090 在二零二六年上半年平均約 540 萬韓圜，其後升至最高約 1,600 萬韓圜，約一萬二千美元。有業界人士稱，若南韓來源的走私證據繼續累積，美國可能把南韓列為高風險規避路線。</p>
+<p class="media-credit">Tom&#x27;s Hardware</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="y6">
+<img src="assets/y6.png" alt="Tom&#x27;s Hardware" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Tom&#x27;s Hardware；據 CoinDesk</p>
+<h3><a href="https://www.tomshardware.com/tech-industry/cryptomining/china-plans-to-ban-bitcoin-mining-hardware-production-sales-and-storage-worlds-three-largest-bitcoin-miner-suppliers-may-have-to-shift-more-output-overseas" rel="noopener noreferrer" target="_blank">報道指中國擬把加密貨幣挖礦禁令擴大到挖礦硬件的生產、銷售和儲存</a></h3>
+<p class="summary">Tom&#x27;s Hardware 轉述 CoinDesk：中國計劃把加密貨幣挖礦禁令擴大到挖礦硬件的生產、分銷，甚至儲存。若實施，全球三大比特幣礦機供應商 Bitmain、Canaan 和 MicroBT 可能要把更多產能移到中國境外。報道指，屆時擁有挖礦設備本身也可能構成違規。這仍是計劃中的限制，不是已經全面執行的最終規則。</p>
+<p class="media-credit">Tom&#x27;s Hardware</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="y7">
+<img src="assets/y7.jpg" alt="Tom&#x27;s Hardware" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">Tom&#x27;s Hardware</p>
+<h3><a href="https://www.tomshardware.com/pc-components/asus-acer-and-msi-inventories-rocket-as-they-seek-to-protect-themselves-from-price-rises-but-consumers-are-losing-interest-in-their-pricey-pcs" rel="noopener noreferrer" target="_blank">華碩、宏碁和微星為防備漲價而增加庫存，但消費者對高價電腦興趣下降</a></h3>
+<p class="summary">Tom&#x27;s Hardware 轉述 TrendForce：華碩、宏碁和微星為防備零件短缺和進一步漲價而囤積庫存，三家合計庫存按年增加近 140%。華碩製成品庫存按年上升 760.8%。與此同時，記憶體、GPU 和儲存價格上升，消費者購買意欲下降。報道提到，七月時研究機構已指美國個人電腦出貨按年下降 7%，市場要到 2029 年才預期回升。</p>
+<p class="media-credit">Tom&#x27;s Hardware</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="y8">
+<img src="assets/y8.jpg" alt="The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">The Register</p>
+<h3><a href="https://www.theregister.com/columnists/2026/12/29/aws-has-a-new-way-to-hike-prices-and-gpus-may-just-be-the-beginning/5318535" rel="noopener noreferrer" target="_blank">AWS 把部分 GPU 容量預訂和訓練計劃列入不可享折扣服務，可能削弱大客戶原有折扣</a></h3>
+<p class="summary">The Register 專欄指出，AWS 十二月二十八日在「不可享折扣服務」清單加入兩項：二零二六年十二月一日或之後才全面可用的 EC2 Capacity Blocks，以及同期的 SageMaker Flexible Training Plans。專欄作者指，Capacity Blocks 早在 2023 年推出，而十二月一日正是 Nvidia Vera Rubin 的 P7 實例經 Capacity Blocks 推出之日。公開合約樣本規定，AWS 只能在服務全面可用後三十日內把它加入該清單。十二月二十八日距離十二月一日是二十七日。</p>
+<p class="media-credit">The Register</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="晶片／硬體／地緣熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">B</span><a href="#y1">y1 南華早報：美國晶片法案瞄準中國開放權重 AI 模型，預計本週成為法律</a></li>
+<li><span class="idx">2</span><span class="heat">B</span><a href="#y2">y2 Moore Threads 發布新一代 AI 晶片和超節點，稱可用於訓練十萬億參數模型</a></li>
+<li><span class="idx">3</span><span class="heat">B</span><a href="#y3">y3 Moore Threads 展示配備 96GB 顯示記憶體的 S180，公司稱記憶體頻寬接近 RTX 5080</a></li>
+<li><span class="idx">4</span><span class="heat">B</span><a href="#y5">y5 報道指 RTX 5090 經南韓流入中國，南韓售價升至約一萬二千美元</a></li>
+<li><span class="idx">5</span><span class="heat">B</span><a href="#y6">y6 報道指中國擬把加密貨幣挖礦禁令擴大到挖礦硬件的生產、銷售和儲存</a></li>
+<li><span class="idx">6</span><span class="heat">B</span><a href="#y8">y8 AWS 把部分 GPU 容量預訂和訓練計劃列入不可享折扣服務，可能削弱大客戶原有折扣</a></li>
+<li><span class="idx">7</span><span class="heat">C</span><a href="#y4">y4 東京大學研究把 48 顆 DRAM 垂直側立，目標是以較低成本和功耗接近 HBM4E 頻寬</a></li>
+<li><span class="idx">8</span><span class="heat">C</span><a href="#y7">y7 華碩、宏碁和微星為防備漲價而增加庫存，但消費者對高價電腦興趣下降</a></li>
+</ol></aside>
+</div>
+<div id="policy" class="cat-block">
+<h3 class="cat-head">政策／監管</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="g1">
+<img src="assets/h8.jpg" alt="Engadget" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Engadget；並參 Bloomberg</p>
+<h3><a href="https://www.engadget.com/2359174/elon-musk-mark-zuckerberg-and-sam-altman-will-testify-in-congress-about-ai-safety/" rel="noopener noreferrer" target="_blank">Musk、Zuckerberg、Altman、Amodei 與 Pichai 將於二月九日出席眾議院 AI 聽證會</a></h3>
+<p class="summary">Engadget 報道，眾議院能源和商業委員會候任主席 Frank Pallone 宣佈，二月九日將舉行 AI 安全聽證會，出席者包括 SpaceX 的 Elon Musk、Meta 的 Mark Zuckerberg、OpenAI 的 Sam Altman、Anthropic 的 Dario Amodei 和 Google 的 Sundar Pichai。Pallone 說美國人希望國會訂立 AI 規則，並準備提出強而可執行的護欄。這將是民主黨下月取得國會控制後較早的重要聽證會之一。議員料會追問 AI 安全和相關網絡事件。</p>
+<p class="media-credit">Engadget</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="g2">
+<img src="assets/f2.webp" alt="南華早報" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">南華早報</p>
+<h3><a href="https://www.scmp.com/tech/tech-war/article/3379673/us-chip-bill-targets-chinas-open-weight-ai-models-can-washington-curb-their-rise" rel="noopener noreferrer" target="_blank">南華早報：美國晶片法案瞄準中國開放權重 AI 模型，預計本週成為法律</a></h3>
+<p class="summary">南華早報報道，一項即將在本週成為法律的美國晶片法案，直接瞄準中國的開放權重 AI 模型。特朗普稱該立法荒謬，並說既不簽署也不否決；報道指法案預計星期六生效。分析認為，限制可能令中美先進模型差距擴大，最多約九個月，但也質疑華府能管多遠。OpenRouter 年報顯示，截至十一月的十二個月，中國開發者佔該平台首十名供應商中的七家，並佔開放權重 token 消耗的 83%。</p>
+<p class="media-credit">南華早報</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="g3">
+<img src="assets/p2.jpg" alt="Engadget" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Engadget</p>
+<h3><a href="https://www.engadget.com/2352889/what-apple-icloud-link-checks-mean/" rel="noopener noreferrer" target="_blank">Apple 將在 iOS 27.3 檢查公開 iCloud 連結，以連結分享的內容不再端對端加密</a></h3>
+<p class="summary">Engadget 報道，Apple 將在 iOS 27.3 審核公開 iCloud 連結是否含有「有害內容」，範圍包括 iCloud 照片和 iCloud Drive 檔案，並適用於 iOS、iPadOS、macOS 和 visionOS。若分享設定為「任何擁有連結的人」，這些內容將不再端對端加密。Apple 尚未公開界定何謂有害內容。開發者已可取得 27.3，普遍預計在十二月或一月向公眾推出，但 Apple 沒有確認公開日期。</p>
+<p class="media-credit">Engadget</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="g4">
+<img src="assets/g4.png" alt="Tom&#x27;s Hardware" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Tom&#x27;s Hardware；據 Business Insider</p>
+<h3><a href="https://www.tomshardware.com/tech-industry/data-centers/big-tech-offers-up-to-usd295-000-a-year-salaries-for-community-managers-to-win-over-residents-near-data-centers-anthropic-openai-and-meta-ramp-up-local-outreach-amid-over-500-bans-and-moratoriums" rel="noopener noreferrer" target="_blank">大型科技公司以最高約二十九萬五千美元年薪招聘資料中心社區經理</a></h3>
+<p class="summary">Tom&#x27;s Hardware 轉述 Business Insider：Amazon、Anthropic、Google、Meta 和 OpenAI 等公司正在招聘資料中心社區經理，以爭取附近居民信任。Anthropic 為印第安納和肯塔基的相關職位開出最高年薪 295,000 美元；OpenAI 的東南區職位為 251,000 美元另加股權。報道指，美國各地已通過超過五百項 AI 資料中心禁令或暫停令，其中多數屬臨時措施。十一月選舉中，多項限制資料中心的公投獲得通過。</p>
+<p class="media-credit">Tom&#x27;s Hardware</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="g5">
+<img src="assets/y6.png" alt="Tom&#x27;s Hardware" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Tom&#x27;s Hardware；據 CoinDesk</p>
+<h3><a href="https://www.tomshardware.com/tech-industry/cryptomining/china-plans-to-ban-bitcoin-mining-hardware-production-sales-and-storage-worlds-three-largest-bitcoin-miner-suppliers-may-have-to-shift-more-output-overseas" rel="noopener noreferrer" target="_blank">報道指中國擬把加密貨幣挖礦禁令擴大到挖礦硬件的生產、銷售和儲存</a></h3>
+<p class="summary">Tom&#x27;s Hardware 轉述 CoinDesk：中國計劃把加密貨幣挖礦禁令擴大到挖礦硬件的生產、分銷，甚至儲存。若實施，全球三大比特幣礦機供應商 Bitmain、Canaan 和 MicroBT 可能要把更多產能移到中國境外。報道指，屆時擁有挖礦設備本身也可能構成違規。這仍是計劃中的限制，不是已經全面執行的最終規則。</p>
+<p class="media-credit">Tom&#x27;s Hardware</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="g6">
+<img src="assets/h5.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">BleepingComputer</p>
+<h3><a href="https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/" rel="noopener noreferrer" target="_blank">懷俄明州因一連串網絡攻擊宣佈緊急狀態，官員確認部分個人資料被取走</a></h3>
+<p class="summary">BleepingComputer 報道，懷俄明州星期一因多次網絡攻擊宣佈緊急狀態。官員確認，聖誕日一次利用網頁伺服器和應用程式漏洞的攻擊，偷走州僱員和市民的個人資料；十二月二十日另一次類似攻擊造成系統中斷。十二月八日，供應商 CGI 下線系統，影響該州財務系統。州長行政命令授權動員州國民警衛隊，並要求全面評估州政府科技基礎設施。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="政策／監管熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">B</span><a href="#g1">g1 Musk、Zuckerberg、Altman、Amodei 與 Pichai 將於二月九日出席眾議院 AI 聽證會</a></li>
+<li><span class="idx">2</span><span class="heat">B</span><a href="#g2">g2 南華早報：美國晶片法案瞄準中國開放權重 AI 模型，預計本週成為法律</a></li>
+<li><span class="idx">3</span><span class="heat">B</span><a href="#g3">g3 Apple 將在 iOS 27.3 檢查公開 iCloud 連結，以連結分享的內容不再端對端加密</a></li>
+<li><span class="idx">4</span><span class="heat">B</span><a href="#g4">g4 大型科技公司以最高約二十九萬五千美元年薪招聘資料中心社區經理</a></li>
+<li><span class="idx">5</span><span class="heat">B</span><a href="#g5">g5 報道指中國擬把加密貨幣挖礦禁令擴大到挖礦硬件的生產、銷售和儲存</a></li>
+<li><span class="idx">6</span><span class="heat">B</span><a href="#g6">g6 懷俄明州因一連串網絡攻擊宣佈緊急狀態，官員確認部分個人資料被取走</a></li>
+</ol></aside>
+</div>
+<div id="opensource" class="cat-block">
+<h3 class="cat-head">開源／開發</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="o1">
+<img src="assets/h3.png" alt="Wakefield" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">Wakefield</p>
+<h3><a href="https://wakefield.co/research/glibc-local-privilege-escalation" rel="noopener noreferrer" target="_blank">glibc 一個存在二十六年的漏洞可讓本機用戶在無需密碼下取得 root</a></h3>
+<p class="summary">Wakefield 研究人員披露，glibc 一個存在約二十六年的漏洞，可讓本機用戶取得 root，而且發生在密碼提示之前。他們在 Debian、Ubuntu、RHEL、Fedora、Amazon Linux 和 Arch 上重現，並協助 glibc 修正。問題與 setuid 程式處理字元集環境變數有關。研究團隊十一月十一日向 glibc 安全團隊報告，修正已在十二月八日完成，但他們表示多數系統仍然脆弱。Hacker News 上這則研究有逾五百點。</p>
+<p class="media-credit">Wakefield</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="o2">
+<img src="assets/o2.jpg" alt="The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">The Register</p>
+<h3><a href="https://www.theregister.com/os-platforms/2026/12/29/ai-free-haiku-os-seeing-lots-of-ai-related-activity/5318553" rel="noopener noreferrer" target="_blank">拒絕 LLM 生成程式碼的 Haiku OS，仍因機械人找到的錯誤和多個 LLM 分支而忙碌</a></h3>
+<p class="summary">The Register 報道，開源作業系統 Haiku 明確禁止 LLM 生成的貢獻，但項目十一月活動報告說，愈來愈多變更來自開發者注意到親 LLM 分支裏被修正、或被錯誤修正的問題。Haiku 表示不接受 LLM 生成程式碼，所有變更仍由人手撰寫，但認為不論錯誤由誰發現都可以處理。報道同時介紹擁抱 LLM 輔助的分支，包括 air/os，以及面向 RISC-V 的 Beacon。Haiku 本身也在做 Arm64、RISC-V 和 SPARC 移植。</p>
+<p class="media-credit">The Register</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="o3">
+<img src="assets/o3.jpg" alt="Tom&#x27;s Hardware" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Tom&#x27;s Hardware</p>
+<h3><a href="https://www.tomshardware.com/software/linux/open-source-linux-on-mac-project-claims-1-5-2-8x-battery-life-improvement-on-m4-max-macs-aurora-silicon-linux-found-the-biggest-gains-from-dropping-gpu-wakes-by-99-8-percent" rel="noopener noreferrer" target="_blank">開源項目稱 Linux 在 M4 Max MacBook Pro 上的電池續航最高接近三倍</a></h3>
+<p class="summary">Tom&#x27;s Hardware 報道，開源項目 Aurora Silicon 稱改善了 Linux 在 M4 Max MacBook Pro 上的續航。與基於 Linux 7.4 的既有版本相比，輕度桌面使用由 18.1 小時升至 32.7 小時，影片播放由 11.3 小時升至 31.6 小時，持續高幀率捲動由 6.4 小時升至 17.5 小時。改善主要來自盡量減少 GPU 喚醒。測試機是 16 吋 M4 Max，補丁何時進入主線尚未有消息。項目表示，其他 M 系列 Mac 也可能受惠於部分修改。</p>
+<p class="media-credit">Tom&#x27;s Hardware</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="o4">
+<img src="assets/s6.jpg" alt="同類相關圖，非該則新聞原圖。BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">BleepingComputer</p>
+<h3><a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/" rel="noopener noreferrer" target="_blank">ByteDance 開源 AI 代理 UI-TARS 的嚴重漏洞正被利用，npm 套件仍未包含修正</a></h3>
+<p class="summary">BleepingComputer 報道，ByteDance 開源 AI 代理 UI-TARS 的嚴重漏洞 CVE-2026-81735 正被利用，可在無需認證下執行命令。Pluto Security 六月已報告，並稱原始碼已修正，但修正沒有發到 npm，項目其後在十一月九日封存。十二月二十八日安裝 npm 最新版，研究人員仍取得有漏洞的程式碼。GitHub 上已修補的原始碼使用同一個版本號 1.2.4，容易令人誤判。VulnCheck 十二月二十六日把該漏洞列入已知被利用目錄。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="o5">
+<img src="assets/a8.webp" alt="9to5Mac" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">9to5Mac</p>
+<h3><a href="https://9to5mac.com/2026/12/29/you-can-now-control-your-self-hosted-hermes-agent-from-your-iphone/" rel="noopener noreferrer" target="_blank">Nous Research 推出 Hermes Mobile，可用 iPhone 控制自行託管的開源 Hermes Agent</a></h3>
+<p class="summary">9to5Mac 報道，Nous Research 在 App Store 推出 Hermes Mobile，讓用戶用 iPhone 或 iPad 控制自行託管的 Hermes Agent。Hermes Agent 是可在本機或遠端伺服器運行的開源 AI 代理，具持久記憶，並能把完成的任務變成可重用技能。新應用可監察進行中的任務、批准工具呼叫，以及從手機接續桌面工作階段。應用免費下載，需要 iOS 26 或 iPadOS 26 或以上版本。</p>
+<p class="media-credit">9to5Mac</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="o6">
+<img src="assets/o6.jpg" alt="The Hacker News" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">The Hacker News</p>
+<h3><a href="https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html" rel="noopener noreferrer" target="_blank">Laravel Livewire 修補嚴重漏洞，未認證攻擊者可能透過暴露的分頁元件執行 PHP</a></h3>
+<p class="summary">The Hacker News 報道，Laravel 生態的 Livewire 4.4.14 修正一個嚴重漏洞。若應用暴露 WithPagination 分頁元件，未認證攻擊者可能藉此執行 PHP 程式碼。這類框架漏洞影響的是對外網站，而不是單一桌面工具。開發者應更新到已修正版本，並檢查正式環境是否仍在運行舊版。報道把這次修正列為需要盡快處理的框架安全更新。</p>
+<p class="media-credit">The Hacker News</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="開源／開發熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#o1">o1 glibc 一個存在二十六年的漏洞可讓本機用戶在無需密碼下取得 root</a></li>
+<li><span class="idx">2</span><span class="heat">B</span><a href="#o2">o2 拒絕 LLM 生成程式碼的 Haiku OS，仍因機械人找到的錯誤和多個 LLM 分支而忙碌</a></li>
+<li><span class="idx">3</span><span class="heat">B</span><a href="#o3">o3 開源項目稱 Linux 在 M4 Max MacBook Pro 上的電池續航最高接近三倍</a></li>
+<li><span class="idx">4</span><span class="heat">B</span><a href="#o4">o4 ByteDance 開源 AI 代理 UI-TARS 的嚴重漏洞正被利用，npm 套件仍未包含修正</a></li>
+<li><span class="idx">5</span><span class="heat">C</span><a href="#o5">o5 Nous Research 推出 Hermes Mobile，可用 iPhone 控制自行託管的開源 Hermes Agent</a></li>
+<li><span class="idx">6</span><span class="heat">C</span><a href="#o6">o6 Laravel Livewire 修補嚴重漏洞，未認證攻擊者可能透過暴露的分頁元件執行 PHP</a></li>
+</ol></aside>
+</div>
+</section>
+</div>
+<p class="site-foot">每日 IT 報 · 二零二六年十二月三十日　星期三　香港時間<br>資料視覺專題版。星期三稿，主範圍為香港星期二十二月二十九日朝早約 7:40 至香港星期三十二月三十日朝早約 7:40。數字分源呈現，不合併。</p>
+</main>
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nodes = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    nodes.forEach(function (el) { el.classList.add('is-in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    nodes.forEach(function (el) { io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>

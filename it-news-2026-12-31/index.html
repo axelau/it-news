@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FBI 據報正在調查 Google Gemini 4 模型程式碼被偷事件；Snap 同意就兒童安全訴訟支付至少三億五千萬美元，並為青少年加入使用時限｜2026年12月31日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #F5F2E8;
+  --ink: #1B263B;
+  --ink-soft: #3A4558;
+  --muted: #6B7280;
+  --line: #D9D4C8;
+  --orange: #F06428;
+  --navy: #1B263B;
+  --gray: #A8ADB8;
+  --gray-light: #C8CDD6;
+  --card: #FFFCF5;
+  --max: 760px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans TC", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--ink); }
+a:hover { color: var(--orange); }
+.wrapper {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+.header { margin-bottom: 2.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+.kicker {
+  margin: 0 0 0.85rem;
+  color: var(--orange);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.header h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.85rem, 5vw, 2.55rem);
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.deck {
+  margin: 0 0 1.35rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+.topnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0;
+  align-items: center;
+  font-size: 0.82rem;
+}
+.topnav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  padding: 0.15rem 0.55rem;
+  border-right: 1px solid var(--line);
+}
+.topnav a:last-child { border-right: none; }
+.topnav a:hover { color: var(--orange); }
+
+section {
+  padding: 2.4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+section:last-of-type { border-bottom: none; }
+.section-head {
+  display: flex;
+  gap: 0.85rem;
+  align-items: baseline;
+  margin-bottom: 1.35rem;
+}
+.section-no {
+  color: var(--orange);
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+.section-head h2 {
+  margin: 0;
+  font-size: clamp(1.2rem, 3.2vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.35;
+}
+.intro {
+  margin: 0 0 1.25rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+/* Hero number block */
+.hero {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  margin: 0 0 1.5rem;
+  padding: 1.1rem 0;
+}
+.hero-number {
+  font-family: "Inter", sans-serif;
+  font-size: clamp(3.2rem, 10vw, 4.4rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.hero-number small {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+.hero-number > span {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-left: 0.15rem;
+}
+.hero-copy {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.hero-copy small {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* Case cards */
+.cases {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+  margin: 1.25rem 0 1rem;
+}
+@media (max-width: 680px) {
+  .cases { grid-template-columns: 1fr; }
+  .hero { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+}
+.case {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.05rem 1.1rem;
+}
+.case .state {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+.case .place {
+  margin: 0.15rem 0 0.55rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+.case-num {
+  margin: 0 0 0.55rem;
+  font-family: "Inter", sans-serif;
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--orange);
+  line-height: 1;
+}
+.case-num small {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-right: 0.15rem;
+  color: var(--muted);
+}
+.case p:last-child {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.case strong { color: var(--ink); font-weight: 700; }
+.case-note {
+  margin: 0.55rem 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.case-note a { color: var(--ink-soft); text-underline-offset: 2px; }
+
+/* Charts */
+.two-charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 1.75rem;
+}
+@media (max-width: 640px) {
+  .two-charts { grid-template-columns: 1fr; }
+}
+.chart-title {
+  margin: 0 0 0.7rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.stack {
+  display: flex;
+  width: 100%;
+  height: 2.15rem;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--line);
+}
+.seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  min-width: 0;
+}
+.seg.orange { background: var(--orange); }
+.seg.dark { background: var(--navy); }
+.seg.gray { background: var(--gray); }
+.seg.muted-blue { background: #5C6B82; }
+.seg.pale { background: var(--gray-light); color: var(--ink-soft); }
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  margin-top: 0.65rem;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+.legend i {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 2px;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+}
+.legend i.orange { background: var(--orange); }
+.legend i.dark { background: var(--navy); }
+.legend i.gray { background: var(--gray); }
+.legend i.muted-blue { background: #5C6B82; }
+.legend i.pale { background: var(--gray-light); }
+
+.big-split {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  margin: 0 0 1.35rem;
+}
+.big-percent {
+  font-family: "Inter", sans-serif;
+  font-size: clamp(3rem, 9vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+.big-percent small {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.big-split > p {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+@media (max-width: 520px) {
+  .big-split { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+}
+
+.factor-labels {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+.factor-labels > div {
+  padding-right: 0.4rem;
+  border-right: 1px solid var(--line);
+}
+.factor-labels > div:last-child { border-right: none; }
+.factor-labels strong {
+  display: block;
+  font-family: "Inter", sans-serif;
+  font-size: 1.05rem;
+  color: var(--ink);
+  margin-bottom: 0.15rem;
+}
+@media (max-width: 520px) {
+  .factor-labels { grid-template-columns: 1fr 1fr; }
+  .factor-labels > div:nth-child(2) { border-right: none; }
+}
+
+/* Rank rows */
+.rank-list { margin: 1rem 0 0.5rem; }
+.rank-row {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 32%) 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.rank-row:last-child { border-bottom: none; }
+.rank-row.focus .rank-label { font-weight: 800; color: var(--ink); }
+.rank-row.focus .rank-track::after {
+  background: var(--orange);
+}
+.rank-label {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+.rank-track {
+  position: relative;
+  height: 6px;
+  background: #E6E1D4;
+  border-radius: 999px;
+}
+.rank-track::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--w, 0%);
+  background: var(--navy);
+  border-radius: 999px;
+}
+.rank-track .dot {
+  position: absolute;
+  top: 50%;
+  left: var(--w, 0%);
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--navy);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 1px rgba(27,38,59,0.15);
+}
+.rank-row.focus .dot { background: var(--orange); box-shadow: 0 0 0 1px rgba(240,100,40,0.25); }
+.rank-value {
+  font-family: "Inter", sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  min-width: 2.6rem;
+  text-align: right;
+}
+.scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.35rem;
+  font-size: 0.7rem;
+  color: var(--muted);
+  padding: 0 3.2rem 0 0;
+}
+@media (max-width: 520px) {
+  .rank-row {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .rank-label { grid-column: 1; }
+  .rank-value { grid-column: 2; grid-row: 1; }
+  .rank-track { grid-column: 1 / -1; }
+  .scale { padding-right: 0; }
+}
+
+.footnote {
+  margin: 0.85rem 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.callout {
+  margin: 1.25rem 0 0;
+  padding: 0.95rem 1.05rem;
+  background: var(--card);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+.callout strong { color: var(--ink); }
+
+.mobile-summary {
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+.mobile-summary p { margin: 0.35rem 0; }
+.mobile-summary b { font-family: "Inter", "Noto Sans TC", sans-serif; font-weight: 800; }
+
+details.expandable {
+  margin: 0.5rem 0 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  padding: 0.35rem 1rem 1rem;
+}
+details.expandable > summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 0.75rem 0;
+  list-style: none;
+}
+details.expandable > summary::-webkit-details-marker { display: none; }
+details.expandable > summary::before {
+  content: "▾ ";
+  color: var(--orange);
+}
+details.expandable:not([open]) > summary::before { content: "▸ "; }
+.group-title {
+  margin: 1.1rem 0 0.65rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.vote-key { margin-bottom: 0.85rem; }
+.vote-row {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 28%) 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+.row-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.row-label small {
+  display: block;
+  font-weight: 400;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 0.1rem;
+}
+@media (max-width: 520px) {
+  .vote-row { grid-template-columns: 1fr; gap: 0.3rem; }
+}
+
+
+.party-row {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 28%) 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+.party-row.focus .row-label { color: var(--ink); font-weight: 800; }
+.party-row.focus .stack { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 6px; }
+.sort-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.85rem;
+  margin: 0.35rem 0 1rem;
+}
+.sort-row label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+.sorts { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.sorts button {
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.sorts button[aria-pressed="true"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+@media (max-width: 520px) {
+  .party-row { grid-template-columns: 1fr; gap: 0.3rem; }
+}
+
+.pending-box {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: rgba(255,255,255,0.35);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.site-foot {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Scroll reveal — minimal */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+/* Section media */
+.section-media { margin: 0 0 1.35rem; }
+.section-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.section-media figcaption,
+.media-credit {
+  margin: 0.45rem 0 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.essay p {
+  margin: 0 0 1rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+.essay p:last-child { margin-bottom: 0; }
+
+/* Layout B — left image, right narrative */
+.layout-b {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: 1.35rem 1.2rem;
+  align-items: start;
+  margin: 0 0 1.25rem;
+}
+.layout-b .section-media {
+  margin: 0;
+  position: sticky;
+  top: 1rem;
+}
+.hero-aside {
+  margin: 0 0 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--line);
+}
+.hero-aside .hero-number { font-size: clamp(2.6rem, 8vw, 3.6rem); }
+.hero-aside .hero-copy { font-size: 0.95rem; font-weight: 600; margin: 0.55rem 0 0; }
+.hero-aside .hero-copy small {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.fact-rail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem 0.75rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fact-rail li {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.75rem 0.85rem;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.fact-rail .n {
+  display: block;
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--ink);
+  letter-spacing: -0.03em;
+  margin-bottom: 0.2rem;
+}
+
+/* Layout B wide — banner image above essay */
+.layout-b-wide .section-media { margin: 0 0 1.35rem; }
+.num-rail {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem 0.65rem;
+  margin: 0 0 1.25rem;
+  padding: 0.95rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.num-rail > div { padding-right: 0.4rem; }
+.num-rail strong {
+  display: block;
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-size: clamp(1.05rem, 3vw, 1.35rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  line-height: 1.15;
+  margin-bottom: 0.25rem;
+}
+.num-rail span {
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.term-list {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.term-list li {
+  margin: 0 0 0.55rem;
+  padding: 0.7rem 0.9rem 0.7rem 1rem;
+  background: var(--card);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+/* Layout C — quote well + horizontal collage */
+.quote-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1rem;
+  margin: 1.35rem 0 1.25rem;
+}
+.pull-quote {
+  margin: 0;
+  padding: 0.85rem 0 0.85rem 1rem;
+  border-left: 3px solid var(--orange);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.pull-quote.span-2 { grid-column: 1 / -1; }
+.pull-quote cite {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--muted);
+}
+.collage {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 0.85rem;
+  margin: 1.25rem 0 1rem;
+  align-items: stretch;
+}
+.collage-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.collage-card img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border: 0;
+  border-radius: 0;
+}
+.collage-card:nth-child(2) img { height: 190px; }
+.collage-card .pad { padding: 0.85rem 0.95rem 1rem; flex: 1; }
+.collage-card h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.collage-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+/* Layout C mosaic — uneven image cards */
+.mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 0.85rem;
+  margin: 1.25rem 0 1rem;
+  align-items: start;
+}
+.mosaic-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.mosaic-card.wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+}
+.mosaic-card img {
+  display: block;
+  width: 100%;
+  height: 148px;
+  object-fit: cover;
+}
+.mosaic-card:nth-child(even):not(.wide) img { height: 198px; }
+.mosaic-card:nth-child(5n):not(.wide) { margin-top: 1.35rem; }
+.mosaic-card.wide img {
+  height: 100%;
+  min-height: 220px;
+  object-fit: cover;
+}
+.mosaic-card .pad { padding: 0.8rem 0.9rem 1rem; }
+.mosaic-card h3 {
+  margin: 0.3rem 0 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.mosaic-card h3 a { text-decoration: none; }
+.mosaic-card h3 a:hover { color: var(--orange); }
+.mosaic-card .summary {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.mosaic-card .outlet {
+  margin: 0 0 0.15rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.heat {
+  display: inline-block;
+  font-family: "Inter", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.08rem 0.45rem;
+  vertical-align: middle;
+}
+
+@media (max-width: 680px) {
+  .layout-b,
+  .layout-b .section-media { position: static; }
+  .layout-b,
+  .mosaic-card.wide,
+  .collage,
+  .quote-row { grid-template-columns: 1fr; }
+  .mosaic { grid-template-columns: 1fr; }
+  .mosaic-card:nth-child(5n):not(.wide) { margin-top: 0; }
+  .mosaic-card.wide img,
+  .mosaic-card:nth-child(even):not(.wide) img { height: 180px; min-height: 0; }
+  .num-rail { grid-template-columns: 1fr 1fr; }
+  .fact-rail { grid-template-columns: 1fr; }
+  .pull-quote.span-2 { grid-column: auto; }
+}
+
+/* Edition additions: persona, category blocks, heat ranking, layout-c evidence strip */
+.section-head { align-items: flex-start; }
+.section-head .titles { min-width: 0; }
+.persona {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--orange);
+  letter-spacing: 0.02em;
+}
+.section-head .heat { margin-top: 0.4rem; margin-left: auto; flex-shrink: 0; }
+.cat-block {
+  margin: 2.1rem 0 0.4rem;
+  padding-top: 0.4rem;
+}
+.cat-block:first-of-type { margin-top: 0.35rem; }
+.cat-head {
+  margin: 0 0 1rem;
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.heat-rank {
+  margin: 0.85rem 0 0.25rem;
+  padding: 0.95rem 1.05rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.heat-rank h4 {
+  margin: 0 0 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+.heat-rank ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.heat-rank li {
+  display: grid;
+  grid-template-columns: 1.5rem auto 1fr;
+  gap: 0.55rem;
+  align-items: center;
+  padding: 0.48rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.heat-rank li:last-child { border-bottom: none; }
+.heat-rank .idx {
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-weight: 800;
+  color: var(--orange);
+  font-size: 0.85rem;
+}
+.heat-rank a { text-decoration: none; color: var(--ink); }
+.heat-rank a:hover { color: var(--orange); }
+.evidence-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 1.25rem 0 1rem;
+}
+.evidence-strip article {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.9rem 1rem 1rem;
+}
+.evidence-strip .label {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+.evidence-strip .n {
+  margin: 0.2rem 0 0.4rem;
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  line-height: 1;
+}
+.evidence-strip p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+@media (max-width: 680px) {
+  .evidence-strip { grid-template-columns: 1fr; }
+  .section-head .heat { margin-left: 0; }
+}
+.mosaic-card img.logo-dark-bg {
+  background: var(--navy);
+  object-fit: contain;
+  padding: 1.25rem 1.5rem;
+}
+
+</style>
+</head>
+<body>
+<main class="wrapper">
+<header class="header">
+<p class="kicker">2026年12月31日 · 星期四科技要聞</p>
+<h1>FBI 據報正在調查 Google Gemini 4 模型程式碼被偷事件；<br>Snap 同意就兒童安全訴訟支付至少三億五千萬美元，並為青少年加入使用時限</h1>
+<p class="deck">The Verge 引述金融時報報道，FBI 正在調查令黑客取得 Gemini 4 Hydrogen 和 Carbon 程式碼副本的攻擊，被取走的範圍仍未確認。Snap 同意向參與訴訟的州支付至少三億五千萬美元，若更多州加入可達五億美元，並將為青少年加入每日九十分鐘時限。美國五個聯邦機構警告部分傳統公鑰密碼面臨風險，呼籲加快轉向後量子密碼。Ladybird 推出 Windows alpha。</p>
+<nav class="topnav" aria-label="章節導覽">
+<a href="#f1">限期教練</a>
+<a href="#f2">機架與邊境</a>
+<a href="#f3">選擇畫面</a>
+<a href="#f4">出租權</a>
+<a href="#briefs">其餘精選</a>
+</nav>
+</header>
+<div class="content">
+<section id="f1" class="layout-a">
+<div class="section-head"><span class="section-no">01</span><div class="titles"><h2>限期教練：Google 把 Pixel 首發 AI 功能寫成突破，再通知用戶到期自動撤走</h2><p class="persona">人物：The Register</p></div><span class="heat">B</span></div>
+<div class="hero reveal"><div class="hero-number"><small>退場過渡期</small>30<span>日</span></div><p class="hero-copy">Google 已通知 Pixel 10 和 Pixel 11 用戶，Camera Coach 將於二零二七年一月三十一日從相機應用自動移除；成為繼去年九月 Daily Hub 後第二個被撤下的 Pixel 10 首發 AI 功能。<small>The Verge</small></p></div>
+<figure class="section-media reveal">
+<img src="assets/f1.webp" alt="The Verge" loading="lazy" decoding="async">
+<figcaption>The Verge</figcaption>
+</figure>
+<div class="essay reveal">
+<p>又一個被發佈會燈光捧成突破的功能，最後用一封電郵通知用戶：到期自動消失。The Verge 報道，Google 已通知 Pixel 10 和 Pixel 11 用戶，Camera Coach 將於二零二七年一月三十一日從相機應用自動移除。這項用來指導用戶拍出更好照片的功能，去年隨 Pixel 10 登場。如今它成為第二個被撤下的 Pixel 10 首發 AI 功能；上一個是去年九月被撤的 Daily Hub。半成品被寫成突破之後，退場通知卻寫得像例行維護。</p>
+<p>半成品硬吹成突破，收拾殘局的從來不是寫新聞稿的人。用戶收到的說明是無需採取行動，功能會被自動拿掉，既有照片和影片不受影響。前線要解釋的，是為何去年還在示範的拍照教練，今年變成限期服務。Google 給用戶的電郵沒有說明原因。Android Authority 獲得的說法是，原因是使用有限。使用有限，正好說明發佈時的熱度，和日常有沒有人用，不是同一件事。</p>
+<p>這像一場沒有人到場的產品告別式。舞台上曾經把 AI 拍照指導寫進首發清單，退場時只剩三十日過渡期。電郵寫明，Camera Coach 會保留到一月三十一日，讓用戶事先知道這項變更。事先知道，不等於當初的宣傳需要被重新核對。用戶沒有被要求自己更新，卻要接受已購買裝置上的一項功能被遠端撤走。自動移除聽起來乾淨，像系統自己完成一次清潔。清潔掉的，是發佈時被拿來證明 Pixel AI 有用的那一項。</p>
+<p>第二個荒謬之處是重複。The Verge 的標題已經寫明，這是又一個 Google 在發佈時大肆宣傳、其後撤回的 Pixel AI 功能。報道說，Daily Hub 當時被撤回，理由是要提升表現。Camera Coach 的用戶電郵沒有這句解釋。兩次撤回之間，宣傳語言可以換，用戶面對的結果相同：首發清單上的功能，不必陪這部手機走到支援期結束。限期教練可以畢業，買手機的人卻沒有收到一張對等的說明。</p>
+<p>第三點是責任落在誰身上。公司可以用使用有限結束討論。支援人員、零售店員，以及那些按發佈會介紹認識這項功能的人，仍要回答它去了哪裏。KPI 寫在發佈會上，帳單寄到前線。把限期功能包裝成突破，再在使用不足時自動撤走，並沒有讓 Pixel 的 AI 故事變得更可靠。它只是再次證明：發佈時被點名的功能，可以在沒有同等聲量的情況下被收回。</p>
+</div>
+<div class="cases reveal">
+<article class="case"><p class="state">自動移除</p><p class="place">Pixel 10 與 11</p><p class="case-num">1月31日</p><p>電郵通知用戶無需採取行動，Camera Coach 將於二零二七年一月三十一日從相機應用自動移除，既有照片和影片不受影響。</p></article>
+<article class="case"><p class="state">兩度撤回</p><p class="place">首發 AI 清單</p><p class="case-num">第 2 個</p><p>繼去年九月被撤的 Daily Hub 之後，Camera Coach 成為第二個被撤下的 Pixel 10 首發 AI 功能；Daily Hub 當時的理由是要提升表現。</p></article>
+<article class="case"><p class="state">移除原因</p><p class="place">兩套說法</p><p class="case-num">使用有限</p><p>Google 給用戶的電郵沒有說明原因；Android Authority 獲得的說法是，原因是使用有限。</p></article>
+</div>
+<p class="case-note">來源：<a href="https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature" rel="noopener noreferrer" target="_blank">The Verge</a>。圖源：The Verge</p>
+</section>
+<section id="f2" class="layout-b-section">
+<div class="section-head"><span class="section-no">02</span><div class="titles"><h2>機架不會自己過關：合法資料中心生意旁邊，受禁加速卡仍被指流入中國</h2><p class="persona">人物：Chris Miller</p></div><span class="heat">B</span></div>
+<div class="layout-b">
+<figure class="section-media reveal">
+<img src="assets/f2.jpg" alt="Tom&#x27;s Hardware" loading="lazy" decoding="async">
+<figcaption>Tom&#x27;s Hardware</figcaption>
+</figure>
+<div>
+<div class="essay reveal">
+<p>算力競爭的死穴不在雲端簡報，而在機架、融資，以及誰能把受管制的加速卡運到真正的資料中心。Tom&#x27;s Hardware 轉述金融時報調查：中國資料中心公司 Gate of the Era 據報在經營合法業務的同時，涉及 AI 晶片走私。報道指，該公司二零二四年與蕪湖地方政府簽下四十五億元人民幣、約六億七千一百萬美元的協議，營運當地資料中心。</p>
+<p>實體供應鏈不會因為出口規則寫得更嚴，就自動停止流動。報道指，Gate of the Era 出售數百座机架，每座机架配備八顆 B200 AI GPU，估計收入四億美元，並被列入據稱在二零二五年年中走私價值十億美元 Nvidia 晶片的公司之中。公司否認出售過 Nvidia B200 晶片。調查所描述的結構是：被點名的走私活動，可以和地方政府支持的資料中心業務放在同一家公司裏。</p>
+<p>第二個實體條件是執法邊界。報道指，美國試圖在境內執行出口管制，並向盟友施壓，但華盛頓在中國境內沒有同等影響力。儘管北京今年較早時曾要求海關阻止 H200 進口，中國國內當局仍把美國出口管制視為治外法權式的越界。喬治城大學安全與新興技術中心的 Jacob Feldgoise 對金融時報表示，兼營合法業務的走私公司，在國內可能被視為完全符合中國法律，並足以免受美國報復。他並指出，這也是這些公司能夠取得數以億美元計融資、以規模化方式走私晶片的原因。</p>
+<p>第三點是新法案改變不了晶片本身的物理去向。報道回顧，參議院其後通過包含更嚴出口管制條文的法案，眾議院其後一致通過；特朗普先表示會簽署，數日後改稱既不簽署也不否決，法案將自動成為法律。報道說，新法據稱令 Nvidia AI 晶片更難被轉運到中國，並提高罰則。同一篇報道也寫道，AI 晶片金額龐大，走私利潤足以令人冒險；部分中國當局不承認美國出口管制，有報道指只要找對人並有現金，仍可買到這些被禁晶片。</p>
+<p>真正決定算力能否落地的，是加速卡、機架、融資和邊境。把合法資料中心和被指控的走私收入放在一起看，出口管制面對的不是抽象模型，而是一套能取得資金和政治支持的實體生意。</p>
+</div>
+<ul class="fact-rail reveal">
+<li><span class="n">4 億美元</span>報道指 Gate of the Era 出售數百座各配八顆 B200 AI GPU 的機架，估計收入四億美元；公司否認出售過 Nvidia B200 晶片。</li>
+<li><span class="n">6.71 億美元</span>報道指該公司二零二四年與蕪湖地方政府簽下四十五億元人民幣、約六億七千一百萬美元的協議，營運當地資料中心。</li>
+<li><span class="n">執法邊界</span>喬治城大學安全與新興技術中心的 Jacob Feldgoise 表示，兼營合法業務的走私公司在國內可能被視為完全符合中國法律，並足以免受美國報復。</li>
+<li><span class="n">自動成法</span>參眾兩院通過包含更嚴出口管制條文的法案；特朗普先表示會簽署，數日後改稱既不簽署也不否決，法案將自動成為法律。</li>
+</ul>
+</div>
+</div>
+<p class="case-note">來源：<a href="https://www.tomshardware.com/tech-industry/policy/chinese-chip-smuggler-builds-legitimate-data-center-business-while-selling-usd400-million-worth-of-banned-b200-chips-increasingly-common-scheme-gives-front-companies-financing-and-political-backing-to-buy-substantial-quantity-of-ai-chips" rel="noopener noreferrer" target="_blank">Tom&#x27;s Hardware</a>（據 Financial Times）。圖源：Tom&#x27;s Hardware</p>
+</section>
+<section id="f3" class="layout-a">
+<div class="section-head"><span class="section-no">03</span><div class="titles"><h2>選擇畫面不是恩賜：Mozilla 所說的八百萬用戶，來自法律拆開預設入口</h2><p class="persona">人物：Margrethe Vestager</p></div><span class="heat">B</span></div>
+<div class="hero reveal"><div class="hero-number"><small>行政總裁受訪說法</small>800<span>萬+</span></div><p class="hero-copy">Mozilla 行政總裁 Anthony Enzor-DeMeo 在接受 Fortune 訪問時表示，歐盟《數字市場法》幫助 Firefox 增加超過八百萬用戶。<small>9to5Mac；據 Fortune</small></p></div>
+<figure class="section-media reveal">
+<img src="assets/f3.webp" alt="9to5Mac" loading="lazy" decoding="async">
+<figcaption>9to5Mac</figcaption>
+</figure>
+<div class="essay reveal">
+<p>看門人把預設入口說成用戶習慣，法律要做的，是把選擇重新交回用戶，並讓封閉生態為排除競爭付出代價。9to5Mac 報道，Mozilla 行政總裁 Anthony Enzor-DeMeo 在接受 Fortune 訪問時表示，歐盟《數字市場法》幫助 Firefox 增加超過八百萬用戶。這不是一間公司自願開放貨架的故事。它說明，當指定看門人必須展示其他瀏覽器，原本被預設綁住的入口才會鬆動。</p>
+<p>圍牆花園最有效的地方，是讓用戶以為自己沒有選擇。報道指出，Apple 為符合《數字市場法》作出的改變之一，是瀏覽器選擇畫面。被指定為瀏覽器服務看門人的公司，必須提示歐盟用戶從包括競爭對手在內的列表中選擇預設瀏覽器。Apple 的說明是，歐盟用戶在運行至少 iOS 17.4 或 iPadOS 18.2 的裝置上首次打開 Safari 時，會看到這個畫面。列表因國家而異，最多列出該平台在該國前一年下載量最高的十一款合資格瀏覽器。Firefox 出現在所有這些列表中。</p>
+<p>第二個證據是份額差距。報道引述，Firefox 在歐洲的瀏覽器市場份額為百分之五，在美國只有百分之三。同一規則沒有在美國以同樣方式打開預設入口，兩邊的份額因此不能被說成單純的產品偏好。Mozilla 行政總裁又表示，《數字市場法》提醒人們可以選擇；當用戶有機會移開大型科技公司的壟斷，情況就會改變。這是受訪者的判斷。可以核對的事實是，選擇畫面帶來了他所說的超過八百萬用戶。</p>
+<p>第三點是執法本身仍在進行。報道提到，Apple 與歐盟委員會多年來就合規措施是否達標反覆交涉，其中包括一筆五億歐元罰款。Apple 正在上訴。罰款和上訴說明，看門人不會因為選擇畫面出現，就結束對預設位置的爭奪。法律制裁不是裝飾。若綑綁和預設安排可以繼續把競爭者留在選單之外，用戶所謂的自由選擇就只是商店櫥窗。</p>
+<p>以創新為名維持封閉入口，代價由競爭者和用戶承擔。Firefox 因選擇畫面增加用戶，證明拆開預設綁定會改變結果。監管要繼續要求看門人交出可執行的選擇，而不是接受一份把排除競爭寫成體驗優化的說明。</p>
+</div>
+<div class="cases reveal">
+<article class="case"><p class="state">iOS 17.4 / iPadOS 18.2</p><p class="place">瀏覽器選擇畫面</p><p class="case-num">11 款</p><p>歐盟用戶首次打開 Safari 時會看到選擇畫面，最多列出該平台在該國前一年下載量最高的十一款合資格瀏覽器，Firefox 出現在所有列表中。</p></article>
+<article class="case"><p class="state">市場份額</p><p class="place">歐洲對比美國</p><p class="case-num">5% / 3%</p><p>報道引述，Firefox 在歐洲的瀏覽器市場份額為百分之五，在美國只有百分之三。</p></article>
+<article class="case"><p class="state">執法交涉</p><p class="place">歐盟委員會</p><p class="case-num">5 億歐元</p><p>Apple 與歐盟委員會多年來就合規措施是否達標反覆交涉，其中包括一筆五億歐元罰款，Apple 正在上訴。</p></article>
+</div>
+<p class="case-note">來源：<a href="https://9to5mac.com/2026/12/30/mozilla-says-europes-dma-helped-firefox-gain-8-million-users/" rel="noopener noreferrer" target="_blank">9to5Mac</a>（據 Fortune）。圖源：9to5Mac</p>
+</section>
+<section id="f4" class="layout-b-section">
+<div class="section-head"><span class="section-no">04</span><div class="titles"><h2>供應商收回出租權：Nvidia 扶持的 neocloud，可能面對同一個晶片商變成競爭者</h2><p class="persona">人物：Ben Thompson</p></div><span class="heat">B</span></div>
+<div class="layout-b">
+<figure class="section-media reveal">
+<img src="assets/f4.webp" alt="同類相關圖，非該則新聞原圖。The Verge" loading="lazy" decoding="async">
+<figcaption>同類相關圖，非該則新聞原圖。The Verge</figcaption>
+</figure>
+<div>
+<div class="essay reveal">
+<p>平台戰略的關鍵，不在誰喊需求最強，而在誰同時控制供應、融資和客戶入口。The Verge 報道，購買 Nvidia 晶片再把算力租給模型公司的 neocloud，正走向動盪的二零二七年。這個產業由 Nvidia 大力扶持。按 PitchBook 數據，Nvidia 投資了 CoreWeave、Crusoe、Lambda、Nebius、Nscale、GMI Cloud、Volta 和 IREN 等公司。這些公司買 Nvidia 晶片，Nvidia 也支撐它們。舊的分工是晶片商賣硬件、雲端商出租算力。這個分工正在被供應商自己改寫。</p>
+<p>價值鏈上最危險的位置，是唯一供應商同時是股東和融資方。哥倫比亞大學商學院教授 Mattan Griffel 表示，對許多 neocloud 來說，唯一供應商同時是股東和融資方，而且各方開始進入彼此的業務。CoreWeave 是報道中的代表：Nvidia 作為投資者，在其上市時也是第四大客戶，並曾在上市可能失敗時出手挽救。報道又說，Nvidia 與 CoreWeave 有一份合約，外界多將其理解為晶片商為算力需求提供後盾。CoreWeave 購買 Nvidia 晶片，其後又把算力租回給 Nvidia。客戶、供應商和投資者疊在同一組關係裏，護城河就不屬於只會租機器的一方。</p>
+<p>第二個結構變化是出租取代出售。報道指，Nvidia 培育 neocloud，很大程度上是因為它們能對 Meta、Google、Amazon 和 Microsoft 這些超大規模業者形成競爭，避免這些公司買走大部分晶片，也令它們較難要求折扣。其後，為了更好控制晶片去向，Nvidia 表示將直接向客戶出租晶片，而不是出售。報道引述黃仁勳對眾議院情報委員會表示，若當時已有這種模式，就可以處理 Megaspeed 所引起的轉運疑慮，因為雲端供應商不能轉售自己並不擁有的系統。對 neocloud 來說，Nvidia 可能因此變成競爭者。</p>
+<p>第三點是資本鏈的脆弱。報道指，若 Nscale 在二月前無法取得融資，Anthropic 可以取消與其交易。Net Interest 的 Marc Rubinstein 寫道，這家 neocloud 至少有九十億美元債務，另有三十四億美元可轉換票據未計入其中。他預測二零二七年至少有一家 neocloud 會倒閉。Gartner 預測，到二零三零年，目前的 neocloud 只有百分之二十會繼續獨立營運。聚合者若收回出租權，舊的中間層就不再是獨立生態，而是供應商價值鏈上可被替換的一段。</p>
+</div>
+<ul class="fact-rail reveal">
+<li><span class="n">直接出租</span>為了更好控制晶片去向，Nvidia 表示將直接向客戶出租晶片而不是出售；對 neocloud 來說，Nvidia 可能因此變成競爭者。</li>
+<li><span class="n">CoreWeave</span>Nvidia 作為投資者，在其上市時也是第四大客戶，並曾在上市可能失敗時出手挽救；CoreWeave 購買晶片後又把算力租回給 Nvidia。</li>
+<li><span class="n">90 億美元</span>Net Interest 的 Marc Rubinstein 寫道，Nscale 至少有九十億美元債務，另有三十四億美元可轉換票據未計入；若二月前無法取得融資，Anthropic 可以取消交易。</li>
+<li><span class="n">20%</span>Marc Rubinstein 預測二零二七年至少有一家 neocloud 會倒閉；Gartner 預測到二零三零年，目前的 neocloud 只有百分之二十會繼續獨立營運。</li>
+</ul>
+</div>
+</div>
+<p class="case-note">來源：<a href="https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing" rel="noopener noreferrer" target="_blank">The Verge</a>。圖源：同類相關圖，非該則新聞原圖。The Verge</p>
+</section>
+<section id="briefs" class="layout-c-mosaic">
+<div class="section-head">
+<span class="section-no">05</span>
+<div class="titles">
+<h2>其餘精選：四十九則欄位，按欄排列</h2>
+</div>
+</div>
+<p class="intro">星期四稿，分類精選共 49 個欄位（按主連結不重複 34 則），含專題在所屬欄重出的短項與跨欄重列。各欄底部為該欄熱度排行；同級熱度依原序。圖源註寫在各卡內文區。</p>
+<div class="quote-row reveal">
+<blockquote class="pull-quote">使用有限，正好說明發佈時的熱度，和日常有沒有人用，不是同一件事。<cite>人物：The Register</cite></blockquote>
+<blockquote class="pull-quote">實體供應鏈不會因為出口規則寫得更嚴，就自動停止流動。<cite>人物：Chris Miller</cite></blockquote>
+<blockquote class="pull-quote">看門人把預設入口說成用戶習慣，法律要做的，是把選擇重新交回用戶。<cite>人物：Margrethe Vestager</cite></blockquote>
+<blockquote class="pull-quote">客戶、供應商和投資者疊在同一組關係裏，護城河就不屬於只會租機器的一方。<cite>人物：Ben Thompson</cite></blockquote>
+</div>
+<div id="hot" class="cat-block">
+<h3 class="cat-head">熱門話題</h3>
+<div class="mosaic">
+<article class="mosaic-card wide reveal" id="h1">
+<img src="assets/h1.webp" alt="The Verge" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">The Verge；據 Financial Times</p>
+<h3><a href="https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi" rel="noopener noreferrer" target="_blank">後續：FBI 據報正在調查 Google Gemini 4 模型程式碼被偷事件，被取走的範圍仍未確認</a></h3>
+<p class="summary">後續。The Verge 報道，金融時報引述一名知情人士稱，美國聯邦調查局正在調查令黑客偷走兩個新近推出的 Gemini AI 模型程式碼的網絡攻擊，Google 正與該局合作處理事件。被偷走的是 Gemini 4 Hydrogen 和 Carbon 的程式碼副本，具體範圍仍未確認。Google 沒有回應 The Verge 關於究竟取走了甚麼的查詢。公司在早前披露中稱，攻擊發生於十二月二十四日和二十五日，涉及獨立雲端測試環境，並利用與員工憑證有關的漏洞。</p>
+<p class="media-credit">The Verge</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h2">
+<img src="assets/h2.jpg" alt="Engadget" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">The Verge；並參 Engadget</p>
+<h3><a href="https://www.theverge.com/tech/1063552/snapchat-child-safety-lawsuit-settlement" rel="noopener noreferrer" target="_blank">Snap 同意就兒童安全訴訟支付至少三億五千萬美元，並為青少年加入每日九十分鐘時限</a></h3>
+<p class="summary">The Verge 報道，Snapchat 與美國多州達成兒童安全和解。公司稱將向參與訴訟的三十九州和領地支付三億五千萬美元；若更多州加入，金額可達五億美元。和解要求為十三至十七歲用戶加入每日九十分鐘時限，並有夜間限制、算法資訊流控制和年齡核驗。九十分鐘時限不適用於超過二十二分鐘的長影片、訊息、Snap Map 位置和設定。相關改動須待法院批准後才在美國推出。</p>
+<p class="media-credit">Engadget</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h3">
+<img src="assets/h3.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">BleepingComputer</p>
+<h3><a href="https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/" rel="noopener noreferrer" target="_blank">美國五個聯邦機構警告 AI 實驗室的數學發現危及部分傳統公鑰密碼，呼籲加快轉向後量子密碼</a></h3>
+<p class="summary">BleepingComputer 報道，美國五個聯邦機構星期三發表聯合聲明，指 AI 實驗室分享的新發現對部分傳統公鑰密碼構成風險，並呼籲加快轉向後量子密碼。聲明點名應加快替換的算法，包括已棄用的 Diffie-Hellman 群組，以及 P-384 和 P-521 以外的素數域橢圓曲線，例如 P-256 和 Ed25519。機構稱 DSA、已棄用的 Diffie-Hellman 群組和配對型密碼最脆弱，應立即緩解。橢圓曲線的影響面最廣，因為 P-256 支撐許多 TLS 連線和數碼證書。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h4">
+<img class="logo-dark-bg" src="assets/h4.webp" alt="同類相關圖，非該則新聞原圖。Ladybird" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">Ladybird</p>
+<h3><a href="https://ladybird.org/posts/windows-alpha/" rel="noopener noreferrer" target="_blank">Ladybird 推出 Windows alpha，與 macOS 和 Linux 使用同一引擎</a></h3>
+<p class="summary">Ladybird 項目宣佈，Windows 版 alpha 現已推出，起始版本為 2026.53.0，與 macOS 和 Linux 使用同一引擎。項目稱原本打算更晚才推出 Windows 版，因許多人要求而提前。這是原生 Windows 版本，以 Direct3D 繪製頁面，用 GPU 解碼影片，並在沙箱中運行網頁內容。目前只支援 x64 電腦。項目稱 Windows 版是三個平台中最年輕的，預期會有另外兩個平台沒有的錯誤，也不對 alpha 的安全性作出承諾。這則消息在 Hacker News 頭版約八百二十點。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。Ladybird</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h5">
+<img src="assets/h5.jpg" alt="同類相關圖，非該則新聞原圖。Ars Technica" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">The Washington Post</p>
+<h3><a href="https://www.washingtonpost.com/nation/2026/12/30/california-is-giving-customers-right-speak-human/" rel="noopener noreferrer" target="_blank">華盛頓郵報：加州一月一日起讓大型公司客戶有權要求與真人客服對話</a></h3>
+<p class="summary">《華盛頓郵報》十二月三十日報道，加州已制定一項被稱為全美首例的法律，針對政客所稱的客服「厄運循環」和聊天機械人困局。報道指，由一月一日起，大型公司的客戶將有權要求與真人對話。報道引述州參議院委員會備忘錄稱，生成式 AI 聊天機械人日益普遍，而且人人都討厭它們。這則報道同日登上 Hacker News 頭版，約五百點。法律在較早時候已簽署，今次報道的時間點是生效前夕。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。Ars Technica</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h6">
+<img src="assets/h6.jpg" alt="Engadget" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Engadget；據 The New York Times</p>
+<h3><a href="https://www.engadget.com/2360256/spacex-reportedly-used-anthropics-ai-models-to-train-grok/" rel="noopener noreferrer" target="_blank">報道指 SpaceX 曾用 Anthropic 模型訓練 Grok，相關蒸餾項目其後被停止</a></h3>
+<p class="summary">Engadget 轉述紐約時報：SpaceX 據報用了超過一年時間，以 Anthropic 的模型改善自家 Grok。報道指，相關員工有時把 Claude 的答案直接上傳到 Grok。SpaceX 據報停止了涉及數百名員工的相關項目。另有一個項目原擬收集一百萬個 Anthropic 模型完成編程任務的逐步示例，收集到十萬個後停止。數日後，部分 SpaceX 和 Tesla 工程師的 Claude 存取被恢復，直接參與蒸餾的員工則被永久切斷。Anthropic 沒有立即回應置評請求。</p>
+<p class="media-credit">Engadget</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h7">
+<img src="assets/h7.jpg" alt="Yahoo News UK；原圖註 Getty Images" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Yahoo News UK；據 The Telegraph</p>
+<h3><a href="https://uk.news.yahoo.com/tui-customers-warned-passport-details-204026982.html" rel="noopener noreferrer" target="_blank">TUI Airways 警告客戶護照和付款資料可能在經外部供應商進入的網絡攻擊中被存取</a></h3>
+<p class="summary">Yahoo News UK 轉載《每日電訊報》：TUI Airways 警告客戶，護照資料、銀行資料和付款資料可能在網絡攻擊中被存取。公司在電郵中稱，二零二六年十二月六日至十一日期間，未經授權的第三方透過用於管理航班預訂的外部供應商，進入航班預訂系統，取得預訂和乘客資料，包括護照號碼、到期日和出生日期。公司提醒客戶留意不明付款，並稱已通知當局和引入獨立網絡安全專家。英國 Google Trends 當日出現 tui data breach。</p>
+<p class="media-credit">Yahoo News UK；原圖註 Getty Images</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h8">
+<img src="assets/h8.jpg" alt="同類相關圖，非該則新聞原圖。Android Authority" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Android Authority；並參 Withings 支援論壇</p>
+<h3><a href="https://www.androidauthority.com/withings-grapheneos-3751112/" rel="noopener noreferrer" target="_blank">後續：Withings 道歉並撤回令 GrapheneOS 用戶無法連接裝置的應用改動，修正預計下週推出</a></h3>
+<p class="summary">後續。Android Authority 報道，Withings 將撤回一項令 GrapheneOS 等自訂 ROM 用戶無法連接裝置的 Android 應用改動，並已道歉。該改動執行 Google Play Integrity 檢查，阻擋非官方 Android 分支連接已購買的手錶和磅。Withings 客戶服務在支援論壇寫道，計劃於一月四日星期一推出的 27.01 版會恢復以往的存取方式，並會逐步推出。本報昨日報道的是該應用改用 Play Integrity 後，GrapheneOS 用戶無法連接裝置。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。Android Authority</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="熱門話題熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#h1">h1 後續：FBI 據報正在調查 Google Gemini 4 模型程式碼被偷事件，被取走的範圍仍未確認</a></li>
+<li><span class="idx">2</span><span class="heat">A</span><a href="#h2">h2 Snap 同意就兒童安全訴訟支付至少三億五千萬美元，並為青少年加入每日九十分鐘時限</a></li>
+<li><span class="idx">3</span><span class="heat">A</span><a href="#h3">h3 美國五個聯邦機構警告 AI 實驗室的數學發現危及部分傳統公鑰密碼，呼籲加快轉向後量子密碼</a></li>
+<li><span class="idx">4</span><span class="heat">A</span><a href="#h4">h4 Ladybird 推出 Windows alpha，與 macOS 和 Linux 使用同一引擎</a></li>
+<li><span class="idx">5</span><span class="heat">A</span><a href="#h5">h5 華盛頓郵報：加州一月一日起讓大型公司客戶有權要求與真人客服對話</a></li>
+<li><span class="idx">6</span><span class="heat">B</span><a href="#h6">h6 報道指 SpaceX 曾用 Anthropic 模型訓練 Grok，相關蒸餾項目其後被停止</a></li>
+<li><span class="idx">7</span><span class="heat">B</span><a href="#h7">h7 TUI Airways 警告客戶護照和付款資料可能在經外部供應商進入的網絡攻擊中被存取</a></li>
+<li><span class="idx">8</span><span class="heat">B</span><a href="#h8">h8 後續：Withings 道歉並撤回令 GrapheneOS 用戶無法連接裝置的應用改動，修正預計下週推出</a></li>
+</ol></aside>
+</div>
+<div id="ai" class="cat-block">
+<h3 class="cat-head">AI 與模型</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="a1">
+<img src="assets/h6.jpg" alt="Engadget" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Engadget；據 The New York Times</p>
+<h3><a href="https://www.engadget.com/2360256/spacex-reportedly-used-anthropics-ai-models-to-train-grok/" rel="noopener noreferrer" target="_blank">報道指 SpaceX 曾用 Anthropic 模型訓練 Grok，相關蒸餾項目其後被停止</a></h3>
+<p class="summary">Engadget 轉述紐約時報：SpaceX 據報用了超過一年時間，以 Anthropic 的模型改善自家 Grok。報道指，相關員工有時把 Claude 的答案直接上傳到 Grok。SpaceX 據報停止了涉及數百名員工的相關項目。另有一個項目原擬收集一百萬個 Anthropic 模型完成編程任務的逐步示例，收集到十萬個後停止。數日後，部分 SpaceX 和 Tesla 工程師的 Claude 存取被恢復，直接參與蒸餾的員工則被永久切斷。Anthropic 沒有立即回應置評請求。</p>
+<p class="media-credit">Engadget</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a2">
+<img src="assets/f4.webp" alt="同類相關圖，非該則新聞原圖。The Verge" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">The Verge</p>
+<h3><a href="https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing" rel="noopener noreferrer" target="_blank">Nvidia 曾資助一批 neocloud，如今可能改為直接出租晶片並成為它們的競爭者</a></h3>
+<p class="summary">The Verge 報道，購買 Nvidia 晶片再出租算力的 neocloud，正面對動盪的二零二七年。按 PitchBook 數據，Nvidia 投資了 CoreWeave、Lambda、Nscale 等公司。報道指，為更好控制晶片去向，Nvidia 表示將直接向客戶出租晶片而不是出售，這可能令 Nvidia 成為 neocloud 的競爭者。若 Nscale 在二月前無法取得融資，Anthropic 可以取消交易。Gartner 預測，到二零三零年只有百分之二十的現有 neocloud 會繼續獨立營運。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。The Verge</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a3">
+<img src="assets/f1.webp" alt="The Verge" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">The Verge</p>
+<h3><a href="https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature" rel="noopener noreferrer" target="_blank">Google 將於一月三十一日自動移除 Pixel 10 和 Pixel 11 上的 Camera Coach</a></h3>
+<p class="summary">The Verge 報道，Google 將撤下 Pixel 10 去年推出的 Camera Coach。發給 Pixel 用戶的電郵稱，二零二七年一月三十一日起，Pixel 10 和 Pixel 11 系列的相機應用將不再提供這項功能，屆時會自動移除，既有照片和影片不受影響。這是繼去年九月撤下 Daily Hub 之後，第二個被撤回的 Pixel 10 首發 AI 功能。給用戶的電郵沒有說明原因。Google 向 Android Authority 表示，原因是使用有限。</p>
+<p class="media-credit">The Verge</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a4">
+<img src="assets/a4.jpg" alt="Tom&#x27;s Hardware" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Tom&#x27;s Hardware</p>
+<h3><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/ai-is-destroying-the-job-market-in-the-uk-a-recruitment-firm-reports-a-near-80-drop-in-jobs-for-graduates-and-programming-roles-are-among-the-most-impacted" rel="noopener noreferrer" target="_blank">Reed 稱英國網站上的畢業生職位四年內由十八萬個降至四萬個，編程職位受影響</a></h3>
+<p class="summary">Tom&#x27;s Hardware 報道，英國最大招聘公司 Reed 的行政總裁兼主席 James Reed 對 BBC Radio 4 表示，勞動市場有相當大部分的職位正被人工智能吞噬。公司稱，其網站上的畢業生職位在過去四年由十八萬個降至四萬個。編程和資料輸入職位屬於受影響最明顯的類別，但影響範圍比預期更廣。</p>
+<p class="media-credit">Tom&#x27;s Hardware</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a5">
+<img src="assets/h1.webp" alt="The Verge" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">The Verge；據 Financial Times</p>
+<h3><a href="https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi" rel="noopener noreferrer" target="_blank">後續：FBI 據報正在調查 Google Gemini 4 模型程式碼被偷事件，被取走的範圍仍未確認</a></h3>
+<p class="summary">後續。The Verge 報道，金融時報引述一名知情人士稱，美國聯邦調查局正在調查令黑客偷走兩個新近推出的 Gemini AI 模型程式碼的網絡攻擊，Google 正與該局合作處理事件。被偷走的是 Gemini 4 Hydrogen 和 Carbon 的程式碼副本，具體範圍仍未確認。Google 沒有回應 The Verge 關於究竟取走了甚麼的查詢。公司在早前披露中稱，攻擊發生於十二月二十四日和二十五日，涉及獨立雲端測試環境，並利用與員工憑證有關的漏洞。</p>
+<p class="media-credit">The Verge</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a6">
+<img src="assets/a6.webp" alt="南華早報" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">南華早報</p>
+<h3><a href="https://www.scmp.com/tech/tech-war/article/3379765/china-eyes-ai-breakthrough-chip-design-us-models-remain-crucial-progress" rel="noopener noreferrer" target="_blank">南華早報：中國以 AI 推動晶片設計，但研究指仍依賴美國模型建立的框架</a></h3>
+<p class="summary">南華早報報道，北京大學、香港科技大學、華為和 MiniMax 的近期研究和發布，顯示中國科技界正把 AI 用於晶片設計。報道指，這些研究顯示自動化晶片設計的潛力，也凸顯對美國模型的持續依賴。研究發現，中國 AI 模型難以獨立開發晶片設計工具，但在使用美國技術建立的框架時能夠成功。</p>
+<p class="media-credit">南華早報</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="AI 與模型熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#a5">a5 後續：FBI 據報正在調查 Google Gemini 4 模型程式碼被偷事件，被取走的範圍仍未確認</a></li>
+<li><span class="idx">2</span><span class="heat">B</span><a href="#a1">a1 報道指 SpaceX 曾用 Anthropic 模型訓練 Grok，相關蒸餾項目其後被停止</a></li>
+<li><span class="idx">3</span><span class="heat">B</span><a href="#a2">a2 Nvidia 曾資助一批 neocloud，如今可能改為直接出租晶片並成為它們的競爭者</a></li>
+<li><span class="idx">4</span><span class="heat">B</span><a href="#a3">a3 Google 將於一月三十一日自動移除 Pixel 10 和 Pixel 11 上的 Camera Coach</a></li>
+<li><span class="idx">5</span><span class="heat">B</span><a href="#a4">a4 Reed 稱英國網站上的畢業生職位四年內由十八萬個降至四萬個，編程職位受影響</a></li>
+<li><span class="idx">6</span><span class="heat">C</span><a href="#a6">a6 南華早報：中國以 AI 推動晶片設計，但研究指仍依賴美國模型建立的框架</a></li>
+</ol></aside>
+</div>
+<div id="security" class="cat-block">
+<h3 class="cat-head">資安與基礎設施</h3>
+<div class="mosaic">
+<article class="mosaic-card wide reveal" id="s1">
+<img src="assets/h3.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">BleepingComputer</p>
+<h3><a href="https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/" rel="noopener noreferrer" target="_blank">美國五個聯邦機構警告 AI 實驗室的數學發現危及部分傳統公鑰密碼，呼籲加快轉向後量子密碼</a></h3>
+<p class="summary">BleepingComputer 報道，美國五個聯邦機構星期三發表聯合聲明，指 AI 實驗室分享的新發現對部分傳統公鑰密碼構成風險，並呼籲加快轉向後量子密碼。聲明點名應加快替換的算法，包括已棄用的 Diffie-Hellman 群組，以及 P-384 和 P-521 以外的素數域橢圓曲線，例如 P-256 和 Ed25519。機構稱 DSA、已棄用的 Diffie-Hellman 群組和配對型密碼最脆弱，應立即緩解。橢圓曲線的影響面最廣，因為 P-256 支撐許多 TLS 連線和數碼證書。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s2">
+<img src="assets/s2.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">BleepingComputer</p>
+<h3><a href="https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/" rel="noopener noreferrer" target="_blank">Apache 軟件基金會披露經公開 Syncope 示範實例進入的入侵，稱尚未發現原始碼或發行版本外洩證據</a></h3>
+<p class="summary">BleepingComputer 報道，Apache 軟件基金會披露十二月初的安全入侵。基金會稱，十二月八日發現內部基礎設施部分遭到未經授權存取，調查追溯到一個公開的 Apache Syncope 示範實例，該實例提供了測試用的管理員憑證。存取範圍包括一些內部系統，以及存放在那裏的備份和憑證。基金會表示已更換可能外洩的憑證，示範實例已離線。基金會尚未發現任何 Apache 項目的原始碼或發行版本在事件中外洩的證據。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s3">
+<img src="assets/s3.png" alt="The Hacker News" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">The Hacker News</p>
+<h3><a href="https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html" rel="noopener noreferrer" target="_blank">竊密程式 P7 把命令伺服器名單藏在品牌標誌像素中，據報感染超過九十個國家和地區的數千部 iPhone</a></h3>
+<p class="summary">The Hacker News 報道，iVerify 稱一個活躍行動利用品牌標誌圖片，隱藏竊密程式 P7 的命令與控制伺服器名單。該程式據報在十二月下旬感染超過九十個國家和地區的數千部 iPhone，可竊取密碼、加密貨幣錢包資料和微信訊息。伺服器名單藏在 Nike、Facebook 和 Telegram 標誌的像素中，圖片放在 AWS、阿里巴巴和騰訊的二十五個雲端儲存桶。報道指 Amazon 已停用其平台上的六個儲存桶，阿里巴巴或騰訊上的其餘儲存桶仍然在線。</p>
+<p class="media-credit">The Hacker News</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s4">
+<img src="assets/s4.jpg" alt="The Hacker News" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">The Hacker News</p>
+<h3><a href="https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html" rel="noopener noreferrer" target="_blank">攻擊者利用已修補的 Citrix NetScaler 認證繞過漏洞，據報從九十四個端點取得工作階段</a></h3>
+<p class="summary">The Hacker News 報道，SOCRadar 指一場大規模利用行動針對數以千計的 Citrix NetScaler 端點，所用漏洞是已在二零二六年八月修補的認證繞過漏洞 CVE-2026-19490，CVSS 評分 9.3。活動發生於二零二六年十二月二十四日，掃描了六十九個國家的九千三百三十七個 NetScaler 端點。報道引述，操作者從九十四個端點取得工作階段。這與昨日所刊 Citrix Endpoint Management 雲端服務入侵不是同一事件。</p>
+<p class="media-credit">The Hacker News</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s5">
+<img src="assets/s5.jpg" alt="The Hacker News" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">The Hacker News</p>
+<h3><a href="https://thehackernews.com/2026/12/ubiquiti-patches-critical.html" rel="noopener noreferrer" target="_blank">Ubiquiti 修補 UniFi OS 十個漏洞，包括可能繞過認證的嚴重漏洞，暫未見野外利用證據</a></h3>
+<p class="summary">The Hacker News 報道，UniFi 發布安全更新，修補 UniFi OS 的十個漏洞，其中包括可能暴露敏感資料或繞過認證的嚴重漏洞。其中 CVE-2026-162355 的 CVSS 評分為 9.6，報道指具網絡存取和低權限的攻擊者可能藉此取得敏感資料，並用於未經授權更改外部目錄中的用戶帳戶。報道稱目前沒有證據顯示這些漏洞已在野外被利用，但建議用戶套用更新。</p>
+<p class="media-credit">The Hacker News</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s6">
+<img src="assets/s6.jpg" alt="The Hacker News" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">The Hacker News</p>
+<h3><a href="https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html" rel="noopener noreferrer" target="_blank">CISA 把 GLPI、CAREL 和 Nu.Validator 的四個正被利用漏洞加入已知被利用目錄</a></h3>
+<p class="summary">The Hacker News 報道，美國網絡安全和基礎設施安全局星期二把四個漏洞加入已知被利用漏洞目錄，涉及 Teclib GLPI、pluginsGLPI、CAREL boss supervisors 和 Nu.Validator，理由是有證據顯示正被積極利用。報道指，目前不清楚 CVE-2020-15175 或 CVE-2026-52728 在野外如何被利用，也不知道幕後是誰。CISA 稱，CVE-2026-52728 曾被觀察到與另一個授權弱點串連，以實現未經認證的遠端程式碼執行。</p>
+<p class="media-credit">The Hacker News</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s7">
+<img src="assets/h7.jpg" alt="Yahoo News UK；原圖註 Getty Images" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Yahoo News UK；據 The Telegraph</p>
+<h3><a href="https://uk.news.yahoo.com/tui-customers-warned-passport-details-204026982.html" rel="noopener noreferrer" target="_blank">TUI Airways 警告客戶護照和付款資料可能在經外部供應商進入的網絡攻擊中被存取</a></h3>
+<p class="summary">Yahoo News UK 轉載《每日電訊報》：TUI Airways 警告客戶，護照資料、銀行資料和付款資料可能在網絡攻擊中被存取。公司在電郵中稱，二零二六年十二月六日至十一日期間，未經授權的第三方透過用於管理航班預訂的外部供應商，進入航班預訂系統，取得預訂和乘客資料，包括護照號碼、到期日和出生日期。公司提醒客戶留意不明付款，並稱已通知當局和引入獨立網絡安全專家。英國 Google Trends 當日出現 tui data breach。</p>
+<p class="media-credit">Yahoo News UK；原圖註 Getty Images</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s8">
+<img src="assets/s8.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">BleepingComputer</p>
+<h3><a href="https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/" rel="noopener noreferrer" target="_blank">Coinbase 稱聖誕日事件損失八千七百五十萬美元公司資金，客戶資金未受影響</a></h3>
+<p class="summary">BleepingComputer 報道，Coinbase 表示聖誕日加密貨幣盜竊事件沒有影響客戶資金。公司早前稱，攻擊者利用處理 Solana 存款的漏洞，誘使平台為五十四個帳戶記入數百筆虛假存款，並偷走八千七百五十萬美元公司資金，約相當於截至二零二六年九月三十日所報八十六億美元現金及現金等價物的百分之一。公司稱沒有未經授權進入 Coinbase 系統，已阻止進行中的攻擊、封鎖相關帳戶並修正漏洞。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s9">
+<img src="assets/s9.jpg" alt="The Hacker News" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">The Hacker News</p>
+<h3><a href="https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html" rel="noopener noreferrer" target="_blank">macOS 竊密程式 RPG Stealer 偽裝成 Chrome 更新，可竊取密碼和 AI 編程工具憑證</a></h3>
+<p class="summary">The Hacker News 報道，Jamf Threat Labs 披露新的 macOS 資料竊取程式 RPG Stealer，它偽裝成 Google Chrome 更新，可竊取瀏覽器密碼、加密貨幣錢包資料，以及 Claude Code、Codex 和 GitHub Copilot 等 AI 編程工具的憑證。攻擊以 ClickFix 誘餌開始，用戶被騙在終端機執行 curl 命令。報道指載入程式帶有有效的 Apple Developer ID 簽署，Apple 在責任披露後已撤銷該開發者識別。它還能複製已登入的瀏覽器設定檔，讓操作者在畫面上看不到視窗的情況下使用受害者的登入狀態。</p>
+<p class="media-credit">The Hacker News</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s10">
+<img src="assets/s10.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">BleepingComputer</p>
+<h3><a href="https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/" rel="noopener noreferrer" target="_blank">假冒 IT 支援攻擊約八十分鐘內從單一機構外傳超過四十三 GB 資料</a></h3>
+<p class="summary">BleepingComputer 報道，Palo Alto Networks 旗下 Unit 42 觀察到，攻擊者在假冒 IT 支援行動中使用 SynkLoader 惡意程式變種，約八十分鐘內從單一機構外傳超過四十三 GB 資料。攻擊者透過外部聊天和語音通話接觸員工，誘使他們運行遠端支援工具、惡意載荷和 shell 命令。研究人員在十一月二十日至十二月十日期間觀察到這些活動。目前不清楚有多少機構受這場社交工程行動影響。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s11">
+<img src="assets/s11.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">BleepingComputer</p>
+<h3><a href="https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/" rel="noopener noreferrer" target="_blank">Princess Cruises 釣魚電郵使用真實客戶預訂資料，誘使收件人更新付款方式</a></h3>
+<p class="summary">BleepingComputer 報道，Princess Cruises 客戶正被釣魚電郵針對。這些電郵使用真實的預訂資料和公司相關地址，誘使收件人交出信用卡資料。活動於十二月二十七日開始，多名客戶稱收到警告，指除非更新付款資料，否則郵輪預訂會被取消。電郵包含客戶全名、預訂編號、航行日期、艙房號碼、旅客人數和航程費用。點擊更新付款方式後，會被帶到仿冒網站 princesscruises-booking[.]com。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="資安與基礎設施熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#s1">s1 美國五個聯邦機構警告 AI 實驗室的數學發現危及部分傳統公鑰密碼，呼籲加快轉向後量子密碼</a></li>
+<li><span class="idx">2</span><span class="heat">B</span><a href="#s2">s2 Apache 軟件基金會披露經公開 Syncope 示範實例進入的入侵，稱尚未發現原始碼或發行版本外洩證據</a></li>
+<li><span class="idx">3</span><span class="heat">B</span><a href="#s3">s3 竊密程式 P7 把命令伺服器名單藏在品牌標誌像素中，據報感染超過九十個國家和地區的數千部 iPhone</a></li>
+<li><span class="idx">4</span><span class="heat">B</span><a href="#s4">s4 攻擊者利用已修補的 Citrix NetScaler 認證繞過漏洞，據報從九十四個端點取得工作階段</a></li>
+<li><span class="idx">5</span><span class="heat">B</span><a href="#s5">s5 Ubiquiti 修補 UniFi OS 十個漏洞，包括可能繞過認證的嚴重漏洞，暫未見野外利用證據</a></li>
+<li><span class="idx">6</span><span class="heat">B</span><a href="#s6">s6 CISA 把 GLPI、CAREL 和 Nu.Validator 的四個正被利用漏洞加入已知被利用目錄</a></li>
+<li><span class="idx">7</span><span class="heat">B</span><a href="#s7">s7 TUI Airways 警告客戶護照和付款資料可能在經外部供應商進入的網絡攻擊中被存取</a></li>
+<li><span class="idx">8</span><span class="heat">B</span><a href="#s8">s8 Coinbase 稱聖誕日事件損失八千七百五十萬美元公司資金，客戶資金未受影響</a></li>
+<li><span class="idx">9</span><span class="heat">C</span><a href="#s9">s9 macOS 竊密程式 RPG Stealer 偽裝成 Chrome 更新，可竊取密碼和 AI 編程工具憑證</a></li>
+<li><span class="idx">10</span><span class="heat">C</span><a href="#s10">s10 假冒 IT 支援攻擊約八十分鐘內從單一機構外傳超過四十三 GB 資料</a></li>
+<li><span class="idx">11</span><span class="heat">C</span><a href="#s11">s11 Princess Cruises 釣魚電郵使用真實客戶預訂資料，誘使收件人更新付款方式</a></li>
+</ol></aside>
+</div>
+<div id="product" class="cat-block">
+<h3 class="cat-head">消費電子／平台</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="p1">
+<img src="assets/f1.webp" alt="The Verge" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">The Verge</p>
+<h3><a href="https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature" rel="noopener noreferrer" target="_blank">Google 將於一月三十一日自動移除 Pixel 10 和 Pixel 11 上的 Camera Coach</a></h3>
+<p class="summary">The Verge 報道，Google 將撤下 Pixel 10 去年推出的 Camera Coach。發給 Pixel 用戶的電郵稱，二零二七年一月三十一日起，Pixel 10 和 Pixel 11 系列的相機應用將不再提供這項功能，屆時會自動移除，既有照片和影片不受影響。這是繼去年九月撤下 Daily Hub 之後，第二個被撤回的 Pixel 10 首發 AI 功能。給用戶的電郵沒有說明原因。Google 向 Android Authority 表示，原因是使用有限。</p>
+<p class="media-credit">The Verge</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="p2">
+<img src="assets/h8.jpg" alt="同類相關圖，非該則新聞原圖。Android Authority" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Android Authority；並參 Withings 支援論壇</p>
+<h3><a href="https://www.androidauthority.com/withings-grapheneos-3751112/" rel="noopener noreferrer" target="_blank">後續：Withings 道歉並撤回令 GrapheneOS 用戶無法連接裝置的應用改動，修正預計下週推出</a></h3>
+<p class="summary">後續。Android Authority 報道，Withings 將撤回一項令 GrapheneOS 等自訂 ROM 用戶無法連接裝置的 Android 應用改動，並已道歉。該改動執行 Google Play Integrity 檢查，阻擋非官方 Android 分支連接已購買的手錶和磅。Withings 客戶服務在支援論壇寫道，計劃於一月四日星期一推出的 27.01 版會恢復以往的存取方式，並會逐步推出。本報昨日報道的是該應用改用 Play Integrity 後，GrapheneOS 用戶無法連接裝置。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。Android Authority</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="p3">
+<img src="assets/h2.jpg" alt="Engadget" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">The Verge</p>
+<h3><a href="https://www.theverge.com/tech/1063552/snapchat-child-safety-lawsuit-settlement" rel="noopener noreferrer" target="_blank">Snap 同意就兒童安全訴訟支付至少三億五千萬美元，並為青少年加入每日九十分鐘時限</a></h3>
+<p class="summary">The Verge 報道，Snapchat 與美國多州達成兒童安全和解。公司稱將向參與訴訟的三十九州和領地支付三億五千萬美元；若更多州加入，金額可達五億美元。和解要求為十三至十七歲用戶加入每日九十分鐘時限，並有夜間限制、算法資訊流控制和年齡核驗。九十分鐘時限不適用於超過二十二分鐘的長影片、訊息、Snap Map 位置和設定。相關改動須待法院批准後才在美國推出。</p>
+<p class="media-credit">Engadget</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="p4">
+<img src="assets/p4.jpg" alt="同類相關圖，非該則新聞原圖。Android Authority" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Android Authority</p>
+<h3><a href="https://www.androidauthority.com/android-quantum-resistant-encryption-update-3750818/" rel="noopener noreferrer" target="_blank">Google 將在一月透過系統更新，為 Android 12 或更新版本的應用連線加入抗量子加密</a></h3>
+<p class="summary">Android Authority 報道，Google 確認計劃在二零二七年一月透過 Google Play 系統更新，為應用連線推出抗量子加密。升級將覆蓋運行 Android 12 或更新版本的受支援裝置，不只限於 Android 18。用戶無需更改設定，但保護取決於應用和伺服器是否兼容。報道指，Google 會把結合傳統密碼和抗量子密碼的混合機制，作為建立安全應用連線的首選。Chrome 和 Android System WebView 已提供類似保護。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。Android Authority</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="p5">
+<img src="assets/p5.webp" alt="同類相關圖，非該則新聞原圖。9to5Mac" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">9to5Mac</p>
+<h3><a href="https://9to5mac.com/2026/12/30/imessage-security-nsa-ai-warning/" rel="noopener noreferrer" target="_blank">美國推動後量子密碼之際，iMessage 仍同時使用 P-256 和既有的 PQ3 後量子加密</a></h3>
+<p class="summary">9to5Mac 報道，Apple 和另外七家科技公司本月較早時支持美國加快轉向後量子密碼的推動。當時美國政府表示，美國 AI 實驗室的發現並未對相關密碼構成立即而廣泛的威脅。最新聯合聲明則要求立即處理 DSA、已棄用的 Diffie-Hellman 群組和配對型橢圓曲線密碼，並敦促企業盡快離開 P-256 和 Ed25519 等曲線。Apple 在二零二四年隨 iOS 17.4 為 iMessage 加入後量子加密，稱為 PQ3；其技術說明描述 P-256 的兩種用途。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。9to5Mac</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="p6">
+<img class="logo-dark-bg" src="assets/h4.webp" alt="同類相關圖，非該則新聞原圖。Ladybird" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">Ladybird</p>
+<h3><a href="https://ladybird.org/posts/windows-alpha/" rel="noopener noreferrer" target="_blank">Ladybird 推出 Windows alpha，與 macOS 和 Linux 使用同一引擎</a></h3>
+<p class="summary">Ladybird 項目宣佈，Windows 版 alpha 現已推出，起始版本為 2026.53.0，與 macOS 和 Linux 使用同一引擎。項目稱原本打算更晚才推出 Windows 版，因許多人要求而提前。這是原生 Windows 版本，以 Direct3D 繪製頁面，用 GPU 解碼影片，並在沙箱中運行網頁內容。目前只支援 x64 電腦。項目稱 Windows 版是三個平台中最年輕的，預期會有另外兩個平台沒有的錯誤，也不對 alpha 的安全性作出承諾。這則消息在 Hacker News 頭版約八百二十點。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。Ladybird</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="消費電子／平台熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#p3">p3 Snap 同意就兒童安全訴訟支付至少三億五千萬美元，並為青少年加入每日九十分鐘時限</a></li>
+<li><span class="idx">2</span><span class="heat">A</span><a href="#p6">p6 Ladybird 推出 Windows alpha，與 macOS 和 Linux 使用同一引擎</a></li>
+<li><span class="idx">3</span><span class="heat">B</span><a href="#p1">p1 Google 將於一月三十一日自動移除 Pixel 10 和 Pixel 11 上的 Camera Coach</a></li>
+<li><span class="idx">4</span><span class="heat">B</span><a href="#p2">p2 後續：Withings 道歉並撤回令 GrapheneOS 用戶無法連接裝置的應用改動，修正預計下週推出</a></li>
+<li><span class="idx">5</span><span class="heat">B</span><a href="#p4">p4 Google 將在一月透過系統更新，為 Android 12 或更新版本的應用連線加入抗量子加密</a></li>
+<li><span class="idx">6</span><span class="heat">C</span><a href="#p5">p5 美國推動後量子密碼之際，iMessage 仍同時使用 P-256 和既有的 PQ3 後量子加密</a></li>
+</ol></aside>
+</div>
+<div id="chips" class="cat-block">
+<h3 class="cat-head">晶片／硬體／地緣</h3>
+<div class="mosaic">
+<article class="mosaic-card wide reveal" id="y1">
+<img src="assets/f2.jpg" alt="Tom&#x27;s Hardware" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Tom&#x27;s Hardware；據 Financial Times</p>
+<h3><a href="https://www.tomshardware.com/tech-industry/policy/chinese-chip-smuggler-builds-legitimate-data-center-business-while-selling-usd400-million-worth-of-banned-b200-chips-increasingly-common-scheme-gives-front-companies-financing-and-political-backing-to-buy-substantial-quantity-of-ai-chips" rel="noopener noreferrer" target="_blank">報道指 Gate of the Era 在經營合法資料中心業務的同時，涉及出售受禁 Nvidia B200 機架</a></h3>
+<p class="summary">Tom&#x27;s Hardware 轉述金融時報：中國資料中心公司 Gate of the Era 據報在有合法業務的同時涉及 AI 晶片走私。該公司二零二四年與蕪湖地方政府簽下約六億七千一百萬美元協議，營運當地資料中心。報道指其出售數百座各配八顆 B200 的機架，估計收入四億美元。公司否認出售過 Nvidia B200。報道又指，中國國內當局把美國出口管制視為治外法權式越界，這令兼營合法業務的公司較易取得大規模走私所需融資。</p>
+<p class="media-credit">Tom&#x27;s Hardware</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="y2">
+<img src="assets/y2.jpg" alt="Bloomberg" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Bloomberg</p>
+<h3><a href="https://www.bloomberg.com/news/articles/2026-12-30/china-set-to-start-with-measured-retaliation-over-us-chip-curbs" rel="noopener noreferrer" target="_blank">Bloomberg：美國晶片限制週末生效後，中國可能先作有限度報復並保留更大反制</a></h3>
+<p class="summary">Bloomberg 十二月三十日報道，據中國政府研究人員和顧問，當全面的美國晶片限制在本週末生效時，中國可能先採取小步驟報復，並把更大的反制措施留作後備。報道指，特朗普表示不會阻止限制中國取得先進 AI 半導體和晶片製造設備的措施後，這些措施將於一月二日成為法律。分階段推出，以及執行力度仍有疑問，似乎讓中國官員在未來數月有空間調整回應。</p>
+<p class="media-credit">Bloomberg</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="y3">
+<img src="assets/y3.jpg" alt="Tom&#x27;s Hardware" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Tom&#x27;s Hardware</p>
+<h3><a href="https://www.tomshardware.com/pc-components/liquid-cooling/broadcoms-upcoming-ai-chip-packages-to-consume-3-000w-ai-xpus-pack-6-000-mm2-of-stacked-silicon-and-12-hbm-stacks-frores-multistage-liquidjet-coldplates-step-in-to-cool-extreme-hotspots" rel="noopener noreferrer" target="_blank">Broadcom 即將推出的 AI 晶片封裝功耗超過三千瓦，Frore 為其開發定制液冷冷板</a></h3>
+<p class="summary">Tom&#x27;s Hardware 報道，Broadcom 與 Frore Systems 合作開發定制 LiquidJet 冷板，目標是從 Broadcom 下一代 3.5D XDSiP 帶走最多三千瓦熱量。報道指這款即將推出的 XPU 功耗超過三千瓦，計算晶粒熱點的熱流密度超過每平方厘米四百瓦，HBM 堆疊則超過每平方厘米一百瓦。該封裝結合台積電 CoWoS-L，最多整合六千平方毫米堆疊矽和十二個 HBM 堆疊。報道估算，一個裝有七十二顆這類 XPU 的機架，僅加速器功耗就超過二百一十六千瓦。</p>
+<p class="media-credit">Tom&#x27;s Hardware</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="y4">
+<img src="assets/y4.jpg" alt="Tom&#x27;s Hardware" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Tom&#x27;s Hardware</p>
+<h3><a href="https://www.tomshardware.com/pc-components/dram/chinas-innosilicon-demos-shipping-dram-on-logic-chip-with-32-tb-s-of-bandwidth-matches-16-stacks-of-hbm4-mystery-client-and-application-kept-under-wraps" rel="noopener noreferrer" target="_blank">Innosilicon 展示已出貨的 DRAM-on-Logic 晶片，稱記憶體頻寬最高每秒三十二 TB</a></h3>
+<p class="summary">Tom&#x27;s Hardware 報道，中國半導體 IP 和處理器開發商 Innosilicon 在慕尼黑的台積電 OIP 生態系工作坊，展示看來是業界首批商業化 DRAM-on-Logic 實現之一。該處理器的記憶體頻寬最高達每秒三十二 TB，報道稱可與十六個 HBM4 堆疊相比。公司告訴報道，展出的是實際產品，而不只是技術展示，但沒有披露處理器具體用途或訂購客戶。</p>
+<p class="media-credit">Tom&#x27;s Hardware</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="y5">
+<img src="assets/y5.webp" alt="南華早報" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">南華早報</p>
+<h3><a href="https://www.scmp.com/tech/article/3379754/annual-letter-huawei-vows-bet-big-ai-computing-infrastructure-next-year" rel="noopener noreferrer" target="_blank">華為輪值董事長在年度信中表示，明年將把有限資源集中於 AI 算力基礎設施</a></h3>
+<p class="summary">南華早報報道，華為輪值董事長徐直軍在星期三網上發布的年度新年信中表示，公司明年會把有限資源集中在人工智能工廠、解決供應瓶頸，以及把握算力基礎設施建設潮。他寫道，算力基礎設施將是公司確定而巨大的機會，二零二七年對未來發展至關重要。他又表示，要讓 AI 優先事項獲得充分資金，意味在需要時縮減或退出部分非核心業務。</p>
+<p class="media-credit">南華早報</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="y6">
+<img src="assets/y6.jpg" alt="Tom&#x27;s Hardware" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">Tom&#x27;s Hardware</p>
+<h3><a href="https://www.tomshardware.com/pc-components/gpus/early-moore-threads-s180-rt-performance-falls-short-of-its-paper-potential-new-chinese-flagship-card-trades-blows-with-the-rtx-5060-in-ray-traced-3dmark-speed-way-test" rel="noopener noreferrer" target="_blank">後續：早期測試指 Moore Threads S180 的光線追蹤表現接近 RTX 5060，而非紙面規格暗示的 RTX 5080</a></h3>
+<p class="summary">後續。Tom&#x27;s Hardware 報道，Moore Threads S180 在 X 用戶 HXL 分享的 3DMark Speed Way 光線追蹤測試中得分 3462，約每秒 34.62 幀。報道指 RTX 5080 在同一測試得分 9071，RTX 5060 為 3525，AMD RX 9070 XT 為 6364。S180 的早期光線追蹤表現因此接近 RTX 5060，而不是紙面規格所暗示的 RTX 5080 級。報道提醒，單一基準的低分可能有多種原因，應大幅保留看待。本報昨日報道的是公司展示的規格和自家吞吐說法。</p>
+<p class="media-credit">Tom&#x27;s Hardware</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="y7">
+<img src="assets/y7.png" alt="Tom&#x27;s Hardware" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">Tom&#x27;s Hardware</p>
+<h3><a href="https://www.tomshardware.com/tech-industry/data-centers/residents-of-virginia-suburb-sue-vantage-data-centers-for-noisy-gas-turbines-plaintiffs-invoke-federal-rico-laws-claim-pattern-of-deception" rel="noopener noreferrer" target="_blank">維珍尼亞居民以聯邦反敲詐勒索法起訴 Vantage Data Centers，指其隱瞞現場發電機和燃氣輪機</a></h3>
+<p class="summary">Tom&#x27;s Hardware 報道，維珍尼亞州郊區居民依據聯邦反敲詐勒索法起訴 Vantage Data Centers，指其現場燃氣輪機噪音嚴重。五十九頁的訴狀稱，公司隱瞞四十多台柴油發電機和八台燃氣輪機。原告稱，若 Vantage 不自備電力，其 VA2 場址將要延遲數年。Vantage 表示遵守適用法規。報道指，即使法院不處理這項 RICO 申索，案件仍可能僅按噪音投訴繼續。</p>
+<p class="media-credit">Tom&#x27;s Hardware</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="晶片／硬體／地緣熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">B</span><a href="#y1">y1 報道指 Gate of the Era 在經營合法資料中心業務的同時，涉及出售受禁 Nvidia B200 機架</a></li>
+<li><span class="idx">2</span><span class="heat">B</span><a href="#y2">y2 Bloomberg：美國晶片限制週末生效後，中國可能先作有限度報復並保留更大反制</a></li>
+<li><span class="idx">3</span><span class="heat">B</span><a href="#y3">y3 Broadcom 即將推出的 AI 晶片封裝功耗超過三千瓦，Frore 為其開發定制液冷冷板</a></li>
+<li><span class="idx">4</span><span class="heat">B</span><a href="#y4">y4 Innosilicon 展示已出貨的 DRAM-on-Logic 晶片，稱記憶體頻寬最高每秒三十二 TB</a></li>
+<li><span class="idx">5</span><span class="heat">B</span><a href="#y5">y5 華為輪值董事長在年度信中表示，明年將把有限資源集中於 AI 算力基礎設施</a></li>
+<li><span class="idx">6</span><span class="heat">C</span><a href="#y6">y6 後續：早期測試指 Moore Threads S180 的光線追蹤表現接近 RTX 5060，而非紙面規格暗示的 RTX 5080</a></li>
+<li><span class="idx">7</span><span class="heat">C</span><a href="#y7">y7 維珍尼亞居民以聯邦反敲詐勒索法起訴 Vantage Data Centers，指其隱瞞現場發電機和燃氣輪機</a></li>
+</ol></aside>
+</div>
+<div id="policy" class="cat-block">
+<h3 class="cat-head">政策／監管</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="g1">
+<img src="assets/h2.jpg" alt="Engadget" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">The Verge</p>
+<h3><a href="https://www.theverge.com/tech/1063552/snapchat-child-safety-lawsuit-settlement" rel="noopener noreferrer" target="_blank">Snap 同意就兒童安全訴訟支付至少三億五千萬美元，並為青少年加入每日九十分鐘時限</a></h3>
+<p class="summary">The Verge 報道，Snapchat 與美國多州達成兒童安全和解。公司稱將向參與訴訟的三十九州和領地支付三億五千萬美元；若更多州加入，金額可達五億美元。和解要求為十三至十七歲用戶加入每日九十分鐘時限，並有夜間限制、算法資訊流控制和年齡核驗。九十分鐘時限不適用於超過二十二分鐘的長影片、訊息、Snap Map 位置和設定。相關改動須待法院批准後才在美國推出。</p>
+<p class="media-credit">Engadget</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="g2">
+<img src="assets/f3.webp" alt="9to5Mac" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">9to5Mac；據 Fortune</p>
+<h3><a href="https://9to5mac.com/2026/12/30/mozilla-says-europes-dma-helped-firefox-gain-8-million-users/" rel="noopener noreferrer" target="_blank">Mozilla 行政總裁稱歐盟《數字市場法》幫助 Firefox 增加超過八百萬用戶</a></h3>
+<p class="summary">9to5Mac 報道，Mozilla 行政總裁 Anthony Enzor-DeMeo 接受 Fortune 訪問時表示，歐盟《數字市場法》幫助 Firefox 增加超過八百萬用戶。為符合該法，Apple 在歐盟加入瀏覽器選擇畫面，要求被指定為看門人的瀏覽器服務提示用戶從包括競爭對手的列表中選擇預設瀏覽器。報道引述，Firefox 在歐洲的瀏覽器市場份額為百分之五，在美國為百分之三。Apple 正就歐盟一筆五億歐元罰款提出上訴。</p>
+<p class="media-credit">9to5Mac</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="g3">
+<img src="assets/h5.jpg" alt="同類相關圖，非該則新聞原圖。Ars Technica" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">The Washington Post</p>
+<h3><a href="https://www.washingtonpost.com/nation/2026/12/30/california-is-giving-customers-right-speak-human/" rel="noopener noreferrer" target="_blank">華盛頓郵報：加州一月一日起讓大型公司客戶有權要求與真人客服對話</a></h3>
+<p class="summary">《華盛頓郵報》十二月三十日報道，加州已制定一項被稱為全美首例的法律，針對政客所稱的客服「厄運循環」和聊天機械人困局。報道指，由一月一日起，大型公司的客戶將有權要求與真人對話。報道引述州參議院委員會備忘錄稱，生成式 AI 聊天機械人日益普遍，而且人人都討厭它們。這則報道同日登上 Hacker News 頭版，約五百點。法律在較早時候已簽署，今次報道的時間點是生效前夕。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。Ars Technica</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="g4">
+<img src="assets/g4.webp" alt="同類相關圖，非該則新聞原圖。9to5Mac" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">9to5Mac</p>
+<h3><a href="https://9to5mac.com/2026/12/29/apple-account-age-requirement-california/" rel="noopener noreferrer" target="_blank">Apple 開始要求十二月二十九日或之後在加州建立的新帳戶，確認年齡後才能取得十八歲以上應用</a></h3>
+<p class="summary">9to5Mac 報道，Apple 發布支援文件，說明加州新 Apple 帳戶的年齡確認要求，並稱變更當日生效。這些要求適用於二零二六年十二月二十九日或之後在加州建立的新 Apple 帳戶。加州法律正式生效日是二零二七年一月一日。成年人須確認年滿十八歲，才能下載或購買年齡分級為十八歲以上的應用。Apple 又稱，若開發者為遵守當地法律而要求，年齡範圍總會與開發者分享，而且無法關閉。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。9to5Mac</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="g5">
+<img src="assets/y2.jpg" alt="Bloomberg" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Bloomberg</p>
+<h3><a href="https://www.bloomberg.com/news/articles/2026-12-30/china-set-to-start-with-measured-retaliation-over-us-chip-curbs" rel="noopener noreferrer" target="_blank">Bloomberg：美國晶片限制週末生效後，中國可能先作有限度報復並保留更大反制</a></h3>
+<p class="summary">Bloomberg 十二月三十日報道，據中國政府研究人員和顧問，當全面的美國晶片限制在本週末生效時，中國可能先採取小步驟報復，並把更大的反制措施留作後備。報道指，特朗普表示不會阻止限制中國取得先進 AI 半導體和晶片製造設備的措施後，這些措施將於一月二日成為法律。分階段推出，以及執行力度仍有疑問，似乎讓中國官員在未來數月有空間調整回應。</p>
+<p class="media-credit">Bloomberg</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="g6">
+<img src="assets/h3.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">BleepingComputer</p>
+<h3><a href="https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/" rel="noopener noreferrer" target="_blank">美國五個聯邦機構警告 AI 實驗室的數學發現危及部分傳統公鑰密碼，呼籲加快轉向後量子密碼</a></h3>
+<p class="summary">BleepingComputer 報道，美國五個聯邦機構星期三發表聯合聲明，指 AI 實驗室分享的新發現對部分傳統公鑰密碼構成風險，並呼籲加快轉向後量子密碼。聲明點名應加快替換的算法，包括已棄用的 Diffie-Hellman 群組，以及 P-384 和 P-521 以外的素數域橢圓曲線，例如 P-256 和 Ed25519。機構稱 DSA、已棄用的 Diffie-Hellman 群組和配對型密碼最脆弱，應立即緩解。橢圓曲線的影響面最廣，因為 P-256 支撐許多 TLS 連線和數碼證書。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="政策／監管熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#g1">g1 Snap 同意就兒童安全訴訟支付至少三億五千萬美元，並為青少年加入每日九十分鐘時限</a></li>
+<li><span class="idx">2</span><span class="heat">A</span><a href="#g3">g3 華盛頓郵報：加州一月一日起讓大型公司客戶有權要求與真人客服對話</a></li>
+<li><span class="idx">3</span><span class="heat">A</span><a href="#g6">g6 美國五個聯邦機構警告 AI 實驗室的數學發現危及部分傳統公鑰密碼，呼籲加快轉向後量子密碼</a></li>
+<li><span class="idx">4</span><span class="heat">B</span><a href="#g2">g2 Mozilla 行政總裁稱歐盟《數字市場法》幫助 Firefox 增加超過八百萬用戶</a></li>
+<li><span class="idx">5</span><span class="heat">B</span><a href="#g4">g4 Apple 開始要求十二月二十九日或之後在加州建立的新帳戶，確認年齡後才能取得十八歲以上應用</a></li>
+<li><span class="idx">6</span><span class="heat">B</span><a href="#g5">g5 Bloomberg：美國晶片限制週末生效後，中國可能先作有限度報復並保留更大反制</a></li>
+</ol></aside>
+</div>
+<div id="opensource" class="cat-block">
+<h3 class="cat-head">開源／開發</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="o1">
+<img class="logo-dark-bg" src="assets/h4.webp" alt="同類相關圖，非該則新聞原圖。Ladybird" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">Ladybird</p>
+<h3><a href="https://ladybird.org/posts/windows-alpha/" rel="noopener noreferrer" target="_blank">Ladybird 推出 Windows alpha，與 macOS 和 Linux 使用同一引擎</a></h3>
+<p class="summary">Ladybird 項目宣佈，Windows 版 alpha 現已推出，起始版本為 2026.53.0，與 macOS 和 Linux 使用同一引擎。項目稱原本打算更晚才推出 Windows 版，因許多人要求而提前。這是原生 Windows 版本，以 Direct3D 繪製頁面，用 GPU 解碼影片，並在沙箱中運行網頁內容。目前只支援 x64 電腦。項目稱 Windows 版是三個平台中最年輕的，預期會有另外兩個平台沒有的錯誤，也不對 alpha 的安全性作出承諾。這則消息在 Hacker News 頭版約八百二十點。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。Ladybird</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="o2">
+<img src="assets/s2.jpg" alt="BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">BleepingComputer</p>
+<h3><a href="https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/" rel="noopener noreferrer" target="_blank">Apache 軟件基金會披露經公開 Syncope 示範實例進入的入侵，稱尚未發現原始碼或發行版本外洩證據</a></h3>
+<p class="summary">BleepingComputer 報道，Apache 軟件基金會披露十二月初的安全入侵。基金會稱，十二月八日發現內部基礎設施部分遭到未經授權存取，調查追溯到一個公開的 Apache Syncope 示範實例，該實例提供了測試用的管理員憑證。存取範圍包括一些內部系統，以及存放在那裏的備份和憑證。基金會表示已更換可能外洩的憑證，示範實例已離線。基金會尚未發現任何 Apache 項目的原始碼或發行版本在事件中外洩的證據。</p>
+<p class="media-credit">BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="o3">
+<img src="assets/o3.jpg" alt="The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">The Register</p>
+<h3><a href="https://www.theregister.com/networks/2026/12/30/freenet-a-decentralized-web-alternative-goes-10-without-flagship-privacy-guarantee/5318588" rel="noopener noreferrer" target="_blank">Freenet 在開發二十七年後發布 1.0，但已不再提供最初承諾的內建匿名</a></h3>
+<p class="summary">The Register 報道，Freenet 在開發開始二十七年後，於聖誕日發布 1.0，作為經過一年實際測試後的向後兼容里程碑。Freenet 是點對點網絡，每個用戶電腦作為節點轉送流量，不需要網頁伺服器。報道指，1.0 的設計與最初構想大不相同，雖然仍是去中心化的網絡替代方案。建立在 Freenet 上的目錄 Atlas 包含超過一百八十個應用和網站。它缺少內建匿名，而這曾是項目最初承諾的主要功能之一。</p>
+<p class="media-credit">The Register</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="o4">
+<img src="assets/o4.jpg" alt="The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">The Register</p>
+<h3><a href="https://www.theregister.com/databases/2026/12/30/mariadb-welcomes-ai-assisted-contributions-but-wants-humans-accountable/5317036" rel="noopener noreferrer" target="_blank">MariaDB 歡迎 AI 輔助貢獻，但要求人類貢獻者對程式碼及其來源負責</a></h3>
+<p class="summary">The Register 報道，MariaDB 基金會歡迎 AI 輔助貢獻，但要求人類對程式碼負責。行政總裁 Anna Widenius 表示，過去一年來自基金會或公司以外的外部貢獻是前所未見的多，原因包括 AI 令人寫更多程式碼，以及社區和黑客松工作。新的治理政策要求貢獻者為自己的程式碼負責，並檢查其來源。報道指，開源社區正應對 AI 帶來更多品質參差的程式碼。</p>
+<p class="media-credit">The Register</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="o5">
+<img src="assets/h8.jpg" alt="同類相關圖，非該則新聞原圖。Android Authority" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Android Authority</p>
+<h3><a href="https://www.androidauthority.com/withings-grapheneos-3751112/" rel="noopener noreferrer" target="_blank">後續：Withings 道歉並撤回令 GrapheneOS 用戶無法連接裝置的應用改動，修正預計下週推出</a></h3>
+<p class="summary">後續。Android Authority 報道，Withings 將撤回一項令 GrapheneOS 等自訂 ROM 用戶無法連接裝置的 Android 應用改動，並已道歉。該改動執行 Google Play Integrity 檢查，阻擋非官方 Android 分支連接已購買的手錶和磅。Withings 客戶服務在支援論壇寫道，計劃於一月四日星期一推出的 27.01 版會恢復以往的存取方式，並會逐步推出。本報昨日報道的是該應用改用 Play Integrity 後，GrapheneOS 用戶無法連接裝置。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。Android Authority</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="開源／開發熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#o1">o1 Ladybird 推出 Windows alpha，與 macOS 和 Linux 使用同一引擎</a></li>
+<li><span class="idx">2</span><span class="heat">B</span><a href="#o2">o2 Apache 軟件基金會披露經公開 Syncope 示範實例進入的入侵，稱尚未發現原始碼或發行版本外洩證據</a></li>
+<li><span class="idx">3</span><span class="heat">B</span><a href="#o5">o5 後續：Withings 道歉並撤回令 GrapheneOS 用戶無法連接裝置的應用改動，修正預計下週推出</a></li>
+<li><span class="idx">4</span><span class="heat">C</span><a href="#o3">o3 Freenet 在開發二十七年後發布 1.0，但已不再提供最初承諾的內建匿名</a></li>
+<li><span class="idx">5</span><span class="heat">C</span><a href="#o4">o4 MariaDB 歡迎 AI 輔助貢獻，但要求人類貢獻者對程式碼及其來源負責</a></li>
+</ol></aside>
+</div>
+</section>
+</div>
+<p class="site-foot">每日 IT 報 · 二零二六年十二月三十一日　星期四　香港時間<br>資料視覺專題版。星期四稿，數字分源呈現，不合併。</p>
+</main>
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nodes = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    nodes.forEach(function (el) { el.classList.add('is-in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    nodes.forEach(function (el) { io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>

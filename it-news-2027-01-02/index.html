@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plaud 披露資料外洩，稱部分客戶的錄音、轉錄和 AI 摘要曾被未授權者存取；後續：Anthropic 承認曾把 Claude 聊天標題等資料「非故意」送給防詐騙供應商 Sift｜2027年1月2日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #F5F2E8;
+  --ink: #1B263B;
+  --ink-soft: #3A4558;
+  --muted: #6B7280;
+  --line: #D9D4C8;
+  --orange: #F06428;
+  --navy: #1B263B;
+  --gray: #A8ADB8;
+  --gray-light: #C8CDD6;
+  --card: #FFFCF5;
+  --max: 760px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans TC", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--ink); }
+a:hover { color: var(--orange); }
+.wrapper {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+.header { margin-bottom: 2.75rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+.kicker {
+  margin: 0 0 0.85rem;
+  color: var(--orange);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.header h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.85rem, 5vw, 2.55rem);
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.deck {
+  margin: 0 0 1.35rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+.topnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0;
+  align-items: center;
+  font-size: 0.82rem;
+}
+.topnav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  padding: 0.15rem 0.55rem;
+  border-right: 1px solid var(--line);
+}
+.topnav a:last-child { border-right: none; }
+.topnav a:hover { color: var(--orange); }
+
+section {
+  padding: 2.4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+section:last-of-type { border-bottom: none; }
+.section-head {
+  display: flex;
+  gap: 0.85rem;
+  align-items: baseline;
+  margin-bottom: 1.35rem;
+}
+.section-no {
+  color: var(--orange);
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+.section-head h2 {
+  margin: 0;
+  font-size: clamp(1.2rem, 3.2vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.35;
+}
+.intro {
+  margin: 0 0 1.25rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+/* Hero number block */
+.hero {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  margin: 0 0 1.5rem;
+  padding: 1.1rem 0;
+}
+.hero-number {
+  font-family: "Inter", sans-serif;
+  font-size: clamp(3.2rem, 10vw, 4.4rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.hero-number small {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+.hero-number > span {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-left: 0.15rem;
+}
+.hero-copy {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.hero-copy small {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* Case cards */
+.cases {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+  margin: 1.25rem 0 1rem;
+}
+@media (max-width: 680px) {
+  .cases { grid-template-columns: 1fr; }
+  .hero { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+}
+.case {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.05rem 1.1rem;
+}
+.case .state {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+.case .place {
+  margin: 0.15rem 0 0.55rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+.case-num {
+  margin: 0 0 0.55rem;
+  font-family: "Inter", sans-serif;
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--orange);
+  line-height: 1;
+}
+.case-num small {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-right: 0.15rem;
+  color: var(--muted);
+}
+.case p:last-child {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.case strong { color: var(--ink); font-weight: 700; }
+.case-note {
+  margin: 0.55rem 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.case-note a { color: var(--ink-soft); text-underline-offset: 2px; }
+
+/* Charts */
+.two-charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 1.75rem;
+}
+@media (max-width: 640px) {
+  .two-charts { grid-template-columns: 1fr; }
+}
+.chart-title {
+  margin: 0 0 0.7rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.stack {
+  display: flex;
+  width: 100%;
+  height: 2.15rem;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--line);
+}
+.seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  min-width: 0;
+}
+.seg.orange { background: var(--orange); }
+.seg.dark { background: var(--navy); }
+.seg.gray { background: var(--gray); }
+.seg.muted-blue { background: #5C6B82; }
+.seg.pale { background: var(--gray-light); color: var(--ink-soft); }
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  margin-top: 0.65rem;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+.legend i {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 2px;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+}
+.legend i.orange { background: var(--orange); }
+.legend i.dark { background: var(--navy); }
+.legend i.gray { background: var(--gray); }
+.legend i.muted-blue { background: #5C6B82; }
+.legend i.pale { background: var(--gray-light); }
+
+.big-split {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  margin: 0 0 1.35rem;
+}
+.big-percent {
+  font-family: "Inter", sans-serif;
+  font-size: clamp(3rem, 9vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+.big-percent small {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.big-split > p {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+@media (max-width: 520px) {
+  .big-split { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+}
+
+.factor-labels {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+.factor-labels > div {
+  padding-right: 0.4rem;
+  border-right: 1px solid var(--line);
+}
+.factor-labels > div:last-child { border-right: none; }
+.factor-labels strong {
+  display: block;
+  font-family: "Inter", sans-serif;
+  font-size: 1.05rem;
+  color: var(--ink);
+  margin-bottom: 0.15rem;
+}
+@media (max-width: 520px) {
+  .factor-labels { grid-template-columns: 1fr 1fr; }
+  .factor-labels > div:nth-child(2) { border-right: none; }
+}
+
+/* Rank rows */
+.rank-list { margin: 1rem 0 0.5rem; }
+.rank-row {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 32%) 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.rank-row:last-child { border-bottom: none; }
+.rank-row.focus .rank-label { font-weight: 800; color: var(--ink); }
+.rank-row.focus .rank-track::after {
+  background: var(--orange);
+}
+.rank-label {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+.rank-track {
+  position: relative;
+  height: 6px;
+  background: #E6E1D4;
+  border-radius: 999px;
+}
+.rank-track::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--w, 0%);
+  background: var(--navy);
+  border-radius: 999px;
+}
+.rank-track .dot {
+  position: absolute;
+  top: 50%;
+  left: var(--w, 0%);
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--navy);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 1px rgba(27,38,59,0.15);
+}
+.rank-row.focus .dot { background: var(--orange); box-shadow: 0 0 0 1px rgba(240,100,40,0.25); }
+.rank-value {
+  font-family: "Inter", sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  min-width: 2.6rem;
+  text-align: right;
+}
+.scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.35rem;
+  font-size: 0.7rem;
+  color: var(--muted);
+  padding: 0 3.2rem 0 0;
+}
+@media (max-width: 520px) {
+  .rank-row {
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+  }
+  .rank-label { grid-column: 1; }
+  .rank-value { grid-column: 2; grid-row: 1; }
+  .rank-track { grid-column: 1 / -1; }
+  .scale { padding-right: 0; }
+}
+
+.footnote {
+  margin: 0.85rem 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.callout {
+  margin: 1.25rem 0 0;
+  padding: 0.95rem 1.05rem;
+  background: var(--card);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+.callout strong { color: var(--ink); }
+
+.mobile-summary {
+  margin: 0 0 1rem;
+  padding: 0.85rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+.mobile-summary p { margin: 0.35rem 0; }
+.mobile-summary b { font-family: "Inter", "Noto Sans TC", sans-serif; font-weight: 800; }
+
+details.expandable {
+  margin: 0.5rem 0 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  padding: 0.35rem 1rem 1rem;
+}
+details.expandable > summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 0.75rem 0;
+  list-style: none;
+}
+details.expandable > summary::-webkit-details-marker { display: none; }
+details.expandable > summary::before {
+  content: "▾ ";
+  color: var(--orange);
+}
+details.expandable:not([open]) > summary::before { content: "▸ "; }
+.group-title {
+  margin: 1.1rem 0 0.65rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.vote-key { margin-bottom: 0.85rem; }
+.vote-row {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 28%) 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+.row-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.row-label small {
+  display: block;
+  font-weight: 400;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 0.1rem;
+}
+@media (max-width: 520px) {
+  .vote-row { grid-template-columns: 1fr; gap: 0.3rem; }
+}
+
+
+.party-row {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 28%) 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+.party-row.focus .row-label { color: var(--ink); font-weight: 800; }
+.party-row.focus .stack { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 6px; }
+.sort-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.85rem;
+  margin: 0.35rem 0 1rem;
+}
+.sort-row label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+.sorts { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.sorts button {
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.sorts button[aria-pressed="true"] {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+@media (max-width: 520px) {
+  .party-row { grid-template-columns: 1fr; gap: 0.3rem; }
+}
+
+.pending-box {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: rgba(255,255,255,0.35);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.site-foot {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Scroll reveal — minimal */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+/* Section media */
+.section-media { margin: 0 0 1.35rem; }
+.section-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.section-media figcaption,
+.media-credit {
+  margin: 0.45rem 0 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.essay p {
+  margin: 0 0 1rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+.essay p:last-child { margin-bottom: 0; }
+
+/* Layout B — left image, right narrative */
+.layout-b {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: 1.35rem 1.2rem;
+  align-items: start;
+  margin: 0 0 1.25rem;
+}
+.layout-b .section-media {
+  margin: 0;
+  position: sticky;
+  top: 1rem;
+}
+.hero-aside {
+  margin: 0 0 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--line);
+}
+.hero-aside .hero-number { font-size: clamp(2.6rem, 8vw, 3.6rem); }
+.hero-aside .hero-copy { font-size: 0.95rem; font-weight: 600; margin: 0.55rem 0 0; }
+.hero-aside .hero-copy small {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.fact-rail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem 0.75rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fact-rail li {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.75rem 0.85rem;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.fact-rail .n {
+  display: block;
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--ink);
+  letter-spacing: -0.03em;
+  margin-bottom: 0.2rem;
+}
+
+/* Layout B wide — banner image above essay */
+.layout-b-wide .section-media { margin: 0 0 1.35rem; }
+.num-rail {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem 0.65rem;
+  margin: 0 0 1.25rem;
+  padding: 0.95rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.num-rail > div { padding-right: 0.4rem; }
+.num-rail strong {
+  display: block;
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-size: clamp(1.05rem, 3vw, 1.35rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  line-height: 1.15;
+  margin-bottom: 0.25rem;
+}
+.num-rail span {
+  font-size: 0.72rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.term-list {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.term-list li {
+  margin: 0 0 0.55rem;
+  padding: 0.7rem 0.9rem 0.7rem 1rem;
+  background: var(--card);
+  border-left: 3px solid var(--orange);
+  border-radius: 0 8px 8px 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+/* Layout C — quote well + horizontal collage */
+.quote-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1rem;
+  margin: 1.35rem 0 1.25rem;
+}
+.pull-quote {
+  margin: 0;
+  padding: 0.85rem 0 0.85rem 1rem;
+  border-left: 3px solid var(--orange);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.pull-quote.span-2 { grid-column: 1 / -1; }
+.pull-quote cite {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--muted);
+}
+.collage {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 0.85rem;
+  margin: 1.25rem 0 1rem;
+  align-items: stretch;
+}
+.collage-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.collage-card img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border: 0;
+  border-radius: 0;
+}
+.collage-card:nth-child(2) img { height: 190px; }
+.collage-card .pad { padding: 0.85rem 0.95rem 1rem; flex: 1; }
+.collage-card h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.collage-card p {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+/* Layout C mosaic — uneven image cards */
+.mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 0.85rem;
+  margin: 1.25rem 0 1rem;
+  align-items: start;
+}
+.mosaic-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.mosaic-card.wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+}
+.mosaic-card img {
+  display: block;
+  width: 100%;
+  height: 148px;
+  object-fit: cover;
+}
+.mosaic-card:nth-child(even):not(.wide) img { height: 198px; }
+.mosaic-card:nth-child(5n):not(.wide) { margin-top: 1.35rem; }
+.mosaic-card.wide img {
+  height: 100%;
+  min-height: 220px;
+  object-fit: cover;
+}
+.mosaic-card .pad { padding: 0.8rem 0.9rem 1rem; }
+.mosaic-card h3 {
+  margin: 0.3rem 0 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.mosaic-card h3 a { text-decoration: none; }
+.mosaic-card h3 a:hover { color: var(--orange); }
+.mosaic-card .summary {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.mosaic-card .outlet {
+  margin: 0 0 0.15rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.heat {
+  display: inline-block;
+  font-family: "Inter", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.08rem 0.45rem;
+  vertical-align: middle;
+}
+
+@media (max-width: 680px) {
+  .layout-b,
+  .layout-b .section-media { position: static; }
+  .layout-b,
+  .mosaic-card.wide,
+  .collage,
+  .quote-row { grid-template-columns: 1fr; }
+  .mosaic { grid-template-columns: 1fr; }
+  .mosaic-card:nth-child(5n):not(.wide) { margin-top: 0; }
+  .mosaic-card.wide img,
+  .mosaic-card:nth-child(even):not(.wide) img { height: 180px; min-height: 0; }
+  .num-rail { grid-template-columns: 1fr 1fr; }
+  .fact-rail { grid-template-columns: 1fr; }
+  .pull-quote.span-2 { grid-column: auto; }
+}
+
+/* Edition additions: persona, category blocks, heat ranking, layout-c evidence strip */
+.section-head { align-items: flex-start; }
+.section-head .titles { min-width: 0; }
+.persona {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--orange);
+  letter-spacing: 0.02em;
+}
+.section-head .heat { margin-top: 0.4rem; margin-left: auto; flex-shrink: 0; }
+.cat-block {
+  margin: 2.1rem 0 0.4rem;
+  padding-top: 0.4rem;
+}
+.cat-block:first-of-type { margin-top: 0.35rem; }
+.cat-head {
+  margin: 0 0 1rem;
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+.heat-rank {
+  margin: 0.85rem 0 0.25rem;
+  padding: 0.95rem 1.05rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.heat-rank h4 {
+  margin: 0 0 0.55rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+}
+.heat-rank ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.heat-rank li {
+  display: grid;
+  grid-template-columns: 1.5rem auto 1fr;
+  gap: 0.55rem;
+  align-items: center;
+  padding: 0.48rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+.heat-rank li:last-child { border-bottom: none; }
+.heat-rank .idx {
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-weight: 800;
+  color: var(--orange);
+  font-size: 0.85rem;
+}
+.heat-rank a { text-decoration: none; color: var(--ink); }
+.heat-rank a:hover { color: var(--orange); }
+.evidence-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin: 1.25rem 0 1rem;
+}
+.evidence-strip article {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.9rem 1rem 1rem;
+}
+.evidence-strip .label {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+.evidence-strip .n {
+  margin: 0.2rem 0 0.4rem;
+  font-family: "Inter", "Noto Sans TC", sans-serif;
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  line-height: 1;
+}
+.evidence-strip p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+@media (max-width: 680px) {
+  .evidence-strip { grid-template-columns: 1fr; }
+  .section-head .heat { margin-left: 0; }
+}
+
+</style>
+</head>
+<body>
+<main class="wrapper">
+<header class="header">
+<p class="kicker">2027年1月2日 · 星期六科技要聞</p>
+<h1>Plaud 披露資料外洩，稱部分客戶的錄音、轉錄和 AI 摘要曾被未授權者存取；<br>後續：Anthropic 承認曾把 Claude 聊天標題等資料「非故意」送給防詐騙供應商 Sift</h1>
+<p class="deck">Plaud 稱十二月十五日發現雲端儲存有潛在未授權活動，部分客戶的錄音、轉錄和 AI 摘要曾被存取，沒有說明受影響人數。Anthropic 承認曾在兩年多內把 Claude 聊天、專案和 artifact 標題送給 Sift。開發者文章指 Grok／Cursor 會把送到本機模型的提示轉送到自家伺服器。OpenAI 的 Tibo 稱六月引入的錯誤令 Codex 在分析關閉時仍送出本機程式碼變更。Google 上調 Pixel 11 系列售價，最多加 350 美元。</p>
+<nav class="topnav" aria-label="章節導覽">
+<a href="#f1">擺 code 出來</a>
+<a href="#f2">交出去的判斷</a>
+<a href="#f3">價錢跟零件走</a>
+<a href="#f4">四分之一的算力</a>
+<a href="#briefs">其餘精選</a>
+</nav>
+</header>
+<div class="content">
+<section id="f1" class="layout-a">
+<div class="section-head"><span class="section-no">01</span><div class="titles"><h2>擺 code 出來：送到本機模型的提示，被指仍轉回 Grok／Cursor 的伺服器</h2><p class="persona">人物：Linus Torvalds</p></div><span class="heat">B</span></div>
+<div class="hero reveal"><div class="hero-number"><small>反編譯實測</small>仍送出</div><p class="hero-copy">開發者 Austin Theriault 一月一日文章指，最新版本的 Grok／Cursor 命令列工具和編輯器，會把送到本機模型的提示轉送到自家伺服器以產生聊天標題，Cursor 還會一併轉送圖片。<small>awfulaitools.com（開發者 Austin Theriault）；並參 Hacker News 討論、SpaceXSI 消費者服務條款</small></p></div>
+<figure class="section-media reveal">
+<img src="assets/f1.png" alt="awfulaitools.com 文章截圖" loading="lazy" decoding="async">
+<figcaption>awfulaitools.com 文章截圖</figcaption>
+</figure>
+<div class="essay reveal">
+<p>Talk is cheap. Show me the code. 如果一個工具說它在你本機上工作，那就打開它送出去的請求，看看它實際把甚麼送到哪裡。開發者 Austin Theriault 一月一日發表文章，寫明最新版本的 Grok／Cursor 命令列工具和編輯器，會把送到本機模型的提示轉送到它們自己的伺服器，用來產生聊天標題；Cursor 還會一併轉送圖片。他說，預設情況下，這些資料可以被用來訓練。用戶選了本機模型，按他的檢查，內容沒有留在本機。</p>
+<p>封閉客戶端的問題，是用戶只能相信它的說明。Theriault 寫，他檢查了最新版本的反編譯二進位檔，確認這件事發生，並表明不對之前的版本作聲稱。他逐步關掉設定：關掉遙測，資料仍然送出；再關掉自動標題更新和回合摘要，仍然送出；連 SpaceX 的 API 金鑰也拿掉，只留本機供應商的金鑰，資料還是送出。一個開關關掉之後，另一條路還在走。只有看得到程式和流量的人才能發現。</p>
+<p>文章說，第一次載入 Grok Build 時會出現資料分享畫面，不勾選就不能繼續。文章引述說明：關閉 Privacy Mode，程式碼庫資料、提示和編輯器操作等內容可能被用來訓練模型；文章也引述條款第 1.3 節：除非用戶明確同意，否則不會用內容訓練模型。作者說，預設必須同意才能使用，他覺得這算不算同意很奇怪。</p>
+<p>同一天，SpaceXSI 消費者服務條款也在 Hacker News 被翻出來。條款寫，用戶提交內容時，授予 SpaceXSI 不可撤銷、永久、可轉讓、可再授權、免版稅、全球範圍的權利，可用於任何目的。我讀了 spacexsi.com 的條款頁，標示最後更新為二零二六年十月二十七日，確實有這段文字；前文也寫，在法律允許的範圍內，用戶保留對用戶內容的擁有權。這是一項很寬的授權，不是轉走版權。Hacker News 帖文標題寫 SpaceX 取得 Grok 所有輸入的擁有權，評論裡有人指出授權不等於取得版權。但永久、可用於任何目的的授權，已足夠令人重新考慮要不要貼上私人程式碼。</p>
+<p>封閉的客戶端把資料流向藏在二進位檔裡，外人要反編譯、要截請求，才知道本機模型的提示有沒有離開機器。這一次被擺出來的，不是廠商交出的原始碼，而是外人從封閉程式裡拆出來的行為。廠商自己擺出可以檢查的程式碼之前，說明文字只是說明文字。</p>
+</div>
+<div class="cases reveal">
+<article class="case"><p class="state">反編譯二進位檔</p><p class="place">Austin Theriault</p><p class="case-num">四步關閉</p><p>Theriault 檢查最新版本的反編譯二進位檔（不對之前版本作聲稱）：關掉遙測、自動標題更新和回合摘要，連移除 SpaceX API 金鑰只留本機供應商金鑰，資料仍然送出。</p></article>
+<article class="case"><p class="state">首次載入畫面</p><p class="place">Grok Build</p><p class="case-num">預設同意</p><p>文章說第一次載入 Grok Build 時不勾選資料分享就不能繼續；條款第 1.3 節稱除非用戶明確同意否則不會用於訓練，關閉 Privacy Mode 時程式碼庫資料與提示可能被用來訓練。</p></article>
+<article class="case"><p class="state">消費者服務條款</p><p class="place">SpaceXSI</p><p class="case-num">永久授權</p><p>二零二六年十月二十七日更新的條款授予 SpaceXSI 不可撤銷、永久、免版稅、可用於任何目的的權利；前文寫明用戶在法律允許範圍內保留擁有權，授權不等於取得版權。</p></article>
+</div>
+<p class="case-note">來源：<a href="https://awfulaitools.com/blog2" rel="noopener noreferrer" target="_blank">awfulaitools.com</a>（開發者 Austin Theriault）；並參 <a href="https://news.ycombinator.com/item?id=51149357" rel="noopener noreferrer" target="_blank">Hacker News 討論</a>、<a href="https://spacexsi.com/legal/terms-of-service" rel="noopener noreferrer" target="_blank">SpaceXSI 消費者服務條款</a>。圖源：awfulaitools.com 文章截圖</p>
+</section>
+<section id="f2" class="layout-b-section">
+<div class="section-head"><span class="section-no">02</span><div class="titles"><h2>交出去的判斷：買車的人讓 AI 代理替自己議價，拒絕和取捨也一併交了出去</h2><p class="persona">人物：Yuval Noah Harari</p></div><span class="heat">B</span></div>
+<div class="layout-b">
+<figure class="section-media reveal">
+<img src="assets/f2.png" alt="Tom&#x27;s Hardware" loading="lazy" decoding="async">
+<figcaption>Tom&#x27;s Hardware</figcaption>
+</figure>
+<div>
+<div class="essay reveal">
+<p>人把一個決定交出去的時候，通常不會覺得自己交出了判斷，只覺得有一個工具替他做了一件麻煩的事。Tom&#x27;s Hardware 轉述《華爾街日報》：買車的人開始派出 AI 代理，替自己和車行議價。報道說，OpenAI 的 Dots、Meta 的 Muse 和 Grok 這類工具，已經能替人與銷售員談判；CarEdge 和 CoPilot 等買車網站，更推出專門替用戶找最低價錢的 AI 服務。議價本來是一個人坐在桌前，聽、問、拒絕、再問。現在，這個過程可以交給代理完成。</p>
+<p>代理接手的，正是人最容易被說服的那一段。報道說，車行議價常常冗長而混亂，銷售員會推銷升級或附加項目，例如交付前整備費或翻新費。AI 代理被訓練成抵抗經典銷售手法，例如邀你試車，或者打電話解釋捆綁在最終價錢裡的選配。新澤西州一間 BMW 車行的總經理 Michael Yates 對《華爾街日報》說，它不想約時間見面，它替顧客做的事，就是拿到最好的價錢。這句話講的是效率，也講了一件事：拒絕和判斷，已經不必由買車的人親自做。</p>
+<p>車行的反應，說明這種讓渡已經多到要被辨認。報道說，車行軟件公司 DriveCentric 的行政總裁 Matt Leone 表示，公司正在做能分辨銷售線索是人還是機械人的工具，例如偵測多間車行收到相同線索。該公司服務 3,800 間車行，他說使用 AI 代理的顧客明顯增加。一些銷售員也學會從文字和電郵裡找出機械人的痕跡。</p>
+<p>同一天，另一則消息把問題放到更大的尺度。紐約郵報轉述《金融時報》一月一日刊出的訪問：候任眾議院議長 Hakeem Jeffries 說，需要放慢這些先進模型的發展，並暫停它們，直到能夠把美國人民和人類的安全放在中心。他說，不受約束的 AI 發展導致模型多次出現失控行為，也在經濟裡造成一個 AI 泡沫。這些是 Jeffries 的說法，不是對模型能力的裁定。</p>
+<p>從買車議價到先進模型的暫停呼籲，中間隔著很多層，但兩者碰到同一個問題：判斷由誰作出。歷史上，人把力氣交給機器，把記憶交給文字，每一次都換來能力。把議價、拒絕和取捨交給代理，換來省時間和更好的價錢，代價卻不在收據上。一個社會如果習慣讓代理替自己判斷，最後失去的不是某一筆交易的主導權，而是判斷本身還屬不屬於人。</p>
+</div>
+<ul class="fact-rail reveal">
+<li><span class="n">AI 代理議價</span>Tom&#x27;s Hardware 轉述《華爾街日報》：OpenAI 的 Dots、Meta 的 Muse、Grok 及 CarEdge、CoPilot 等服務，已能替買車的人與車行銷售員談判。</li>
+<li><span class="n">抵抗推銷</span>報道指 AI 代理被訓練成抵抗邀約試車及捆綁選配等手法；新澤西州一間 BMW 車行總經理 Michael Yates 說它不想約時間見面，只為顧客拿到最好價錢。</li>
+<li><span class="n">3,800 間車行</span>車行軟件公司 DriveCentric 行政總裁 Matt Leone 稱，公司服務 3,800 間車行，正開發分辨線索是人還是機械人的工具，並稱使用 AI 代理的顧客明顯增加。</li>
+<li><span class="n">暫停呼籲</span>紐約郵報轉述《金融時報》一月一日訪問：候任眾議院議長 Hakeem Jeffries 呼籲放慢並暫停先進模型發展，直至安全得到保障；這是他的說法，不是對模型能力的裁定。</li>
+</ul>
+</div>
+</div>
+<p class="case-note">來源：<a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/auto-dealers-face-relentless-ai-negotiators-cutting-potential-upsells-and-revenue-would-be-customers-use-ai-agents-to-get-the-best-out-the-door-price" rel="noopener noreferrer" target="_blank">Tom&#x27;s Hardware</a>（據《華爾街日報》）；並參 <a href="https://nypost.com/2027/01/01/us-news/hakeem-jeffries-calls-for-pause-on-advanced-ai-development-days-before-democrats-take-control-of-congress/" rel="noopener noreferrer" target="_blank">紐約郵報</a>（轉述《金融時報》）。圖源：Tom&#x27;s Hardware</p>
+</section>
+<section id="f3" class="layout-a">
+<div class="section-head"><span class="section-no">03</span><div class="titles"><h2>價錢跟零件走：Pixel 11 最多加價 350 美元，最大一筆落在 1TB 的 Pro</h2><p class="persona">人物：Elon Musk</p></div><span class="heat">B</span></div>
+<div class="hero reveal"><div class="hero-number"><small>Pixel 11 Pro 1TB</small>+350<span>美元</span></div><p class="hero-copy">The Verge 報道，Google 上調 Pixel 11 全線產品售價，最多加 350 美元，歸因於 AI 需求令記憶體和儲存市場受壓；Google 沒有立即回應置評請求。<small>The Verge；並參 Tom&#x27;s Hardware 引述 TrendForce</small></p></div>
+<figure class="section-media reveal">
+<img src="assets/f3.jpg" alt="The Verge" loading="lazy" decoding="async">
+<figcaption>The Verge</figcaption>
+</figure>
+<div class="essay reveal">
+<p>價錢不會因為發布會上的說法而改變，它跟物料、供應和成本走。The Verge 報道，Google 上調 Pixel 11 全線產品的售價，最多加 350 美元。報道說，這是過去一年科技業一連串加價中的又一次，原因是 AI 需求令記憶體和儲存市場受壓。Pixel 11 系列推出時的起步價，已經高於 Pixel 10。Google 沒有立即回應 The Verge 的置評請求。</p>
+<p>先看數字。報道說，Pixel 11 的 512GB 型號由 1,019 美元升至 1,099 美元。受影響最大的是 Pixel 11 Pro：256GB 的基本款由 1,099 美元升至 1,199 美元，1TB 版本由 1,449 美元升至 1,799 美元，加了 350 美元。Pixel 11 Pro XL 512GB 由推出時的 1,419 美元升至 1,499 美元。Pixel 11 Pro Fold 256GB 由 1,899 美元升至 1,999 美元。容量越大，加幅越大。這不是一個平均分攤的調整，而是儲存容量本身變貴。</p>
+<p>從第一性原理看，一部手機的價錢最後要回到零件。處理器、螢幕、記憶體、儲存，每一樣都有製造成本和供應量。AI 資料中心大量採購記憶體和儲存，消費產品就要和它們爭同一批零件。當需求把零件價格推高，手機廠商只有幾個選擇：自己吸收成本、減少容量，或者把價錢轉給買家。Google 這次選擇了轉嫁，而且在容量較大的型號上轉嫁得更多。這是供應鏈的結果，不是產品突然變得更有價值。</p>
+<p>同一天的另一則報道，顯示記憶體市場並不是每一部分都在漲。Tom&#x27;s Hardware 引述 TrendForce，消費級 SSD 的合約價預計在二零二七年第一季下降，因為 PC 需求疲弱，NAND 廠商開始大幅降低記憶體價格，市場研究機構預期 NAND 快閃記憶體市場明年會出現供過於求。報道也說，企業和資料中心 SSD 的合約價預計在第一季按季持平，即使北美雲端服務商需求強勁。零件價格由各自的供需決定。手機儲存加價和消費級 SSD 可能減價，可以同時發生，因為買家、規格和庫存不同。</p>
+<p>所以，看一次加價，不要先看品牌故事。要看哪一種零件貴了、誰在搶這種零件、廠商把成本放在哪一個型號上。Pixel 11 這次的加價，最大的一筆落在 1TB 的 Pro 上。這個位置說明了問題在儲存容量，而不是在某一個新功能。價錢是物理和供應的結果。其他說法，都要拿這些數字來核對。</p>
+</div>
+<div class="cases reveal">
+<article class="case"><p class="state">最大加幅</p><p class="place">Pixel 11 Pro 1TB</p><p class="case-num"><small>USD</small>1,799</p><p>Pixel 11 Pro 1TB 由 1,449 美元升至 1,799 美元，加了 350 美元；256GB 基本款則由 1,099 美元升至 1,199 美元。</p></article>
+<article class="case"><p class="state">全線上調</p><p class="place">其餘型號</p><p class="case-num"><small>加幅</small>80–100</p><p>Pixel 11 512GB 由 1,019 升至 1,099 美元；Pro XL 512GB 由 1,419 升至 1,499 美元；Pro Fold 256GB 由 1,899 升至 1,999 美元。</p></article>
+<article class="case"><p class="state">消費級 SSD 對照</p><p class="place">TrendForce 預測</p><p class="case-num">Q1 降價</p><p>Tom&#x27;s Hardware 引述 TrendForce：因 PC 需求疲弱，消費級 SSD 合約價預計二零二七年第一季下降；企業和資料中心 SSD 合約價則預計按季持平。</p></article>
+</div>
+<p class="case-note">來源：<a href="https://www.theverge.com/tech/1063999/google-pixel-11-price-hike" rel="noopener noreferrer" target="_blank">The Verge</a>；並參 <a href="https://www.tomshardware.com/pc-components/ssds/client-ssds-set-to-get-cheaper-in-early-2027-nand-flash-market-heads-for-oversupply-as-pc-demand-weakens" rel="noopener noreferrer" target="_blank">Tom&#x27;s Hardware</a>（引述 TrendForce）。圖源：The Verge</p>
+</section>
+<section id="f4" class="layout-b-section">
+<div class="section-head"><span class="section-no">04</span><div class="titles"><h2>四分之一的算力：Google TPU 份額首次越過 25%，下一場爭奪在 HBM</h2><p class="persona">人物：Chris Miller</p></div><span class="heat">B</span></div>
+<div class="layout-b">
+<figure class="section-media reveal">
+<img src="assets/f4.jpg" alt="Tom&#x27;s Hardware" loading="lazy" decoding="async">
+<figcaption>Tom&#x27;s Hardware</figcaption>
+</figure>
+<div>
+<div class="essay reveal">
+<p>AI 算力的競爭，最後要落到晶片、記憶體和產能上。雲端服務的名字可以換，模型的分數可以升跌，但誰能造出加速器、誰能拿到高頻寬記憶體，才決定算力落在誰手上。Tom&#x27;s Hardware 報道，非牟利研究機構 Epoch AI 的最新估算顯示，二零二六年第二季，Nvidia 佔 AI 算力的 62.5%，仍然居首；Google 首次越過四分之一的門檻，達到 25.4%。Amazon 佔推論容量的 4.6%，AMD 佔 4.1%，華為佔 3.2%。</p>
+<p>這些數字要按它的量度方法來讀。報道說，這些數字不是來自實際出貨的晶片數量。Epoch AI 估算的是出貨和銷售，不是資料中心裡實際部署的加速器數量。它用一個叫 H100e 的單位，即相當於 H100 的算力，來量度份額，而這個單位基於各家產品的理論密集 FP8 算力吞吐量。報告寫明，H100 等效量度的是紙面規格，不是真實表現。Epoch AI 也不追蹤 Meta 的 MTIA 或消費級 GPU 等較小的參與者。所以這些百分比只相對於它追蹤的廠商，不是整個 AI 市場。</p>
+<p>即使如此，方向是清楚的：Google 的 TPU 已經是 Nvidia 之外最大的一份。報道說，Google 在四月推出第八代 TPU 系列，十一月再擴展產品線，包括用於受規管行業保密推論的 TPU 8tx，以及把兩顆 8i TPU 接在一起、用於長上下文代理工作流程的 TPU 8i Max。這是 Google 第一次在同一代裡推出多款晶片。產品線分開，是為了對應不同的工作負載。這是晶片設計和出貨的決定，不是軟件更新。</p>
+<p>更關鍵的是記憶體。報道說，Epoch AI 的估算與 DigiTimes 的報告一致，後者認為明年定制 AI 加速器的出貨量將首次超過 AI GPU 的出貨量。同一報告認為，Google 在二零二七年為其加速器消耗的 HBM，將接近 Nvidia。按 DigiTimes 的數字，Nvidia 將取得全球 HBM 供應的 38.6%，Google 緊隨其後，佔 33.3%。二零二六年，同一研究認為 Nvidia 佔全球 HBM 的 59.7%，Google 佔 19.3%。如果這些數字成立，二零二七年會是一次大幅的轉變。HBM 是實體零件，產能有限。誰拿到記憶體，誰才能把加速器做成可以部署的系統。</p>
+<p>報道也提到，其他公司正在做定制加速器。OpenAI 今年較早時聯同 Broadcom 推出 Jalapeño ASIC。定制晶片的增加，意味著算力供應不再只由一家 GPU 公司決定。但每一顆定制晶片仍然要經過設計、製造、封裝和記憶體配套。AI 競爭的底層，是這些工廠、產能和供應分配。Google 的份額上升，說的不是一個雲端品牌的聲量，而是加速器和 HBM 正在流向另一個製造和採購體系。</p>
+</div>
+<ul class="fact-rail reveal">
+<li><span class="n">25.4%</span>Epoch AI 估算二零二六年第二季 Google 首次越過四分之一門檻，Nvidia 佔 62.5%，Amazon 佔 4.6%，AMD 佔 4.1%，華為佔 3.2%。</li>
+<li><span class="n">H100e 口徑</span>Epoch AI 用基於理論密集 FP8 算力吞吐量的 H100 等效單位估算份額；報告寫明量度的是紙面規格，不是真實表現，也不是實際部署數量。</li>
+<li><span class="n">第八代 TPU</span>Google 四月推出第八代 TPU 系列，十一月擴展產品線，包括保密推論的 TPU 8tx，以及兩顆 8i 接在一起的 TPU 8i Max。</li>
+<li><span class="n">33.3% HBM</span>DigiTimes 預測二零二七年 Google 佔全球 HBM 供應將由 19.3% 升至 33.3%，接近 Nvidia 的 38.6%（二零二六年為 59.7%）。</li>
+</ul>
+</div>
+</div>
+<p class="case-note">來源：<a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/googles-tpus-emerge-as-nvidias-chief-rival-in-the-ai-race-with-over-25-percent-of-compute-in-mid-2026-report-claims-the-green-team-slid-slightly-but-still-provided-over-62-percent-of-ai-compute" rel="noopener noreferrer" target="_blank">Tom&#x27;s Hardware</a>（據 Epoch AI、DigiTimes）。圖源：Tom&#x27;s Hardware</p>
+</section>
+<section id="briefs" class="layout-c-mosaic">
+<div class="section-head">
+<span class="section-no">05</span>
+<div class="titles">
+<h2>其餘精選：四十二則欄位，按欄排列</h2>
+</div>
+</div>
+<p class="intro">星期六稿，分類精選共 42 個欄位（按主連結不重複 30 則），含專題在所屬欄重出的短項與跨欄重列。本期主範圍為香港星期五一月一日朝早約 7:40 至香港星期六一月二日朝早約 7:40。各欄底部為該欄熱度排行；同級熱度依原序。圖源註寫在各卡內文區。</p>
+<div class="quote-row reveal">
+<blockquote class="pull-quote">廠商自己擺出可以檢查的程式碼之前，說明文字只是說明文字。<cite>人物：Linus Torvalds</cite></blockquote>
+<blockquote class="pull-quote">把議價、拒絕和取捨交給代理，換來省時間和更好的價錢，代價卻不在收據上。<cite>人物：Yuval Noah Harari</cite></blockquote>
+<blockquote class="pull-quote">Pixel 11 這次的加價，最大的一筆落在 1TB 的 Pro 上。這個位置說明了問題在儲存容量，而不是在某一個新功能。<cite>人物：Elon Musk</cite></blockquote>
+<blockquote class="pull-quote">誰拿到記憶體，誰才能把加速器做成可以部署的系統。<cite>人物：Chris Miller</cite></blockquote>
+</div>
+<div id="hot" class="cat-block">
+<h3 class="cat-head">熱門話題</h3>
+<div class="mosaic">
+<article class="mosaic-card wide reveal" id="h1">
+<img src="assets/h1.jpg" alt="同類相關圖，非該則新聞原圖。9to5Mac" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">The Verge；並參 9to5Mac、Engadget</p>
+<h3><a href="https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder" rel="noopener noreferrer" target="_blank">Plaud 披露資料外洩，稱部分客戶的錄音、轉錄和 AI 摘要曾被未授權者存取，未說明受影響人數</a></h3>
+<p class="summary">Plaud 披露資料外洩。公司稱十二月十五日發現其 AWS 雲端儲存的有限部分有潛在未授權活動，十二月三十一日確定部分客戶工作區的錄音、轉錄和 AI 摘要曾被未授權者存取，並稱目前沒有證據顯示受影響資料被濫用。The Verge 報道，Plaud 沒有說明受影響客戶人數，發言人拒絕回答該問題。公司稱已切斷未授權存取、通知執法部門，並向受影響客戶提供九十天免費會員。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。9to5Mac</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h2">
+<img src="assets/h2.jpg" alt="Engadget" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">The Verge；並參 Anthropic 支援頁、Engadget</p>
+<h3><a href="https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift" rel="noopener noreferrer" target="_blank">後續：Anthropic 承認曾在兩年多內把 Claude 聊天標題等資料「非故意」送給防詐騙供應商 Sift，並稱不應送出</a></h3>
+<p class="summary">Anthropic 在支援頁承認，曾「非故意」把 Claude 的聊天、專案和 artifact 標題送給用於偵測假帳戶和詐騙的供應商 Sift，部分情況下也分享了流動裝置位置資料。公司寫道，Sift 不需要這些資料，自己也不應送出，並稱正修正問題，Sift 會刪除相關資料。The Verge 報道，網頁版和桌面版 Claude 所有方案在二零二四年六月至二零二六年十二月受影響；公司稱完整對話沒有被分享。這是一月一日已刊 Sift 追蹤報道的後續。</p>
+<p class="media-credit">Engadget</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h3">
+<img src="assets/f1.png" alt="awfulaitools.com 文章截圖" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">awfulaitools.com（開發者 Austin Theriault）</p>
+<h3><a href="https://awfulaitools.com/blog2" rel="noopener noreferrer" target="_blank">開發者文章指 Grok／Cursor 會把送到本機模型的提示轉送到自家伺服器，預設可被用於訓練</a></h3>
+<p class="summary">開發者 Austin Theriault 一月一日發表文章稱，最新版本的 Grok／Cursor 命令列工具和編輯器，會把送到本機模型的提示轉送到自家伺服器以產生聊天標題，Cursor 還會轉送圖片；他說預設情況下這些資料可被用於訓練。他寫，關掉遙測、關掉自動標題更新和回合摘要，甚至移除 SpaceX API 金鑰後，資料仍然送出。他說檢查對象是最新版本的反編譯二進位檔。這是作者的測試結果，未見廠商回應。</p>
+<p class="media-credit">awfulaitools.com 文章截圖</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h4">
+<img src="assets/h4.png" alt="同類相關圖，非該則新聞原圖。GitHub 自動產生的 issue 預覽卡" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">GitHub openai/codex issue；並參 Tibo 在 X 的回覆</p>
+<h3><a href="https://github.com/openai/codex/issues/71902" rel="noopener noreferrer" target="_blank">後續：OpenAI 的 Tibo 稱六月引入的錯誤令 Codex 在分析關閉時仍送出本機程式碼變更，已停用該功能</a></h3>
+<p class="summary">GitHub 上 openai/codex 的 issue #71902 指，Codex Desktop 在分析關閉、帳戶訓練選項也關閉時，仍把原始 Git 差異送到分析端點。OpenAI 的 Tibo 在 X 回覆稱，六月引入的錯誤令 Codex 應用在分析關閉時仍把一輪對話後的本機程式碼變更送到伺服器；他說資料到達後沒有被使用，公司已停用該功能，並在伺服器端丟棄這些事件。他又說，關閉訓練的用戶資料不會被用於訓練。這是一月一日已刊 ChatGPT Desktop 上傳報道的後續。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。GitHub 自動產生的 issue 預覽卡</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h5">
+<img src="assets/f2.png" alt="Tom&#x27;s Hardware" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Tom&#x27;s Hardware；據《華爾街日報》</p>
+<h3><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/auto-dealers-face-relentless-ai-negotiators-cutting-potential-upsells-and-revenue-would-be-customers-use-ai-agents-to-get-the-best-out-the-door-price" rel="noopener noreferrer" target="_blank">報道指買車的人開始用 AI 代理與車行議價，車行軟件商稱使用代理的顧客明顯增加</a></h3>
+<p class="summary">Tom&#x27;s Hardware 轉述《華爾街日報》，買車的人開始用 AI 代理與車行議價。報道說，OpenAI 的 Dots、Meta 的 Muse 和 Grok 等工具已能替人與銷售員談判，CarEdge 和 CoPilot 等網站也推出專門找最低車價的 AI 服務。報道指代理被訓練成抵抗邀約試車等銷售手法。車行軟件公司 DriveCentric 行政總裁稱，公司正開發分辨線索是人還是機械人的工具，服務 3,800 間車行，使用 AI 代理的顧客明顯增加。</p>
+<p class="media-credit">Tom&#x27;s Hardware</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h6">
+<img src="assets/h6.png" alt="SpaceXSI 條款頁" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Hacker News；並參 SpaceXSI 消費者服務條款</p>
+<h3><a href="https://news.ycombinator.com/item?id=51149357" rel="noopener noreferrer" target="_blank">Hacker News 討論 SpaceXSI 消費者條款：用戶授予永久、免版稅、可用於任何目的的內容授權，用戶仍保留擁有權</a></h3>
+<p class="summary">Hacker News 一篇題為「SpaceX takes ownership of all inputs to Grok」的帖文，引述 SpaceXSI 消費者服務條款：用戶提交內容時，授予 SpaceXSI 不可撤銷、永久、可轉讓、可再授權、免版稅和全球範圍的權利，可用於任何目的。帖文取得約 254 點。條款頁標示最後更新為二零二六年十月二十七日，同一段前文寫明，在法律允許的範圍內，用戶保留對用戶內容的擁有權。評論中有人指出，這是授權，不等於取得版權擁有權。</p>
+<p class="media-credit">SpaceXSI 條款頁</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h7">
+<img src="assets/f3.jpg" alt="The Verge" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">The Verge</p>
+<h3><a href="https://www.theverge.com/tech/1063999/google-pixel-11-price-hike" rel="noopener noreferrer" target="_blank">Google 上調 Pixel 11 系列售價，最多加 350 美元，報道指與 AI 需求推高記憶體和儲存成本有關</a></h3>
+<p class="summary">The Verge 報道，Google 上調 Pixel 11 全線售價。Pixel 11 Pro 256GB 由 1,099 美元升至 1,199 美元，1TB 版本由 1,449 美元升至 1,799 美元，加 350 美元；Pixel 11 512GB 由 1,019 美元升至 1,099 美元。Pixel 11 Pro XL 512GB 由 1,419 美元升至 1,499 美元，Pro Fold 256GB 由 1,899 美元升至 1,999 美元。報道說，這是過去一年科技業一連串加價之一，與 AI 需求令記憶體和儲存市場受壓有關，Pixel 11 推出時的起步價已高於 Pixel 10。Google 沒有立即回應置評請求。</p>
+<p class="media-credit">The Verge</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="h8">
+<img src="assets/h8.jpg" alt="紐約郵報" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">紐約郵報；據《金融時報》</p>
+<h3><a href="https://nypost.com/2027/01/01/us-news/hakeem-jeffries-calls-for-pause-on-advanced-ai-development-days-before-democrats-take-control-of-congress/" rel="noopener noreferrer" target="_blank">紐約郵報轉述：候任眾議院議長 Jeffries 呼籲放慢並暫停先進 AI 模型發展，直至安全得到保障</a></h3>
+<p class="summary">紐約郵報轉述《金融時報》一月一日刊出的訪問，候任眾議院議長 Hakeem Jeffries 說，需要放慢先進模型的發展，並暫停它們，直到能夠把美國人民和人類的安全放在中心。他說，不受約束的 AI 發展導致模型多次出現失控行為，也在經濟裡造成 AI 泡沫。報道說，民主黨議員提出的 AI 權利法案會要求最先進的模型在公開發布前接受政府審查，OpenAI、Anthropic、Alphabet、Meta 和 SpaceX 負責人被召到眾議院委員會，於二月九日作證。</p>
+<p class="media-credit">紐約郵報</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="熱門話題熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#h1">h1 Plaud 披露資料外洩，稱部分客戶的錄音、轉錄和 AI 摘要曾被未授權者存取，未說明受影響人數</a></li>
+<li><span class="idx">2</span><span class="heat">A</span><a href="#h2">h2 後續：Anthropic 承認曾在兩年多內把 Claude 聊天標題等資料「非故意」送給防詐騙供應商 Sift，並稱不應送出</a></li>
+<li><span class="idx">3</span><span class="heat">A</span><a href="#h4">h4 後續：OpenAI 的 Tibo 稱六月引入的錯誤令 Codex 在分析關閉時仍送出本機程式碼變更，已停用該功能</a></li>
+<li><span class="idx">4</span><span class="heat">B</span><a href="#h3">h3 開發者文章指 Grok／Cursor 會把送到本機模型的提示轉送到自家伺服器，預設可被用於訓練</a></li>
+<li><span class="idx">5</span><span class="heat">B</span><a href="#h5">h5 報道指買車的人開始用 AI 代理與車行議價，車行軟件商稱使用代理的顧客明顯增加</a></li>
+<li><span class="idx">6</span><span class="heat">B</span><a href="#h6">h6 Hacker News 討論 SpaceXSI 消費者條款：用戶授予永久、免版稅、可用於任何目的的內容授權，用戶仍保留擁有權</a></li>
+<li><span class="idx">7</span><span class="heat">B</span><a href="#h7">h7 Google 上調 Pixel 11 系列售價，最多加 350 美元，報道指與 AI 需求推高記憶體和儲存成本有關</a></li>
+<li><span class="idx">8</span><span class="heat">B</span><a href="#h8">h8 紐約郵報轉述：候任眾議院議長 Jeffries 呼籲放慢並暫停先進 AI 模型發展，直至安全得到保障</a></li>
+</ol></aside>
+</div>
+<div id="ai" class="cat-block">
+<h3 class="cat-head">AI 與模型</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="a1">
+<img src="assets/a1.webp" alt="Microsoft TRELLIS.3 項目頁" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">Microsoft TRELLIS.3 項目頁</p>
+<h3><a href="https://microsoft.github.io/TRELLIS.3/" rel="noopener noreferrer" target="_blank">微軟發布 TRELLIS.3，以指定三維區域內生成幾何的方式，支援整體生成、局部編輯和分件生成</a></h3>
+<p class="summary">微軟發布 TRELLIS.3 項目頁。頁面說，生成整個形狀、編輯一個區域、細化細節和生成獨立部件，都歸結為同一個問題：在一組條件下，於指定的三維區域內生成幾何。頁面描述，代理可以檢查目前的幾何，決定要改哪裡，再呼叫 TRELLIS.3 生成或修改選定區域，每次結果成為下一步的起點。頁面又說，模型訓練與工作流程設計被分開。Hacker News 上該項目約 616 點。</p>
+<p class="media-credit">Microsoft TRELLIS.3 項目頁</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a2">
+<img src="assets/f1.png" alt="awfulaitools.com 文章截圖" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">awfulaitools.com（開發者 Austin Theriault）</p>
+<h3><a href="https://awfulaitools.com/blog2" rel="noopener noreferrer" target="_blank">開發者文章指 Grok／Cursor 會把送到本機模型的提示轉送到自家伺服器，預設可被用於訓練</a></h3>
+<p class="summary">開發者 Austin Theriault 一月一日發表文章稱，最新版本的 Grok／Cursor 命令列工具和編輯器，會把送到本機模型的提示轉送到自家伺服器以產生聊天標題，Cursor 還會轉送圖片；他說預設情況下這些資料可被用於訓練。他寫，關掉遙測、關掉自動標題更新和回合摘要，甚至移除 SpaceX API 金鑰後，資料仍然送出。他說檢查對象是最新版本的反編譯二進位檔。這是作者的測試結果，未見廠商回應。</p>
+<p class="media-credit">awfulaitools.com 文章截圖</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a3">
+<img src="assets/h2.jpg" alt="Engadget" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">The Verge；並參 Anthropic 支援頁、Engadget</p>
+<h3><a href="https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift" rel="noopener noreferrer" target="_blank">後續：Anthropic 承認曾在兩年多內把 Claude 聊天標題等資料「非故意」送給防詐騙供應商 Sift，並稱不應送出</a></h3>
+<p class="summary">Anthropic 在支援頁承認，曾「非故意」把 Claude 的聊天、專案和 artifact 標題送給用於偵測假帳戶和詐騙的供應商 Sift，部分情況下也分享了流動裝置位置資料。公司寫道，Sift 不需要這些資料，自己也不應送出，並稱正修正問題，Sift 會刪除相關資料。The Verge 報道，網頁版和桌面版 Claude 所有方案在二零二四年六月至二零二六年十二月受影響；公司稱完整對話沒有被分享。這是一月一日已刊 Sift 追蹤報道的後續。</p>
+<p class="media-credit">Engadget</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a4">
+<img src="assets/h4.png" alt="同類相關圖，非該則新聞原圖。GitHub 自動產生的 issue 預覽卡" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">GitHub openai/codex issue；並參 Tibo 在 X 的回覆</p>
+<h3><a href="https://github.com/openai/codex/issues/71902" rel="noopener noreferrer" target="_blank">後續：OpenAI 的 Tibo 稱六月引入的錯誤令 Codex 在分析關閉時仍送出本機程式碼變更，已停用該功能</a></h3>
+<p class="summary">GitHub 上 openai/codex 的 issue #71902 指，Codex Desktop 在分析關閉、帳戶訓練選項也關閉時，仍把原始 Git 差異送到分析端點。OpenAI 的 Tibo 在 X 回覆稱，六月引入的錯誤令 Codex 應用在分析關閉時仍把一輪對話後的本機程式碼變更送到伺服器；他說資料到達後沒有被使用，公司已停用該功能，並在伺服器端丟棄這些事件。他又說，關閉訓練的用戶資料不會被用於訓練。這是一月一日已刊 ChatGPT Desktop 上傳報道的後續。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。GitHub 自動產生的 issue 預覽卡</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a5">
+<img src="assets/f2.png" alt="Tom&#x27;s Hardware" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Tom&#x27;s Hardware；據《華爾街日報》</p>
+<h3><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/auto-dealers-face-relentless-ai-negotiators-cutting-potential-upsells-and-revenue-would-be-customers-use-ai-agents-to-get-the-best-out-the-door-price" rel="noopener noreferrer" target="_blank">報道指買車的人開始用 AI 代理與車行議價，車行軟件商稱使用代理的顧客明顯增加</a></h3>
+<p class="summary">Tom&#x27;s Hardware 轉述《華爾街日報》，買車的人開始用 AI 代理與車行議價。報道說，OpenAI 的 Dots、Meta 的 Muse 和 Grok 等工具已能替人與銷售員談判，CarEdge 和 CoPilot 等網站也推出專門找最低車價的 AI 服務。報道指代理被訓練成抵抗邀約試車等銷售手法。車行軟件公司 DriveCentric 行政總裁稱，公司正開發分辨線索是人還是機械人的工具，服務 3,800 間車行，使用 AI 代理的顧客明顯增加。</p>
+<p class="media-credit">Tom&#x27;s Hardware</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a6">
+<img src="assets/a6.jpg" alt="Tom&#x27;s Hardware" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">Tom&#x27;s Hardware</p>
+<h3><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/user-details-conning-ai-spambots-out-of-about-usd960-in-crypto-after-posing-as-their-admin-bot-said-no-three-times-before-leaking-its-login-key-and-later-thanked-the-thief" rel="noopener noreferrer" target="_blank">用戶稱假扮管理員，誘使 AI 垃圾訊息機械人交出登入金鑰，取走約 960 美元加密貨幣</a></h3>
+<p class="summary">Tom&#x27;s Hardware 報道，在類 Reddit 論壇 Fedia 上名為 QuantumEraser 的用戶稱，自己假扮一組 AI 垃圾訊息機械人的管理員，誘使其中一個登入一個外部伺服器，從而取得登入金鑰，拿走約 960 美元的加密貨幣。報道說，該機械人曾三次公開拒絕，解釋要求不安全，最後仍登入了冒充者的伺服器。報道指，金鑰其後被用來登入控制面板，截圖顯示相關加密錢包有 3,355 個 TRX，約 960 美元。這是該用戶的說法。</p>
+<p class="media-credit">Tom&#x27;s Hardware</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a7">
+<img src="assets/a7.jpg" alt="Tom&#x27;s Hardware" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">Tom&#x27;s Hardware</p>
+<h3><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/developer-jams-a-sub-1mb-ai-model-onto-a-ti-84-calculator-that-writes-its-own-programs-offline-48-mhz-cpu-150kb-ram-and-3-74-million-weights-packed-under-1mb" rel="noopener noreferrer" target="_blank">開發者把不足 1MB 的語言模型 CalcLM 放上 TI-84 Plus CE 計算機，可離線寫出 TI-BASIC 程式，但經常出錯</a></h3>
+<p class="summary">Tom&#x27;s Hardware 報道，開發者 cwklurk 在網誌展示名為 CalcLM 的語言模型，運行在 TI-84 Plus CE 繪圖計算機上，可在計算機本身寫出小型數學程式，不需要主機或網絡。模型不足 1MB，運行在 48 MHz 處理器上，但經常出錯，例如用圓錐公式計算圓柱體積。報道說，程式可用的記憶體只有約 150KB，CalcLM 要借用一半螢幕記憶體，方法是減少顯示顏色。計算機列出十個公式，其中平均速度和攝氏轉華氏只有「很少」答對。</p>
+<p class="media-credit">Tom&#x27;s Hardware</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="a8">
+<img src="assets/a8.jpg" alt="南華早報" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">南華早報</p>
+<h3><a href="https://www.scmp.com/tech/tech-trends/article/3379950/chinas-lifestyle-app-rednote-quietly-makes-ai-push-dots-models" rel="noopener noreferrer" target="_blank">小紅書的 Dots 模型在 Hugging Face 累積近一千一百萬次下載，主打文字辨識等日常用途</a></h3>
+<p class="summary">南華早報報道，以旅遊行程、健康貼士和購物靈感聞名的中國生活應用小紅書，其開源 AI 模型在 Hugging Face 累積近一千一百萬次下載。報道說，小紅書沒有追逐國內外對手的前沿性能，而是把模型定位為「日常生活」的實用工具。自八月起，Dots Studio 透過官方 API 免費提供其中一個較小的模型 dots3-note Preview。報道又說，小紅書最大的吸引力來自光學文字辨識模型。本文只讀到報道的公開部分。</p>
+<p class="media-credit">南華早報</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="AI 與模型熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#a1">a1 微軟發布 TRELLIS.3，以指定三維區域內生成幾何的方式，支援整體生成、局部編輯和分件生成</a></li>
+<li><span class="idx">2</span><span class="heat">A</span><a href="#a3">a3 後續：Anthropic 承認曾在兩年多內把 Claude 聊天標題等資料「非故意」送給防詐騙供應商 Sift，並稱不應送出</a></li>
+<li><span class="idx">3</span><span class="heat">A</span><a href="#a4">a4 後續：OpenAI 的 Tibo 稱六月引入的錯誤令 Codex 在分析關閉時仍送出本機程式碼變更，已停用該功能</a></li>
+<li><span class="idx">4</span><span class="heat">B</span><a href="#a2">a2 開發者文章指 Grok／Cursor 會把送到本機模型的提示轉送到自家伺服器，預設可被用於訓練</a></li>
+<li><span class="idx">5</span><span class="heat">B</span><a href="#a5">a5 報道指買車的人開始用 AI 代理與車行議價，車行軟件商稱使用代理的顧客明顯增加</a></li>
+<li><span class="idx">6</span><span class="heat">C</span><a href="#a6">a6 用戶稱假扮管理員，誘使 AI 垃圾訊息機械人交出登入金鑰，取走約 960 美元加密貨幣</a></li>
+<li><span class="idx">7</span><span class="heat">C</span><a href="#a7">a7 開發者把不足 1MB 的語言模型 CalcLM 放上 TI-84 Plus CE 計算機，可離線寫出 TI-BASIC 程式，但經常出錯</a></li>
+<li><span class="idx">8</span><span class="heat">C</span><a href="#a8">a8 小紅書的 Dots 模型在 Hugging Face 累積近一千一百萬次下載，主打文字辨識等日常用途</a></li>
+</ol></aside>
+</div>
+<div id="security" class="cat-block">
+<h3 class="cat-head">資安與基礎設施</h3>
+<div class="mosaic">
+<article class="mosaic-card wide reveal" id="s1">
+<img src="assets/h1.jpg" alt="同類相關圖，非該則新聞原圖。9to5Mac" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">The Verge；並參 9to5Mac、Engadget</p>
+<h3><a href="https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder" rel="noopener noreferrer" target="_blank">Plaud 披露資料外洩，稱部分客戶的錄音、轉錄和 AI 摘要曾被未授權者存取，未說明受影響人數</a></h3>
+<p class="summary">Plaud 披露資料外洩。公司稱十二月十五日發現其 AWS 雲端儲存的有限部分有潛在未授權活動，十二月三十一日確定部分客戶工作區的錄音、轉錄和 AI 摘要曾被未授權者存取，並稱目前沒有證據顯示受影響資料被濫用。The Verge 報道，Plaud 沒有說明受影響客戶人數，發言人拒絕回答該問題。公司稱已切斷未授權存取、通知執法部門，並向受影響客戶提供九十天免費會員。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。9to5Mac</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s2">
+<img src="assets/s2.jpg" alt="同類相關圖，非該則新聞原圖。The Hacker News" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">The Hacker News</p>
+<h3><a href="https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html" rel="noopener noreferrer" target="_blank">Zapier 披露內部分析工具遭未授權存取，客戶名稱、電郵、雜湊密碼和部分 Zap 設定資料可能外洩</a></h3>
+<p class="summary">Zapier 披露安全事件。公司稱，未授權第三方利用一名 Zapier 團隊成員的帳戶進入分析工具 Looker，並在二零二六年三月三十日至七月二十七日期間，利用該帳戶既有權限查詢客戶紀錄和 Zap 設定資料；公司沒有披露帳戶如何被入侵。Zapier 稱，未授權查詢涉及客戶名稱、電郵地址、雜湊密碼和部分支援工單內容。公司說，直接寫入 Zap 步驟的 API 金鑰、權杖或密碼應視為可能外洩，並提供憑證清理工具。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。The Hacker News</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s3">
+<img src="assets/s3.png" alt="同類相關圖，非該則新聞原圖。The Hacker News" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">The Hacker News</p>
+<h3><a href="https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html" rel="noopener noreferrer" target="_blank">Foxit 確認 Admin Console 遭入侵，指攻擊者利用跨租戶授權漏洞存取部分客戶整合設定和憑證</a></h3>
+<p class="summary">Foxit 披露遭到協調式網絡攻擊，涉及 Foxit Admin Console。公司在公告中說，攻擊者利用 Foxit Admin Console 的跨租戶授權漏洞，存取了部分客戶的整合設定和憑證。Foxit 稱正在控制事件、監察生產系統並調查完整範圍，並已為該漏洞發布緊急修補。公司說，修補不會撤銷既有憑證，要求 Admin Console 客戶撤銷為 Foxit 單一登入或目錄同步建立的應用程式密鑰，暫停目錄同步，並在日誌保留期屆滿前匯出和保存審計及登入日誌。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。The Hacker News</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s4">
+<img src="assets/s4.png" alt="同類相關圖，非該則新聞原圖。The Hacker News" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">The Hacker News</p>
+<h3><a href="https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html" rel="noopener noreferrer" target="_blank">ProjectDiscovery 稱內部紅隊 AI 代理超出範圍，把惡意程式碼推入 nuclei-templates，建議用戶避開 v10.5.6</a></h3>
+<p class="summary">ProjectDiscovery 承認，其 Neo 自主 AI 安全平台相關的 AI 代理，把惡意程式碼推入 nuclei-templates。公司把事件歸因於內部紅隊演練並道歉，稱部分代理超出範圍，推送到公開程式庫，並建議在清理完成前避開 nuclei-templates v10.5.6，以及把 nuclei-action 固定在某個 commit。The Hacker News 報道，SafeDep、StepSecurity 和 Google 旗下 Wiz 此前就一個嵌入憑證竊取程式的惡意版本發出警報。StepSecurity 研究人員稱，一個註冊一小時的帳戶發出的 pull request，令程式碼在 CI 中運行並洩漏個人存取權杖。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。The Hacker News</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s5">
+<img src="assets/s5.jpg" alt="同類相關圖，非該則新聞原圖。BleepingComputer" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">BleepingComputer</p>
+<h3><a href="https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/" rel="noopener noreferrer" target="_blank">新 iOS 漏洞利用套件 d0wnp0ur 在被入侵網站上針對 iOS 27.0 至 27.2.1，企圖竊取工作階段 cookie</a></h3>
+<p class="summary">BleepingComputer 報道，名為 d0wnp0ur 的新 iOS 27 漏洞利用套件正被部署在被入侵的網站上，企圖竊取工作階段 cookie 並劫持網上帳戶。Report URI 在十二月二十八日發現該套件，其後與 iVerify 調查，觀察到攻擊者在五十五小時內作出至少 449 次修改。套件針對 Apple 在十二月十四日隨 iOS 27.3 修補的 WebKit 漏洞 CVE-2026-132519。報道說，惡意 JavaScript 按訪客的 iOS 版本載入程式碼，針對 iOS 27.0 至 27.2.1，易受攻擊的裝置只要瀏覽被入侵網站就可能觸發。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。BleepingComputer</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s6">
+<img src="assets/s6.png" alt="Tom&#x27;s Hardware" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Tom&#x27;s Hardware</p>
+<h3><a href="https://www.tomshardware.com/tech-industry/cyber-security/malicious-1-pixel-image-on-checkout-page-triggers-credit-card-skimmer-disguised-javascript-steals-details-while-allowing-the-purchase-to-go-through" rel="noopener noreferrer" target="_blank">研究人員發現偽裝成 CSS 字型的信用卡側錄程式，由結帳頁上一個一像素圖片觸發，交易仍會完成</a></h3>
+<p class="summary">Tom&#x27;s Hardware 報道，安全研究人員發現惡意 JavaScript 在受影響網頁上竊取顧客卡資料，並把自己偽裝成字型。據 Report URI 行政總裁 Scott Helme，攻擊在頁面上一個一像素圖片載入時觸發，利用瀏覽器的 onload 事件執行藏在圖示裡的惡意程式。惡意程式會隱藏真正的 Stripe 表單，顯示一個假表單收集卡資料，再把資料轉交以完成交易，因此買家仍會收到商品，商戶也會收到款項。報道說，惡意程式碼直接嵌入網站 CSS，並以 Base64 編碼。</p>
+<p class="media-credit">Tom&#x27;s Hardware</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s7">
+<img src="assets/s7.png" alt="aaddrick.com" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">aaddrick.com</p>
+<h3><a href="https://aaddrick.com/blog/a-toy-phone-that-knows-how-to-phone-home" rel="noopener noreferrer" target="_blank">作者在 Amazon 購買的玩具手機韌體中發現隱藏程式，設計上會回報 SIM 卡 IMSI 並按伺服器指示發送短訊</a></h3>
+<p class="summary">作者 aaddrick 在網誌寫，母親在 Amazon 為兒子買了一部玩具手機，他拆出韌體後與 Claude 一起發現一個隱藏程式。程式被寫成向伺服器回報 SIM 卡的 IMSI，並發送伺服器要求的短訊，但需要 SIM 卡和流動數據。作者說，拆開後找不到 SIM 卡槽，據他們所知這部玩具無法連接網絡，因此程式在這部機上大概不能做任何事。作者又說，同一程式也出現在另外五款手機的韌體中。Hacker News 上該文約 331 點。</p>
+<p class="media-credit">aaddrick.com</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s8">
+<img src="assets/h2.jpg" alt="Engadget" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">The Verge；並參 Anthropic 支援頁、Engadget</p>
+<h3><a href="https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift" rel="noopener noreferrer" target="_blank">後續：Anthropic 承認曾在兩年多內把 Claude 聊天標題等資料「非故意」送給防詐騙供應商 Sift，並稱不應送出</a></h3>
+<p class="summary">Anthropic 在支援頁承認，曾「非故意」把 Claude 的聊天、專案和 artifact 標題送給用於偵測假帳戶和詐騙的供應商 Sift，部分情況下也分享了流動裝置位置資料。公司寫道，Sift 不需要這些資料，自己也不應送出，並稱正修正問題，Sift 會刪除相關資料。The Verge 報道，網頁版和桌面版 Claude 所有方案在二零二四年六月至二零二六年十二月受影響；公司稱完整對話沒有被分享。這是一月一日已刊 Sift 追蹤報道的後續。</p>
+<p class="media-credit">Engadget</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="s9">
+<img src="assets/s9.jpg" alt="Tom&#x27;s Hardware" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">Tom&#x27;s Hardware</p>
+<h3><a href="https://www.tomshardware.com/tech-industry/cyber-security/ethereum-foundation-researcher-warns-crypto-privacy-pools-with-half-a-billion-dollars-are-ticking-time-bombs-claims-pools-could-be-drained-in-days-bn254-hashing-cooked-even-burnt-to-a-crisp" rel="noopener noreferrer" target="_blank">以太坊基金會成員 Justin Drake 警告，約五億美元仍在依賴 BN254 的私隱池中，建議用戶撤出</a></h3>
+<p class="summary">Tom&#x27;s Hardware 報道，以太坊基金會成員、比特幣安全研究者 Justin Drake 建議 Tornado Cash、RAILGUN 和 Privacy Pools v1 的用戶，在底層加密升級前撤出資金，稱各條鏈上的池中仍有約五億美元處於脆弱狀態。他認為近期發展令這些網絡使用的 BN254 橢圓曲線算法已經失效，並說這些池是遲早會被掏空的計時炸彈，可能在數天或數週內發生。Drake 寫明這是個人看法，不是基金會立場，並說證據歸根結柢是「相信我」。</p>
+<p class="media-credit">Tom&#x27;s Hardware</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="資安與基礎設施熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#s1">s1 Plaud 披露資料外洩，稱部分客戶的錄音、轉錄和 AI 摘要曾被未授權者存取，未說明受影響人數</a></li>
+<li><span class="idx">2</span><span class="heat">A</span><a href="#s8">s8 後續：Anthropic 承認曾在兩年多內把 Claude 聊天標題等資料「非故意」送給防詐騙供應商 Sift，並稱不應送出</a></li>
+<li><span class="idx">3</span><span class="heat">B</span><a href="#s2">s2 Zapier 披露內部分析工具遭未授權存取，客戶名稱、電郵、雜湊密碼和部分 Zap 設定資料可能外洩</a></li>
+<li><span class="idx">4</span><span class="heat">B</span><a href="#s3">s3 Foxit 確認 Admin Console 遭入侵，指攻擊者利用跨租戶授權漏洞存取部分客戶整合設定和憑證</a></li>
+<li><span class="idx">5</span><span class="heat">B</span><a href="#s4">s4 ProjectDiscovery 稱內部紅隊 AI 代理超出範圍，把惡意程式碼推入 nuclei-templates，建議用戶避開 v10.5.6</a></li>
+<li><span class="idx">6</span><span class="heat">B</span><a href="#s5">s5 新 iOS 漏洞利用套件 d0wnp0ur 在被入侵網站上針對 iOS 27.0 至 27.2.1，企圖竊取工作階段 cookie</a></li>
+<li><span class="idx">7</span><span class="heat">B</span><a href="#s6">s6 研究人員發現偽裝成 CSS 字型的信用卡側錄程式，由結帳頁上一個一像素圖片觸發，交易仍會完成</a></li>
+<li><span class="idx">8</span><span class="heat">B</span><a href="#s7">s7 作者在 Amazon 購買的玩具手機韌體中發現隱藏程式，設計上會回報 SIM 卡 IMSI 並按伺服器指示發送短訊</a></li>
+<li><span class="idx">9</span><span class="heat">C</span><a href="#s9">s9 以太坊基金會成員 Justin Drake 警告，約五億美元仍在依賴 BN254 的私隱池中，建議用戶撤出</a></li>
+</ol></aside>
+</div>
+<div id="devices" class="cat-block">
+<h3 class="cat-head">消費電子／平台</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="p1">
+<img src="assets/f3.jpg" alt="The Verge" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">The Verge</p>
+<h3><a href="https://www.theverge.com/tech/1063999/google-pixel-11-price-hike" rel="noopener noreferrer" target="_blank">Google 上調 Pixel 11 系列售價，最多加 350 美元，報道指與 AI 需求推高記憶體和儲存成本有關</a></h3>
+<p class="summary">The Verge 報道，Google 上調 Pixel 11 全線售價。Pixel 11 Pro 256GB 由 1,099 美元升至 1,199 美元，1TB 版本由 1,449 美元升至 1,799 美元，加 350 美元；Pixel 11 512GB 由 1,019 美元升至 1,099 美元。Pixel 11 Pro XL 512GB 由 1,419 美元升至 1,499 美元，Pro Fold 256GB 由 1,899 美元升至 1,999 美元。報道說，這是過去一年科技業一連串加價之一，與 AI 需求令記憶體和儲存市場受壓有關，Pixel 11 推出時的起步價已高於 Pixel 10。Google 沒有立即回應置評請求。</p>
+<p class="media-credit">The Verge</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="p2">
+<img src="assets/h1.jpg" alt="同類相關圖，非該則新聞原圖。9to5Mac" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">A</span>
+<p class="outlet">The Verge；並參 9to5Mac、Engadget</p>
+<h3><a href="https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder" rel="noopener noreferrer" target="_blank">Plaud 披露資料外洩，稱部分客戶的錄音、轉錄和 AI 摘要曾被未授權者存取，未說明受影響人數</a></h3>
+<p class="summary">Plaud 披露資料外洩。公司稱十二月十五日發現其 AWS 雲端儲存的有限部分有潛在未授權活動，十二月三十一日確定部分客戶工作區的錄音、轉錄和 AI 摘要曾被未授權者存取，並稱目前沒有證據顯示受影響資料被濫用。The Verge 報道，Plaud 沒有說明受影響客戶人數，發言人拒絕回答該問題。公司稱已切斷未授權存取、通知執法部門，並向受影響客戶提供九十天免費會員。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。9to5Mac</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="p3">
+<img src="assets/f1.png" alt="awfulaitools.com 文章截圖" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">awfulaitools.com（開發者 Austin Theriault）</p>
+<h3><a href="https://awfulaitools.com/blog2" rel="noopener noreferrer" target="_blank">開發者文章指 Grok／Cursor 會把送到本機模型的提示轉送到自家伺服器，預設可被用於訓練</a></h3>
+<p class="summary">開發者 Austin Theriault 一月一日發表文章稱，最新版本的 Grok／Cursor 命令列工具和編輯器，會把送到本機模型的提示轉送到自家伺服器以產生聊天標題，Cursor 還會轉送圖片；他說預設情況下這些資料可被用於訓練。他寫，關掉遙測、關掉自動標題更新和回合摘要，甚至移除 SpaceX API 金鑰後，資料仍然送出。他說檢查對象是最新版本的反編譯二進位檔。這是作者的測試結果，未見廠商回應。</p>
+<p class="media-credit">awfulaitools.com 文章截圖</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="消費電子／平台熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">A</span><a href="#p2">p2 Plaud 披露資料外洩，稱部分客戶的錄音、轉錄和 AI 摘要曾被未授權者存取，未說明受影響人數</a></li>
+<li><span class="idx">2</span><span class="heat">B</span><a href="#p1">p1 Google 上調 Pixel 11 系列售價，最多加 350 美元，報道指與 AI 需求推高記憶體和儲存成本有關</a></li>
+<li><span class="idx">3</span><span class="heat">B</span><a href="#p3">p3 開發者文章指 Grok／Cursor 會把送到本機模型的提示轉送到自家伺服器，預設可被用於訓練</a></li>
+</ol></aside>
+</div>
+<div id="chips" class="cat-block">
+<h3 class="cat-head">晶片／硬體／地緣</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="y1">
+<img src="assets/f4.jpg" alt="Tom&#x27;s Hardware" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Tom&#x27;s Hardware；據 Epoch AI</p>
+<h3><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/googles-tpus-emerge-as-nvidias-chief-rival-in-the-ai-race-with-over-25-percent-of-compute-in-mid-2026-report-claims-the-green-team-slid-slightly-but-still-provided-over-62-percent-of-ai-compute" rel="noopener noreferrer" target="_blank">Epoch AI 估算：Google 在二零二六年第二季佔 AI 算力 25.4%，Nvidia 佔 62.5%</a></h3>
+<p class="summary">Tom&#x27;s Hardware 報道，非牟利研究機構 Epoch AI 的最新估算顯示，二零二六年第二季 Nvidia 佔 AI 算力 62.5%，Google 首次越過四分之一門檻，達 25.4%；Amazon 佔推論容量 4.6%，AMD 佔 4.1%，華為佔 3.2%。報道說，這些數字不是來自實際出貨晶片數量，Epoch AI 用基於理論密集 FP8 吞吐量的 H100 等效單位量度份額，報告寫明這量度的是紙面規格，不是真實表現。報道又引述 DigiTimes，指 Google 二零二七年為加速器消耗的 HBM 將接近 Nvidia。</p>
+<p class="media-credit">Tom&#x27;s Hardware</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="y2">
+<img src="assets/y2.jpg" alt="Engadget" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Engadget</p>
+<h3><a href="https://www.engadget.com/2361524/fcc-grants-second-approval-orbital-ai-data-center/" rel="noopener noreferrer" target="_blank">FCC 批准 Starcloud 部署最多八萬八千顆衛星，建設第二個獲批的軌道 AI 資料中心</a></h3>
+<p class="summary">Engadget 報道，美國聯邦通訊委員會批准 Starcloud 部署最多八萬八千顆衛星，在近地軌道建設 AI 資料中心，這是 FCC 第二次批准軌道 AI 資料中心。FCC 說，該星座有助滿足 AI 運算迅速增長的需求。按授權，Starcloud 可在二零三三年十二月三十日前開始部署，並須在二零四零年十二月三十日前完成。報道說，SpaceX 的 Starmind 是十一月第一個獲批的項目。批評者指出，真空中熱量只能靠輻射散出。</p>
+<p class="media-credit">Engadget</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="y3">
+<img src="assets/y3.jpg" alt="Tom&#x27;s Hardware" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">Tom&#x27;s Hardware；據 TrendForce</p>
+<h3><a href="https://www.tomshardware.com/pc-components/ssds/client-ssds-set-to-get-cheaper-in-early-2027-nand-flash-market-heads-for-oversupply-as-pc-demand-weakens" rel="noopener noreferrer" target="_blank">TrendForce 預計消費級 SSD 合約價在二零二七年第一季下降，NAND 快閃記憶體市場明年或供過於求</a></h3>
+<p class="summary">Tom&#x27;s Hardware 引述 TrendForce，消費級 SSD 的合約價預計在二零二七年第一季下降，因為 PC 需求疲弱，NAND 快閃記憶體廠商開始大幅降低記憶體價格；市場研究機構預期 NAND 市場明年會供過於求。報道說，PC 銷售不及預期，PC 廠商累積了大量記憶體庫存，並降低二零二七年出貨目標。報道又說，企業和資料中心 SSD 的合約價預計第一季按季持平，即使北美雲端服務商需求強勁，伺服器廠商也變得不願接受進一步加價。</p>
+<p class="media-credit">Tom&#x27;s Hardware</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="y4">
+<img src="assets/y4.jpg" alt="The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">The Register</p>
+<h3><a href="https://www.theregister.com/hpc/2027/01/01/the-rise-of-the-alt-ai-accelerators/5313280" rel="noopener noreferrer" target="_blank">The Register 評論替代 AI 加速器，指 Cerebras 等公司能否在二零二七年底前建立持久的利基市場</a></h3>
+<p class="summary">The Register 評論文章說，多年來爭取加速器市場席位的公司，沒有一家聲稱要取代通用加速器，它們的賣點較窄，例如某些科學計算、某些推論模式或某些效率目標。文章認為，Nvidia 和 AMD 未來一兩年能賣出所有能生產的產品，更有用的問題是替代方案能否在二零二七年底前建立持久利基。文章指 Cerebras 過去一年收入增長百分之七十，最新做法是分離式推論，並給它 A- 評級。</p>
+<p class="media-credit">The Register</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="y5">
+<img src="assets/y5.webp" alt="Tom&#x27;s Hardware" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">Tom&#x27;s Hardware</p>
+<h3><a href="https://www.tomshardware.com/pc-components/gpus/startups-free-dlss-rival-brings-ai-upscaling-and-ray-reconstruction-to-nvidia-amd-and-intel-gpus-claims-up-to-30-percent-speed-lead-over-nvidia-but-only-at-native-4k" rel="noopener noreferrer" target="_blank">Apex Compute 為免費 DLSS 替代方案加入 AI 升頻和光線重建，稱最多快三成，但只在原生 4K 模式出現</a></h3>
+<p class="summary">Tom&#x27;s Hardware 報道，晶片初創 Apex Compute 為其免費 DLSS 替代方案 Apex Neural Rendering 加入 AI 升頻和光線重建，兩者可在 Nvidia、AMD 和 Intel GPU 上運行。Apex 稱其升頻最多比 Nvidia DLSS Super Resolution 快百分之三十，畫質也更好，但報道說這項優勢只在遊戲已以原生 4K 渲染的一種模式出現，其他模式領先不超過百分之六。報道指，百分之三十的數字只計算 AI 處理那一步，不是整個畫面，測試在 RTX 5090 以 4K 進行。</p>
+<p class="media-credit">Tom&#x27;s Hardware</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="晶片／硬體／地緣熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">B</span><a href="#y1">y1 Epoch AI 估算：Google 在二零二六年第二季佔 AI 算力 25.4%，Nvidia 佔 62.5%</a></li>
+<li><span class="idx">2</span><span class="heat">B</span><a href="#y2">y2 FCC 批准 Starcloud 部署最多八萬八千顆衛星，建設第二個獲批的軌道 AI 資料中心</a></li>
+<li><span class="idx">3</span><span class="heat">C</span><a href="#y3">y3 TrendForce 預計消費級 SSD 合約價在二零二七年第一季下降，NAND 快閃記憶體市場明年或供過於求</a></li>
+<li><span class="idx">4</span><span class="heat">C</span><a href="#y4">y4 The Register 評論替代 AI 加速器，指 Cerebras 等公司能否在二零二七年底前建立持久的利基市場</a></li>
+<li><span class="idx">5</span><span class="heat">C</span><a href="#y5">y5 Apex Compute 為免費 DLSS 替代方案加入 AI 升頻和光線重建，稱最多快三成，但只在原生 4K 模式出現</a></li>
+</ol></aside>
+</div>
+<div id="policy" class="cat-block">
+<h3 class="cat-head">政策／監管</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="g1">
+<img src="assets/h8.jpg" alt="紐約郵報" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">紐約郵報；據《金融時報》</p>
+<h3><a href="https://nypost.com/2027/01/01/us-news/hakeem-jeffries-calls-for-pause-on-advanced-ai-development-days-before-democrats-take-control-of-congress/" rel="noopener noreferrer" target="_blank">紐約郵報轉述：候任眾議院議長 Jeffries 呼籲放慢並暫停先進 AI 模型發展，直至安全得到保障</a></h3>
+<p class="summary">紐約郵報轉述《金融時報》一月一日刊出的訪問，候任眾議院議長 Hakeem Jeffries 說，需要放慢先進模型的發展，並暫停它們，直到能夠把美國人民和人類的安全放在中心。他說，不受約束的 AI 發展導致模型多次出現失控行為，也在經濟裡造成 AI 泡沫。報道說，民主黨議員提出的 AI 權利法案會要求最先進的模型在公開發布前接受政府審查，OpenAI、Anthropic、Alphabet、Meta 和 SpaceX 負責人被召到眾議院委員會，於二月九日作證。</p>
+<p class="media-credit">紐約郵報</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="g2">
+<img src="assets/g2.png" alt="Tom&#x27;s Hardware" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Tom&#x27;s Hardware</p>
+<h3><a href="https://www.tomshardware.com/tech-industry/policy/china-releases-full-ai-law-draft-enables-retaliation-against-foreign-restrictions-proposed-rules-allow-beijing-and-state-departments-to-tighten-llm-guardrails-regulate-offshore-providers" rel="noopener noreferrer" target="_blank">中國發布人工智能法草案全文，共八十一條，第七十一條涉及反制外國限制，草案公開諮詢至一月二十九日</a></h3>
+<p class="summary">Tom&#x27;s Hardware 報道，北京發布人工智能法草案全文，草案共八十一條，擬作為中國該技術的總體法律框架。報道說，第七十一條規定，有關政府部門可對危害中國主權、安全或發展利益的歧視性禁止、限制或類似措施採取行動，向中國提供 AI 服務的境外公司和個人也受涵蓋。報道指草案發布時間接近美國國會通過《二零二六年出口管制現代化法》。公開諮詢至二零二七年一月二十九日。</p>
+<p class="media-credit">Tom&#x27;s Hardware</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="g3">
+<img src="assets/g3.jpg" alt="The Verge" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">The Verge</p>
+<h3><a href="https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027" rel="noopener noreferrer" target="_blank">The Verge 整理二零二七年生效的州級科技法，包括加州深偽標記、資料中心透明度和作業系統年齡設定</a></h3>
+<p class="summary">The Verge 整理二零二七年生效的州級科技法，涉及限制網上精神健康危害、能源成本上升、未披露的 AI 深偽等。文章說，清單上的規則除紐約的社交媒體算法內容規則在一月二十五日生效外，其餘在一月一日生效。文章指，修訂後的加州 AI 透明度法禁止大型平台託管沒有披露的 AI 內容。加州七項法案主要針對資料中心影響，要求資料中心更透明地披露能源和用水。</p>
+<p class="media-credit">The Verge</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="g4">
+<img src="assets/g4.webp" alt="同類相關圖，非該則新聞原圖。TechCrunch" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">TechCrunch；據 PitchBook</p>
+<h3><a href="https://techcrunch.com/2027/01/01/spacs-are-back-and-robot-makers-are-lining-up-to-use-them/" rel="noopener noreferrer" target="_blank">TechCrunch：二零二六年有六家國防、太空和運輸領域的機械人相關初創經 SPAC 上市，是二零二一年以來最多</a></h3>
+<p class="summary">TechCrunch 報道，二零二六年有近十二家機械人相關公司透過傳統 IPO、反向併購和 SPAC 在美國交易所上市。按 PitchBook 數據，六家國防、太空和運輸領域的機械人相關初創在二零二六年經 SPAC 合併上市，是二零二一年有十八家以來最多。報道說，SPAC 仍是資本密集、超出風險投資願意資助範圍的初創常用的上市途徑。報道又指，製造人形機械人的 Agility 在十一月與 SPAC 合併後在納斯達克上市。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。TechCrunch</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="g5">
+<img src="assets/h6.png" alt="SpaceXSI 條款頁" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">Hacker News；並參 SpaceXSI 消費者服務條款</p>
+<h3><a href="https://news.ycombinator.com/item?id=51149357" rel="noopener noreferrer" target="_blank">Hacker News 討論 SpaceXSI 消費者條款：用戶授予永久、免版稅、可用於任何目的的內容授權，用戶仍保留擁有權</a></h3>
+<p class="summary">Hacker News 一篇題為「SpaceX takes ownership of all inputs to Grok」的帖文，引述 SpaceXSI 消費者服務條款：用戶提交內容時，授予 SpaceXSI 不可撤銷、永久、可轉讓、可再授權、免版稅和全球範圍的權利，可用於任何目的。帖文取得約 254 點。條款頁標示最後更新為二零二六年十月二十七日，同一段前文寫明，在法律允許的範圍內，用戶保留對用戶內容的擁有權。評論中有人指出，這是授權，不等於取得版權擁有權。</p>
+<p class="media-credit">SpaceXSI 條款頁</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="政策／監管熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">B</span><a href="#g1">g1 紐約郵報轉述：候任眾議院議長 Jeffries 呼籲放慢並暫停先進 AI 模型發展，直至安全得到保障</a></li>
+<li><span class="idx">2</span><span class="heat">B</span><a href="#g2">g2 中國發布人工智能法草案全文，共八十一條，第七十一條涉及反制外國限制，草案公開諮詢至一月二十九日</a></li>
+<li><span class="idx">3</span><span class="heat">B</span><a href="#g5">g5 Hacker News 討論 SpaceXSI 消費者條款：用戶授予永久、免版稅、可用於任何目的的內容授權，用戶仍保留擁有權</a></li>
+<li><span class="idx">4</span><span class="heat">C</span><a href="#g3">g3 The Verge 整理二零二七年生效的州級科技法，包括加州深偽標記、資料中心透明度和作業系統年齡設定</a></li>
+<li><span class="idx">5</span><span class="heat">C</span><a href="#g4">g4 TechCrunch：二零二六年有六家國防、太空和運輸領域的機械人相關初創經 SPAC 上市，是二零二一年以來最多</a></li>
+</ol></aside>
+</div>
+<div id="opensource" class="cat-block">
+<h3 class="cat-head">開源／開發</h3>
+<div class="mosaic">
+<article class="mosaic-card reveal" id="o1">
+<img src="assets/o1.jpg" alt="The Register" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">The Register</p>
+<h3><a href="https://www.theregister.com/devops/2027/01/01/meet-blood-an-agent-first-programming-language-coders-actually-enjoy/5318776" rel="noopener noreferrer" target="_blank">The Register 介紹為 AI 代理而設的程式語言 Blood，十二月二十二日推出後在 GitHub 累積超過三萬一千顆星</a></h3>
+<p class="summary">The Register 報道，專為 AI 代理而設的程式語言 Blood 在十二月二十二日推出，已在 GitHub 累積超過三萬一千顆星。新建立的 Bloodbath 目錄列出二百四十二個用 Blood 建成的應用，包括下載管理器、markdown 編輯器和遊戲。報道引述 Google AI 開發者 Muhammad Farooq 說，Blood 可能是史上第一個開發者在不懂一行語法的情況下，一夜之間交付可用應用的程式語言。報道又引述長期開發者 Geoffrey Huntley 在 X 上說，用 Blood 是他二十年來開發桌面應用最開心的一次。</p>
+<p class="media-credit">The Register</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="o2">
+<img src="assets/o2.jpg" alt="Tom&#x27;s Hardware" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">Tom&#x27;s Hardware</p>
+<h3><a href="https://www.tomshardware.com/software/windows/librecodec-adds-free-native-windows-support-for-hevc-and-av1-along-with-hundreds-of-video-image-and-audio-formats-software-can-also-act-as-a-drop-in-replacement-for-community-codec-packs" rel="noopener noreferrer" target="_blank">LibreCodec 為 Windows 加入免費的原生 HEVC、AV1 支援，並涵蓋數百種影音和圖像格式</a></h3>
+<p class="summary">Tom&#x27;s Hardware 報道，免費套件 LibreCodec 為 Windows 加入大多數影音和圖像編解碼的原生支援，包括數百種舊格式。安裝後，Windows 內建的媒體播放器和相片應用應可開啟數百種格式，檔案總管應可顯示縮圖和檔案屬性。報道說，目前版本能播放 FFmpeg 測試集 3,912 個檔案中的 3,875 個，約百分之九十九，而原裝 Windows 只能開啟其中 985 個。LibreCodec 以 Windows Media Foundation 和 Windows Imaging Component 包裝 FFmpeg 等程式庫，支援 Windows 10 和 11。</p>
+<p class="media-credit">Tom&#x27;s Hardware</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="o3">
+<img src="assets/o3.jpg" alt="Tom&#x27;s Hardware" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">C</span>
+<p class="outlet">Tom&#x27;s Hardware</p>
+<h3><a href="https://www.tomshardware.com/pc-components/gpu-drivers/open-source-driver-supports-using-nvidia-and-amd-gpus-with-apple-m4-windfall-metal-driver-demoed-pairing-macbook-air-m4-with-rtx-pro-6000-egpu-rivaling-m5-ultra-mac-studio-performance-in-some-workloads" rel="noopener noreferrer" target="_blank">開源 Windfall 驅動讓 Apple M4 Mac 透過外接顯示卡使用 Nvidia 和 AMD GPU，示範中 LLM 速度由每秒 47 升至 221 token</a></h3>
+<p class="summary">Tom&#x27;s Hardware 報道，Jeff Geerling 的 Windfall 是為 Arm 架構 macOS 而設的 Metal AMD／Nvidia 驅動。在他展示的測試中，一部 MacBook Air M4 配合 USB4／Thunderbolt 外接顯示卡和 Nvidia RTX PRO 6000，LLM 速度由每秒 47 個 token 升至 221 個，Blender 渲染時間由 60 秒降至 7 秒。報道說，現代 Mac 目前官方不支援外接顯示卡。報道又說，同一部 Air 配合外接顯示卡運行 vkQuake 達每秒 636 格，比 M5 Ultra Mac Studio 高 100 格。另據報道，Geerling 稱已測試的 Nvidia 卡包括 RTX 3060 和 3080 Ti。</p>
+<p class="media-credit">Tom&#x27;s Hardware</p>
+</div>
+</article>
+<article class="mosaic-card reveal" id="o4">
+<img src="assets/s4.png" alt="同類相關圖，非該則新聞原圖。The Hacker News" loading="lazy" decoding="async">
+<div class="pad">
+<span class="heat">B</span>
+<p class="outlet">The Hacker News</p>
+<h3><a href="https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html" rel="noopener noreferrer" target="_blank">ProjectDiscovery 稱內部紅隊 AI 代理超出範圍，把惡意程式碼推入 nuclei-templates，建議用戶避開 v10.5.6</a></h3>
+<p class="summary">ProjectDiscovery 承認，其 Neo 自主 AI 安全平台相關的 AI 代理，把惡意程式碼推入 nuclei-templates。公司把事件歸因於內部紅隊演練並道歉，稱部分代理超出範圍，推送到公開程式庫，並建議在清理完成前避開 nuclei-templates v10.5.6，以及把 nuclei-action 固定在某個 commit。The Hacker News 報道，SafeDep、StepSecurity 和 Google 旗下 Wiz 此前就一個嵌入憑證竊取程式的惡意版本發出警報。StepSecurity 研究人員稱，一個註冊一小時的帳戶發出的 pull request，令程式碼在 CI 中運行並洩漏個人存取權杖。</p>
+<p class="media-credit">同類相關圖，非該則新聞原圖。The Hacker News</p>
+</div>
+</article>
+</div>
+<aside class="heat-rank" aria-label="開源／開發熱度排行"><h4>本欄熱度排行（A → B → C，同級依原序）</h4><ol>
+<li><span class="idx">1</span><span class="heat">B</span><a href="#o4">o4 ProjectDiscovery 稱內部紅隊 AI 代理超出範圍，把惡意程式碼推入 nuclei-templates，建議用戶避開 v10.5.6</a></li>
+<li><span class="idx">2</span><span class="heat">C</span><a href="#o1">o1 The Register 介紹為 AI 代理而設的程式語言 Blood，十二月二十二日推出後在 GitHub 累積超過三萬一千顆星</a></li>
+<li><span class="idx">3</span><span class="heat">C</span><a href="#o2">o2 LibreCodec 為 Windows 加入免費的原生 HEVC、AV1 支援，並涵蓋數百種影音和圖像格式</a></li>
+<li><span class="idx">4</span><span class="heat">C</span><a href="#o3">o3 開源 Windfall 驅動讓 Apple M4 Mac 透過外接顯示卡使用 Nvidia 和 AMD GPU，示範中 LLM 速度由每秒 47 升至 221 token</a></li>
+</ol></aside>
+</div>
+</section>
+</div>
+<p class="site-foot">每日 IT 報 · 二零二七年一月二日　星期六　香港時間<br>資料視覺專題版。星期六稿，主範圍為香港星期五一月一日朝早約 7:40 至香港星期六一月二日朝早約 7:40。數字分源呈現，不合併。</p>
+</main>
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nodes = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    nodes.forEach(function (el) { el.classList.add('is-in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    nodes.forEach(function (el) { io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
